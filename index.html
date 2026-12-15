@@ -216,13 +216,13 @@ a.btn.xshare{display:block;text-align:center;text-decoration:none;background:#00
 <dialog id="rkd" class="win"><h2>みんなのランキング</h2><p class="note">ダメチャレの合計ダメージ、上位50人。</p><ol id="rkl"></ol><button class="btn sub" data-close style="width:100%;margin-top:10px">とじる</button></dialog>
 <dialog id="rkreg" class="win"><h2>ランキングに登録</h2><p class="note">ランキングに出す名前（12文字まで）。みんなに見えるので、本名は入れないでね。</p><input id="rkname" maxlength="12" autocomplete="nickname"><p class="note" id="rkerr" style="color:var(--bad)"></p><div style="display:grid;gap:8px"><button class="btn" id="rkgo">登録する</button><button class="btn sub" data-close>やめる</button></div></dialog>
 <dialog id="team" class="win"><h2>選抜チーム</h2><p class="note" id="tmn"></p><ul id="tml" style="list-style:none;margin:10px 0;padding:0;display:grid;gap:6px"></ul><div style="display:grid;gap:8px"><button class="btn" id="tmgo">このチームで武器選びへ</button><button class="btn sub" data-close>やめる</button></div></dialog>
-<dialog id="dcprep" class="win"><h2>武器を選ぶ</h2><p class="note" id="dcpn"></p><button class="btn" id="dcsyn" style="margin-top:8px;width:100%;display:none"></button><button class="btn sub" id="dcpch" style="margin-top:8px;width:100%"></button><ul id="dcpl" class="dcl" style="list-style:none;margin:10px 0;padding:0;display:grid;gap:8px"></ul><div style="display:grid;gap:8px"><button class="btn" id="dcpgo">この装備で挑戦</button><button class="btn sub" data-close>やめる</button></div></dialog>
-<dialog id="dex" class="win"><h2>戦歴</h2><p class="note" id="dexs"></p><button class="btn sub" id="trialb" style="margin:8px 0 0"></button><p class="note" style="margin-top:4px">ONのあいだは、特別な名前が1人あたり6〜12%で出る。</p><div id="rect"></div><ul id="recl"></ul><div style="display:grid;gap:8px"><button class="btn sub" id="helpb">ルールを見る</button><button class="btn" data-close>とじる</button></div></dialog>
+<dialog id="dcprep" class="win"><h2>武器を選ぶ</h2><p class="note" id="dcpn"></p><button class="btn" id="dcsyn" style="margin-top:8px;width:100%;display:none"></button><button class="btn sub" id="dcpch" hidden style="display:none"></button><ul id="dcpl" class="dcl" style="list-style:none;margin:10px 0;padding:0;display:grid;gap:8px"></ul><div style="display:grid;gap:8px"><button class="btn" id="dcpgo">この装備で挑戦</button><button class="btn sub" data-close>やめる</button></div></dialog>
+<dialog id="dex" class="win"><h2>戦歴</h2><p class="note" id="dexs"></p><button class="btn sub" id="trialb" style="display:none"></button><div id="rect"></div><ul id="recl"></ul><div style="display:grid;gap:8px"><button class="btn sub" id="helpb">ルールを見る</button><button class="btn" data-close>とじる</button></div></dialog>
 <dialog id="logd" class="win"><h2>冒険のログ</h2><select id="logs" style="width:100%;min-height:40px;font:inherit;font-size:15px;background:var(--cell);color:var(--ink);border:2px solid var(--dim);border-radius:6px;margin-bottom:8px"></select><div id="logl"></div><button class="btn" data-close style="margin-top:10px">とじる</button></dialog>
 <dialog id="mem" class="win"><div id="memb"></div><button class="btn" data-close>とじる</button></dialog>
 <dialog id="shop" class="win"><div class="shopkeep" id="shk"></div><div id="shpp"></div><ul id="shopl"></ul><p id="shpmsg"></p><button class="btn" id="shopx">店を出る</button></dialog>
 <dialog id="endg" class="win"><h2 id="endh">冒険おわり</h2><p id="endt"></p><p id="endd"></p><div id="endst"></div><div style="display:grid;gap:8px"><a class="btn xshare" id="endx" target="_blank" rel="noopener">Xでシェア</a><button class="btn" id="enddc">このパーティでダメチャレ</button><button class="btn sub" id="endlog">この冒険のログを見る</button><button class="btn sub" id="svend">このパーティを保存</button><button class="btn" id="again">次の勇者へ</button></div></dialog>
-<dialog id="ros" class="win"><h2>パーティ名簿</h2><button class="btn" id="dcopen" style="margin-bottom:8px">ダメージチャレンジ</button><p class="note">保存したパーティで何度でも挑戦できる。能力は同じでも、運は毎回ちがう。</p><p class="rr" style="margin:10px 0 0">最強パーティ（お試し用）</p><ul id="presl" class="dcl" style="list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px"></ul><p class="rr" style="margin:12px 0 0">保存したパーティ</p><button class="btn" id="svnow" style="margin:10px 0 0">いまのパーティを保存</button><ul id="rosl"></ul><button class="btn sub" data-close>とじる</button></dialog>
+<dialog id="ros" class="win"><h2>パーティ名簿</h2><button class="btn" id="dcopen" style="margin-bottom:8px">ダメージチャレンジ</button><p class="note">保存したパーティで何度でも挑戦できる。能力は同じでも、運は毎回ちがう。</p><ul id="presl" class="dcl" hidden style="display:none"></ul><p class="rr" style="margin:12px 0 0">保存したパーティ</p><button class="btn" id="svnow" style="margin:10px 0 0">いまのパーティを保存</button><ul id="rosl"></ul><button class="btn sub" data-close>とじる</button></dialog>
 <dialog id="help" class="win"><h2>ルール</h2><div class="note" style="font-size:14px;color:var(--ink);line-height:1.7"><p style="margin:0 0 10px">勇者と仲間3人で魔王をめざす。やることはボタンを押すだけ。あとは全部、運で決まる。</p><p style="margin:0 0 10px">仲間の職業と名前はランダム。名前は4文字で、1文字ずつ能力に効く。行で上がる能力が、段で上がる量が決まる（あ段がいちばん多く、お段は博打）。</p><p style="margin:0 0 10px">能力はF→E→D→C→B→A→S→SS→SSSの順に上がる。その先は、たどり着いてからのお楽しみ。</p><p style="margin:0 0 10px">お店は村と、4・7階の踊り場に出る。薬草セットとふっかつの花は、買っておくとピンチのときに自動で使われる。お店が出たらオートは一時停止する。</p><p style="margin:0">ほかにも、ごくまれに何かが起きる。</p></div><button class="btn" data-close style="width:100%;margin-top:14px">とじる</button></dialog>
 <script>
 const R=Math.random;
@@ -1036,7 +1036,7 @@ const unlockA=()=>{const first=!AC;audioInit();if(first&&soundOn){bgKind=-1;bgmN
 const sndLbl=()=>{$('snd').textContent=soundOn?'音ON':'音OFF';$('snd').classList.toggle('off',!soundOn);};sndLbl();
 $('snd').onclick=()=>{audioInit();setSound(!soundOn);sndLbl();};
 SPN.forEach(k=>SPECIAL[k].r0=SPECIAL[k].r);let trial=false;
-try{trial=localStorage.getItem('undake-trial')==='on';}catch(e){}
+trial=false;try{localStorage.removeItem('undake-trial');}catch(e){}
 function setTrial(on){trial=on;try{localStorage.setItem('undake-trial',on?'on':'off');}catch(e){}
  const T={R:0.12,SR:0.1,SSR:0.08,UR:0.06};SPN.forEach(k=>SPECIAL[k].r=on?T[SPECIAL[k].tier]:SPECIAL[k].r0);
  $('trialb').textContent=on?'お試しモード：ON（特別な名前が出やすい）':'お試しモード：OFF';$('trialb').classList.toggle('on',on);$('trialtag').style.display=on?'':'none';}
@@ -1116,7 +1116,7 @@ function drawBest(){const B=rec.best,L=$('recl');L.innerHTML='';
  const row=(n,v,s)=>{const li=document.createElement('li');li.innerHTML='<div><b></b><span class="pr"></span></div><small></small>';li.querySelector('b').textContent=n;li.querySelector('.pr').textContent=v;li.querySelector('small').textContent=s;L.appendChild(li);return li;};
  const h=B.hit;row('最大ダメージ',h?fmt(h.v):'―',h?`${h.n}（${h.j}）→ ${h.e}　${h.r}人目　くわしく：${fmtLong(h.v)}`:'まだ記録なし');
  row('クリア回数',`${B.clears||0}回`,`挑戦 ${runs}回`);
- row('運の加護',kagoTxt().split('　')[0],kagoTxt().split('　').slice(1).join('　')+'\nクリア10回ごとに、特別な名前・レアな武器・ごくまれなイベントが少しずつ出やすくなる（最大1.5倍）。名簿のおすすめパーティでのクリアは数えない。');
+ row('運の加護',kagoTxt().split('　')[0],kagoTxt().split('　').slice(1).join('　')+'\nクリア10回ごとに、特別な名前・レアな武器・ごくまれなイベントが少しずつ出やすくなる（最大1.5倍）。');
  row('最速クリア',B.fast?`${B.fast.v}歩`:'―',B.fast?`勇者${B.fast.n}　${B.fast.r}人目`:'まだクリアしていない');
  row('ダメチャレ最高',B.dc?fmt(B.dc.v):'―',B.dc?`${B.dc.n}のパーティ　くわしく：${fmtLong(B.dc.v)}`:'クリアしたパーティで挑戦できる');
  row('最高所持金',B.gold?fmt(B.gold.v)+'G':'―',B.gold?`勇者${B.gold.n}　${B.gold.r}人目`:'');
@@ -1172,7 +1172,7 @@ function dcHit(m,st){let d,tag='';
   if(m.job==='狩人'&&st.round===0){d*=2n;tag='先制の一矢';}}
  return [d,tag];}
 function dcPrep(c){
- let cheat=localStorage.getItem('undake-wpcheat')==='1';let owned;const cnt=w=>cheat?99:(rec.wp[w.n]||0);const own=()=>{owned=cheat?WEAPONS.slice():WEAPONS.filter(w=>rec.wp[w.n]>0);};own();const sel=c.party.map(()=> -1);
+ let cheat=false;try{localStorage.removeItem('undake-wpcheat');}catch(e){}let owned;const cnt=w=>cheat?99:(rec.wp[w.n]||0);const own=()=>{owned=cheat?WEAPONS.slice():WEAPONS.filter(w=>rec.wp[w.n]>0);};own();const sel=c.party.map(()=> -1);
  const used=j=>sel.filter(x=>x===j).length;
  const draw=()=>{$('dcpl').innerHTML=c.party.map((m,i)=>{const cur=sel[i]>=0?owned[sel[i]]:null;
    return `<li><div class="rn"><span>${m.name}<small>${sxs(m)}${m.job}</small></span></div>
