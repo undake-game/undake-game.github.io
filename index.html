@@ -266,6 +266,8 @@ const CH={};
 ROWS.forEach(([s,st,mul,dans])=>[...s].forEach((c,i)=>CH[c]={st,mul,dan:dans?dans[i]:i}));
 ['わ','を','ん'].forEach(c=>CH[c]={special:c});
 const SMALL=['ゃ','ゅ','ょ','っ','ー'];
+// 小さい文字のつながり：1文字目には来ない。ゃゅょは普通の文字のあと。っ・ーは普通の文字かゃゅょのあと（ちゃっと、しょーぶ はOK）
+const smallOk=(p,c)=>!!p&&(!SMALL.includes(p)||('ゃゅょ'.includes(p)&&'っー'.includes(c)));
 const POOL=[...Object.keys(CH),...SMALL];
 const DAN=[3,2,1,-1,null];
 const JOBS={
@@ -299,7 +301,7 @@ let GUARD={R:0.5,SR:0.65,SSR:0.85,UR:0.95};
 
 function makeMember(job,hero,fsex,fname){
  let sp=null,x=R();if(fname)sp=SPECIAL[fname]?fname:null;else for(const k of SPN){const p=SPECIAL[k].r*LUCKB;if(x<p){sp=k;break;}x-=p;}
- const chars=[];if(sp)chars.push(...sp);else if(fname)chars.push(...fname);else while(chars.length<4){const c=pick(POOL);if(SMALL.includes(c)&&(!chars.length||SMALL.includes(chars[chars.length-1])))continue;chars.push(c);}
+ const chars=[];if(sp)chars.push(...sp);else if(fname)chars.push(...fname);else while(chars.length<4){const c=pick(POOL);if(SMALL.includes(c)&&!smallOk(chars[chars.length-1],c))continue;chars.push(c);}
  let coinc=false;if(!sp&&!fname&&SPECIAL[chars.join('')]){sp=chars.join('');coinc=true;}
  const b=JOBS[job];
  const m={name:chars.join(''),chars,job,hero,sex:fsex||(R()<0.5?'男':'女'),weapon:null,alive:true,left:false,wo:false,fol:BigInt(ri(50,500)),traits:[],atk:B(b.atk),def:B(b.def),mag:B(b.mag),spd:B(b.spd),luk:B(b.luk),maxhp:B(b.hp)};
