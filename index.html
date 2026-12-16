@@ -194,6 +194,16 @@ a.btn.xshare{display:block;text-align:center;text-decoration:none;background:#00
 #rkl{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;max-height:60vh;overflow:auto}#rkl li{display:grid;grid-template-columns:3.2em 1fr auto;gap:2px 8px;align-items:baseline;background:var(--cell);border-radius:6px;padding:8px}#rkl li.me{outline:2px solid var(--gold)}#rkl li b{font-weight:400;color:var(--gold)}#rkl .rs{text-align:right;color:var(--gold)}#rkl small{grid-column:2/4;font-size:12px;opacity:.75}
 #rkname{width:100%;min-height:44px;font:inherit;font-size:16px;padding:0 10px;background:var(--win);color:var(--ink);border:2px solid var(--dim);border-radius:6px;box-sizing:border-box}
 #stage .coinc{position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:11;text-align:center;white-space:nowrap;font-size:min(40px,10vw);color:#fff;padding:10px 22px;border-radius:12px;border:3px solid #fff;background:linear-gradient(90deg,#f55,#fc3,#5f5,#5cf,#c5f,#f55);background-size:300% 100%;text-shadow:3px 3px 0 #000;box-shadow:0 0 30px #fff;animation:bzb 4.2s forwards,rb 1s linear infinite;pointer-events:none}#stage .coinc small{display:block;font-size:16px}
+#coincov{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center}
+#coincov .cbox{text-align:center;max-width:88vw;box-sizing:border-box;padding:18px 20px;border-radius:16px;border:4px solid #fff;background:#0b1418;box-shadow:0 0 40px #fff,0 0 80px #c5f;transform:scale(.4);opacity:0;transition:transform .9s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+#coincov.on .cbox{transform:scale(1);opacity:1;animation:cglow 1.2s ease-in-out infinite alternate}
+@keyframes cglow{from{box-shadow:0 0 30px #fff,0 0 60px #c5f}to{box-shadow:0 0 50px #fff,0 0 120px #5cf}}
+#coincov .csp{width:72px;height:152px;margin:0 auto 14px;zoom:1.2;display:flex;align-items:flex-end;justify-content:center}#coincov .csp>svg{width:64px;height:auto;image-rendering:pixelated}
+#coincov .cnm{display:flex;gap:10px;justify-content:center;font-size:min(46px,11vw);color:#fff}#coincov .cnm b{font-weight:400;min-width:1em;opacity:.55}#coincov .cnm b.st{opacity:1;color:#ffe14a;text-shadow:0 0 14px #fc3;animation:cst .35s}
+@keyframes cst{0%{transform:scale(1.8)}100%{transform:scale(1)}}
+#coincov .cjb{margin-top:8px;color:var(--dim);font-size:16px}
+#coincov.done .cbox{background:linear-gradient(90deg,#f55,#fc3,#5f5,#5cf,#c5f,#f55);background-size:300% 100%;animation:rb 1s linear infinite}#coincov.done .cnm b.st{color:#fff;text-shadow:3px 3px 0 #000}#coincov.done .cjb{color:#fff}
+#coincov.out{transition:opacity .5s;opacity:0}
 #endd{color:var(--dim);margin:0 0 12px;white-space:pre-line}
 .dt{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;font-size:15px;margin:8px 0}.dt b{font-weight:400}
 .tr{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.tr span{font-size:13px;background:var(--cell);border-radius:4px;padding:2px 6px}.tr em{font-style:normal;color:var(--gold)}
@@ -926,22 +936,31 @@ function form(snap,sid,heroOnly){curId='';bgKind=-1;document.querySelectorAll('#
  scene('road','旅立ちの村',0);hud();
  hid=G.party.map((m,i)=>!heroOnly||i===0);G.party.forEach((m,i)=>{if(hid[i])m.name='？？？？';});upd(cur(),false);cards.forEach((c,i)=>{if(hid[i])c.classList.add('rolling');});
  const TI={R:1,SR:2,SSR:3,UR:4},TN=['','R','SR','SSR','UR'];
- const rare=G.party.map(m=>m.sp?TI[SPECIAL[m.sp].tier]:m.zoro===5?4:m.zoro?2:0);const top=Math.max(...rare);const ext=rare.some(x=>x)&&!sid?6+Math.max(...rare)*3:0;
+ const ci=sid?-1:G.party.findIndex(m=>m.coinc);const rare=G.party.map((m,i)=>i===ci?0:m.sp?TI[SPECIAL[m.sp].tier]:m.zoro===5?4:m.zoro?2:0);const top=Math.max(...rare);const ext=rare.some(x=>x)&&!sid?6+Math.max(...rare)*3:0;
  const lim=(heroOnly?14:sid?12:22)+ext;
  G.party.forEach((m,i)=>{if(rare[i]&&hid[i]&&!sid)cards[i].classList.add('rr','t'+rare[i]);});
  if(ext)setTimeout(()=>{const st=$('stage'),o=document.createElement('div');o.className='omen t'+top;const zo=G.party.some((m,i)=>rare[i]===top&&m.zoro&&!m.sp);o.textContent=top===4?(zo?'伝説の名 確定':'UR 確定'):zo?'！ ゾロ目 確定 ！':`！！ ${TN[top]} 確定 ！！`;if(top===4)anim(document.body,'urf');st.appendChild(o);anim(st,'qk');setTimeout(()=>o.remove(),1600);},300);
  const iv=setInterval(()=>{n++;
-  G.party.forEach((m,i)=>{if(heroOnly&&i>0)return;const L4=[...fin[i]];const off=rare[i]&&!sid?ext:0;m.name=L4.map((c,j)=>n>lim-14-ext+off+i*3+j*2?c:pick(POOL)).join('');
+  G.party.forEach((m,i)=>{if(heroOnly&&i>0)return;if(i===ci){m.name=Array.from({length:4},()=>pick(POOL)).join('');return;}const L4=[...fin[i]];const off=rare[i]&&!sid?ext:0;m.name=L4.map((c,j)=>n>lim-14-ext+off+i*3+j*2?c:pick(POOL)).join('');
    if(hid[i]&&n>lim-14-ext+off+i*3+(L4.length-1)*2){sfx(rare[i]>=4?'ur':rare[i]?'rare':'reveal');cards[i].classList.remove('rr','t1','t2','t3','t4');if(rare[i])cards[i].classList.add('fr','t'+rare[i]);hid[i]=false;m.name=fin[i];cards[i].classList.remove('rolling');upd(cur(),false);cards[i].querySelectorAll('.rk').forEach(el=>anim(el,'up'));anim(cards[i],'act');}});
   upd(cur(),false);
-  if(n>lim+2){hid=hid.map(()=>false);clearInterval(iv);G.party.forEach((m,i)=>m.name=fin[i]);cards.forEach(c=>c.classList.remove('rolling'));upd(cur(),false);
+  if(n>lim+2&&ci>=0&&hid[ci]){clearInterval(iv);coincReveal(ci,fin[ci],()=>{hid[ci]=false;G.party[ci].name=fin[ci];cards[ci].classList.remove('rolling');cards[ci].classList.add('fr','t4');upd(cur(),false);n=lim+3;fin2();});return;}
+  if(n>lim+2){clearInterval(iv);fin2();}
+ },70);
+ function fin2(){{hid=hid.map(()=>false);G.party.forEach((m,i)=>m.name=fin[i]);cards.forEach(c=>c.classList.remove('rolling'));upd(cur(),false);
    addLog(`勇者${G.party[0].name}が旅立った。`,'sys');
    addLog(`仲間は${G.party.slice(1).map(m=>m.job+'の'+m.name).join('、')}。`,'sys');
    G.party.filter(m=>m.sp).forEach(m=>addLog(`★ ${SPECIAL[m.sp].tier}「${m.name}」が出た！`,'big'));if(G.bless)addLog(`★ 特別な名前の加護で、勇者のHPと守りが${G.bless}倍になった！`,'good');
    showPower();
    phase='play';$('go').disabled=false;$('go').textContent='すすむ';
-   if(auto)setTimeout(go,600);}
- },70);}
+   if(auto)setTimeout(go,600);}}}
+function coincReveal(i,name,done){const m=G.party[i];const ov=document.createElement('div');ov.id='coincov';document.body.appendChild(ov);
+ try{if(bgmName)playBgm(null);}catch(e){}sfx('hurt');
+ const L=[...name];
+ setTimeout(()=>{ov.innerHTML=`<div class="cbox"><div class="csp">${mystSprite(false)}</div><div class="cnm">${L.map(()=>'<b>？</b>').join('')}</div><div class="cjb">？？？</div></div>`;ov.classList.add('on');sfx('rare');
+  const bs=[...ov.querySelectorAll('.cnm b')];let stop=0;const sp=setInterval(()=>{bs.forEach((b,j)=>{if(j>=stop)b.textContent=pick(POOL);});},60);
+  const next=()=>{bs[stop].textContent=L[stop];bs[stop].classList.add('st');sfx(stop===L.length-1?'ur':'reveal');stop++;if(stop<L.length)setTimeout(next,stop===L.length-1?1300:750);else{clearInterval(sp);ov.querySelector('.csp').innerHTML=charSprite(m);ov.querySelector('.cjb').textContent=sxs(m)+m.job;ov.classList.add('done');setTimeout(()=>{ov.classList.add('out');setTimeout(()=>{ov.remove();done();},500);},1600);}};
+  setTimeout(next,1400);},900);}
 function reroll(){
  if(phase==='roll'||phase==='pick'||shopDone)return;
  if(phase==='play'&&(G.turn>0||playing)){openD('rerd');return;}
