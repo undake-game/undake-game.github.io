@@ -196,7 +196,7 @@ a.btn.xshare{display:block;text-align:center;text-decoration:none;background:#00
 #stage .coinc{position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:11;text-align:center;white-space:nowrap;font-size:min(40px,10vw);color:#fff;padding:10px 22px;border-radius:12px;border:3px solid #fff;background:linear-gradient(90deg,#f55,#fc3,#5f5,#5cf,#c5f,#f55);background-size:300% 100%;text-shadow:3px 3px 0 #000;box-shadow:0 0 30px #fff;animation:bzb 4.2s forwards,rb 1s linear infinite;pointer-events:none}#stage .coinc small{display:block;font-size:16px}
 #coincov{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.86)}
 #coincov .cflyc{position:fixed;margin:0;z-index:1000;transform-origin:center;box-sizing:border-box}
-#coincov .cflyc.fly{transition:transform 6.5s cubic-bezier(.4,0,.2,1),box-shadow .5s}
+#coincov .cflyc.fly{transition:transform 2.6s cubic-bezier(.3,0,.2,1),box-shadow .5s}
 #coincov .cflyc .nm{white-space:nowrap}#coincov .cflyc .nm i.cl{display:inline;font-style:normal;margin-right:.35em;opacity:.55;color:#fff}#coincov .cflyc .nm i.cl.st{opacity:1;color:#ffe14a;text-shadow:0 0 8px #fc3}
 #coincov.g1 .cflyc{box-shadow:0 0 8px #fff5}#coincov.g2 .cflyc{box-shadow:0 0 16px #fff9,0 0 28px #c5f6}#coincov.g3 .cflyc{box-shadow:0 0 24px #fff,0 0 48px #c5f}#coincov.g4 .cflyc{box-shadow:0 0 34px #fff,0 0 80px #5cf}
 #coincov.done .cflyc{box-shadow:0 0 0 3px #fff,0 0 30px #fc3,0 0 80px #c5f}#coincov.done .cflyc .nm i.cl.st{color:#fff;background:linear-gradient(90deg,#f55,#fc3,#5f5,#5cf,#c5f,#f55);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rb 1s linear infinite;text-shadow:none}
@@ -964,8 +964,8 @@ function coincReveal(i,name,done){const ov=document.createElement('div');ov.id='
    clearInterval(sp);hid[i]=false;G.party[i].name=name;src.classList.remove('rolling');src.classList.add('fr','t4');upd(cur(),false);
    const keep=cl.style.cssText;cl.innerHTML=src.innerHTML;cl.className=src.className+' cflyc fly';cl.style.cssText=keep;cl.style.visibility='visible';
    const n2=cl.querySelector('.nm');if(n2)n2.innerHTML=L.map(c=>`<i class="cl st">${c}</i>`).join('');ov.classList.add('done');
-   setTimeout(()=>{ov.classList.add('out');setTimeout(()=>{ov.remove();src.style.visibility='';done();},500);},1800);};
-  setTimeout(next,1400);},900);}
+   setTimeout(()=>{ov.classList.add('out');setTimeout(()=>{ov.remove();src.style.visibility='';done();},500);},4500);};
+  setTimeout(next,3000);},900);}
 const DEMO=false;
 function demoForm(kind){if(phase==='roll'||phase==='pick')return;try{$('ros').close();}catch(e){}auto=false;$('auto').setAttribute('aria-pressed','false');
  const sex=lastSex||'男';const party=[makeMember('勇者',true,sex),...[...CREW].sort(()=>R()-.5).slice(0,3).map(j=>makeMember(j,false))];
