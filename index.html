@@ -195,9 +195,9 @@ a.btn.xshare{display:block;text-align:center;text-decoration:none;background:#00
 #rkname{width:100%;min-height:44px;font:inherit;font-size:16px;padding:0 10px;background:var(--win);color:var(--ink);border:2px solid var(--dim);border-radius:6px;box-sizing:border-box}
 #stage .coinc{position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:11;text-align:center;white-space:nowrap;font-size:min(40px,10vw);color:#fff;padding:10px 22px;border-radius:12px;border:3px solid #fff;background:linear-gradient(90deg,#f55,#fc3,#5f5,#5cf,#c5f,#f55);background-size:300% 100%;text-shadow:3px 3px 0 #000;box-shadow:0 0 30px #fff;animation:bzb 4.2s forwards,rb 1s linear infinite;pointer-events:none}#stage .coinc small{display:block;font-size:16px}
 #coincov{position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center}
-#coincov .cbox{text-align:center;max-width:88vw;box-sizing:border-box;padding:18px 20px;border-radius:16px;border:4px solid #fff;background:#0b1418;box-shadow:0 0 40px #fff,0 0 80px #c5f;transform:scale(.4);opacity:0;transition:transform .9s cubic-bezier(.2,1.4,.4,1),opacity .4s}
-#coincov.on .cbox{transform:scale(1);opacity:1;animation:cglow 1.2s ease-in-out infinite alternate}
-@keyframes cglow{from{box-shadow:0 0 30px #fff,0 0 60px #c5f}to{box-shadow:0 0 50px #fff,0 0 120px #5cf}}
+#coincov .cbox{text-align:center;max-width:88vw;box-sizing:border-box;padding:18px 20px;border-radius:16px;border:3px solid #555;background:#0b1418;transform:scale(.6);opacity:0;transition:opacity .25s,transform 6.5s cubic-bezier(.35,0,.25,1),box-shadow .5s,border-color .5s}
+#coincov.on .cbox{opacity:1}#coincov.zoom .cbox{transform:scale(1.18)}
+#coincov.g1 .cbox{border-color:#888;box-shadow:0 0 12px #fff6}#coincov.g2 .cbox{border-color:#bbb;box-shadow:0 0 24px #fffa,0 0 40px #c5f6}#coincov.g3 .cbox{border-color:#fff;box-shadow:0 0 36px #fff,0 0 70px #c5f}#coincov.g4 .cbox{border-color:#fff;box-shadow:0 0 50px #fff,0 0 120px #5cf}
 #coincov .csp{width:72px;height:152px;margin:0 auto 14px;zoom:1.2;display:flex;align-items:flex-end;justify-content:center}#coincov .csp>svg{width:64px;height:auto;image-rendering:pixelated}
 #coincov .cnm{display:flex;gap:10px;justify-content:center;font-size:min(46px,11vw);color:#fff}#coincov .cnm b{font-weight:400;min-width:1em;opacity:.55}#coincov .cnm b.st{opacity:1;color:#ffe14a;text-shadow:0 0 14px #fc3;animation:cst .35s}
 @keyframes cst{0%{transform:scale(1.8)}100%{transform:scale(1)}}
@@ -234,7 +234,7 @@ a.btn.xshare{display:block;text-align:center;text-decoration:none;background:#00
 <dialog id="mem" class="win"><div id="memb"></div><button class="btn" data-close>とじる</button></dialog>
 <dialog id="shop" class="win"><div class="shopkeep" id="shk"></div><div id="shpp"></div><ul id="shopl"></ul><p id="shpmsg"></p><button class="btn" id="shopx">店を出る</button></dialog>
 <dialog id="endg" class="win"><h2 id="endh">冒険おわり</h2><p id="endt"></p><p id="endd"></p><div id="endst"></div><div style="display:grid;gap:8px"><a class="btn xshare" id="endx" target="_blank" rel="noopener">Xでシェア</a><button class="btn" id="enddc">このパーティでダメチャレ</button><button class="btn sub" id="endlog">この冒険のログを見る</button><button class="btn sub" id="svend">このパーティを保存</button><button class="btn" id="again">次の勇者へ</button></div></dialog>
-<dialog id="ros" class="win"><h2>パーティ名簿</h2><button class="btn" id="dcopen" style="margin-bottom:8px">ダメージチャレンジ</button><p class="note">保存したパーティで何度でも挑戦できる。能力は同じでも、運は毎回ちがう。</p><ul id="presl" class="dcl" hidden style="display:none"></ul><p class="rr" style="margin:12px 0 0">保存したパーティ</p><button class="btn" id="svnow" style="margin:10px 0 0">いまのパーティを保存</button><ul id="rosl"></ul><button class="btn sub" data-close>とじる</button></dialog>
+<dialog id="ros" class="win"><h2>パーティ名簿</h2><div id="demob" style="display:none;margin-bottom:10px;padding:10px;border:2px dashed var(--gold);border-radius:8px"><p class="note" style="margin:0 0 6px">演出テスト（Claudeの中だけ）</p><div style="display:grid;gap:6px"><button class="btn" id="demo1">ふつうのさくしゃ</button><button class="btn" id="demo2">偶然の一致のさくしゃ</button></div></div><button class="btn" id="dcopen" style="margin-bottom:8px">ダメージチャレンジ</button><p class="note">保存したパーティで何度でも挑戦できる。能力は同じでも、運は毎回ちがう。</p><ul id="presl" class="dcl" hidden style="display:none"></ul><p class="rr" style="margin:12px 0 0">保存したパーティ</p><button class="btn" id="svnow" style="margin:10px 0 0">いまのパーティを保存</button><ul id="rosl"></ul><button class="btn sub" data-close>とじる</button></dialog>
 <dialog id="help" class="win"><h2>ルール</h2><div class="note" style="font-size:14px;color:var(--ink);line-height:1.7"><p style="margin:0 0 10px">勇者と仲間3人で魔王をめざす。やることはボタンを押すだけ。あとは全部、運で決まる。</p><p style="margin:0 0 10px">仲間の職業と名前はランダム。名前は4文字で、1文字ずつ能力に効く。行で上がる能力が、段で上がる量が決まる（あ段がいちばん多く、お段は博打）。</p><p style="margin:0 0 10px">能力はF→E→D→C→B→A→S→SS→SSSの順に上がる。その先は、たどり着いてからのお楽しみ。</p><p style="margin:0 0 10px">お店は村と、4・7階の踊り場に出る。薬草セットとふっかつの花は、買っておくとピンチのときに自動で使われる。お店が出たらオートは一時停止する。</p><p style="margin:0">ほかにも、ごくまれに何かが起きる。</p></div><button class="btn" data-close style="width:100%;margin-top:14px">とじる</button></dialog>
 <script>
 const R=Math.random;
@@ -957,10 +957,17 @@ function form(snap,sid,heroOnly){curId='';bgKind=-1;document.querySelectorAll('#
 function coincReveal(i,name,done){const m=G.party[i];const ov=document.createElement('div');ov.id='coincov';document.body.appendChild(ov);
  try{if(bgmName)playBgm(null);}catch(e){}sfx('hurt');
  const L=[...name];
- setTimeout(()=>{ov.innerHTML=`<div class="cbox"><div class="csp">${mystSprite(false)}</div><div class="cnm">${L.map(()=>'<b>？</b>').join('')}</div><div class="cjb">？？？</div></div>`;ov.classList.add('on');sfx('rare');
+ setTimeout(()=>{ov.innerHTML=`<div class="cbox"><div class="csp">${mystSprite(false)}</div><div class="cnm">${L.map(()=>'<b>？</b>').join('')}</div><div class="cjb">？？？</div></div>`;ov.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>ov.classList.add('zoom')));
   const bs=[...ov.querySelectorAll('.cnm b')];let stop=0;const sp=setInterval(()=>{bs.forEach((b,j)=>{if(j>=stop)b.textContent=pick(POOL);});},60);
-  const next=()=>{bs[stop].textContent=L[stop];bs[stop].classList.add('st');sfx(stop===L.length-1?'ur':'reveal');stop++;if(stop<L.length)setTimeout(next,stop===L.length-1?1300:750);else{clearInterval(sp);ov.querySelector('.csp').innerHTML=charSprite(m);ov.querySelector('.cjb').textContent=sxs(m)+m.job;ov.classList.add('done');setTimeout(()=>{ov.classList.add('out');setTimeout(()=>{ov.remove();done();},500);},1600);}};
+  const next=()=>{bs[stop].textContent=L[stop];bs[stop].classList.add('st');ov.classList.add('g'+(stop+1));sfx(stop===L.length-1?'ur':'reveal');stop++;if(stop<L.length)setTimeout(next,stop===L.length-1?1300:750);else{clearInterval(sp);ov.querySelector('.csp').innerHTML=charSprite(m);ov.querySelector('.cjb').textContent=sxs(m)+m.job;ov.classList.add('done');setTimeout(()=>{ov.classList.add('out');setTimeout(()=>{ov.remove();done();},500);},1600);}};
   setTimeout(next,1400);},900);}
+const DEMO=false;
+function demoForm(kind){if(phase==='roll'||phase==='pick')return;try{$('ros').close();}catch(e){}auto=false;$('auto').setAttribute('aria-pressed','false');
+ const sex=lastSex||'男';const party=[makeMember('勇者',true,sex),...[...CREW].sort(()=>R()-.5).slice(0,3).map(j=>makeMember(j,false))];
+ const i=1+Math.floor(R()*3);const m=makeMember(party[i].job,false,null,'さくしゃ');
+ if(kind==='coinc'){m.coinc=true;m.maxhp*=10n;STATS.forEach(k=>m[k]*=10n);m.luk+=777n;m.traits.push(['★','偶然の一致：ふつうの抽選で名前がたまたまそろった。全能力さらに10倍、運+777']);m.hp=m.maxhp;}
+ party[i]=m;phase='idle';form(party.map(x=>structuredClone(x)),null,false);}
+if(DEMO){$('demob').style.display='';$('demo1').onclick=()=>demoForm('normal');$('demo2').onclick=()=>demoForm('coinc');}
 function reroll(){
  if(phase==='roll'||phase==='pick'||shopDone)return;
  if(phase==='play'&&(G.turn>0||playing)){openD('rerd');return;}
