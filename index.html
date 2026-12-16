@@ -376,8 +376,9 @@ function equip(m,w,force){
  if(w.x)m[w.k]*=w.v;else m[w.k]+=w.v;m.weapon=w;
  L(`${m.name}は${w.n}を装備した！ ${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v}${ow?`（${ow.n}は捨てた）`:''}`,w.x?'big':'good');}
 let LUCKB=1;
-const LUKP=()=>{let mx=0n;for(const m of (G&&G.party)||[])if(m.alive&&!m.left&&m.luk>mx)mx=m.luk;return 1+0.005*(mx>0n?mx.toString().length:0);},LK=()=>LUCKB*LUKP();
+const LUKP=()=>{let mx=0n;for(const m of (G&&G.party)||[])if(m.alive&&!m.left&&m.luk>0n)mx+=m.luk;return 1+0.005*(mx>0n?mx.toString().length:0);},LK=()=>LUCKB*LUKP();
 function findWeapon(){
+ if(G&&author()&&R()<0.5){L('作者「ここで無量大数の剣を拾う」','big');return WEAPONS.find(w=>w.t===6);}
  const x=R(),L_=LK();if(x<0.0001*L_)return WEAPONS.find(w=>w.t===6);if(x<0.001*L_)return WEAPONS.find(w=>w.t===7);if(x<0.002*L_)return WEAPONS.find(w=>w.t===5);if(x<0.0022*L_)return WEAPONS.find(w=>w.t===4);
  if(R()<0.02*LK())return pick(WEAPONS.filter(w=>w.t===8));
  const t=Math.min(2,Math.floor((G.floor-1)/3));const r=R();const tier=r<0.15?Math.min(2,t+1):r<0.45?Math.max(0,t-1):t;
