@@ -299,12 +299,13 @@ let GUARD={R:0.5,SR:0.65,SSR:0.85,UR:0.95};
 function makeMember(job,hero,fsex,fname){
  let sp=null,x=R();if(fname)sp=SPECIAL[fname]?fname:null;else for(const k of SPN){const p=SPECIAL[k].r*LUCKB;if(x<p){sp=k;break;}x-=p;}
  const chars=[];if(sp)chars.push(...sp);else if(fname)chars.push(...fname);else while(chars.length<4){const c=pick(POOL);if(SMALL.includes(c)&&(!chars.length||SMALL.includes(chars[chars.length-1])))continue;chars.push(c);}
+ let coinc=false;if(!sp&&!fname&&SPECIAL[chars.join('')]){sp=chars.join('');coinc=true;}
  const b=JOBS[job];
  const m={name:chars.join(''),chars,job,hero,sex:fsex||(R()<0.5?'男':'女'),weapon:null,alive:true,left:false,wo:false,fol:BigInt(ri(50,500)),traits:[],atk:B(b.atk),def:B(b.def),mag:B(b.mag),spd:B(b.spd),luk:B(b.luk),maxhp:B(b.hp)};
  const add=(k,v)=>{v=BigInt(v);if(k==='hp')m.maxhp+=v*4n;else m[k]+=v;};
  if(sp==='やじゅう'){m.nosex=true;m.sex='男';m.traits.push(['－','性別なし']);}
  else if(m.sex==='男'){add('hp',2);add('def',1);m.traits.push(['♂','HP+8 守+1']);}else{add('mag',1);add('luk',2);m.traits.push(['♀','魔+1 運+2']);}
- if(sp){SPECIAL[sp].f(m);m.traits.push(['★',SPECIAL[sp].t]);m.sp=sp;m.hp=m.maxhp;return m;}
+ if(sp){SPECIAL[sp].f(m);m.traits.push(['★',SPECIAL[sp].t]);if(coinc)m.traits.push(['★','偶然の一致：ふつうの抽選で、名前がたまたまそろった']);m.sp=sp;m.hp=m.maxhp;return m;}
  let last=null;
  chars.forEach((c,i)=>{
   if(SMALL.includes(c)){
