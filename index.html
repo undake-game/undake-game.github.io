@@ -193,6 +193,7 @@ dialog li{padding:6px 8px;background:var(--cell);border-radius:5px}
 a.btn.xshare{display:block;text-align:center;text-decoration:none;background:#000;color:#fff;border-color:#fff}
 #rkl{list-style:none;margin:10px 0;padding:0;display:grid;gap:6px;max-height:60vh;overflow:auto}#rkl li{display:grid;grid-template-columns:3.2em 1fr auto;gap:2px 8px;align-items:baseline;background:var(--cell);border-radius:6px;padding:8px}#rkl li.me{outline:2px solid var(--gold)}#rkl li b{font-weight:400;color:var(--gold)}#rkl .rs{text-align:right;color:var(--gold)}#rkl small{grid-column:2/4;font-size:12px;opacity:.75}
 #rkname{width:100%;min-height:44px;font:inherit;font-size:16px;padding:0 10px;background:var(--win);color:var(--ink);border:2px solid var(--dim);border-radius:6px;box-sizing:border-box}
+#stage .coinc{position:absolute;left:50%;top:18%;transform:translateX(-50%);z-index:11;text-align:center;white-space:nowrap;font-size:min(40px,10vw);color:#fff;padding:10px 22px;border-radius:12px;border:3px solid #fff;background:linear-gradient(90deg,#f55,#fc3,#5f5,#5cf,#c5f,#f55);background-size:300% 100%;text-shadow:3px 3px 0 #000;box-shadow:0 0 30px #fff;animation:bzb 4.2s forwards,rb 1s linear infinite;pointer-events:none}#stage .coinc small{display:block;font-size:16px}
 #endd{color:var(--dim);margin:0 0 12px;white-space:pre-line}
 .dt{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;font-size:15px;margin:8px 0}.dt b{font-weight:400}
 .tr{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.tr span{font-size:13px;background:var(--cell);border-radius:4px;padding:2px 6px}.tr em{font-style:normal;color:var(--gold)}
@@ -305,7 +306,7 @@ function makeMember(job,hero,fsex,fname){
  const add=(k,v)=>{v=BigInt(v);if(k==='hp')m.maxhp+=v*4n;else m[k]+=v;};
  if(sp==='やじゅう'){m.nosex=true;m.sex='男';m.traits.push(['－','性別なし']);}
  else if(m.sex==='男'){add('hp',2);add('def',1);m.traits.push(['♂','HP+8 守+1']);}else{add('mag',1);add('luk',2);m.traits.push(['♀','魔+1 運+2']);}
- if(sp){SPECIAL[sp].f(m);m.traits.push(['★',SPECIAL[sp].t]);if(coinc)m.traits.push(['★','偶然の一致：ふつうの抽選で、名前がたまたまそろった']);m.sp=sp;m.hp=m.maxhp;return m;}
+ if(sp){SPECIAL[sp].f(m);m.traits.push(['★',SPECIAL[sp].t]);if(coinc){m.coinc=true;m.maxhp*=10n;STATS.forEach(k=>m[k]*=10n);m.luk+=777n;m.traits.push(['★','偶然の一致：ふつうの抽選で名前がたまたまそろった。全能力さらに10倍、運+777']);}m.sp=sp;m.hp=m.maxhp;return m;}
  let last=null;
  chars.forEach((c,i)=>{
   if(SMALL.includes(c)){
@@ -1007,7 +1008,10 @@ const PWT=[[1500,15],[1650,17],[1960,21],[2100,23],[2190,25],[2280,28],[2360,32]
 function clearEst(p,pw){if(p.some(m=>m.author))return 100;const ts=p.filter(m=>m.sp).map(m=>({R:60,SR:85,SSR:95,UR:99})[SPECIAL[m.sp].tier]);
  const n=pw>1000000n?6000:Number(pw);let v=PWT[0][1];for(let i=0;i<PWT.length;i++){if(n>=PWT[i][0])v=i+1<PWT.length&&n<PWT[i+1][0]?PWT[i][1]+(PWT[i+1][1]-PWT[i][1])*(n-PWT[i][0])/(PWT[i+1][0]-PWT[i][0]):PWT[i][1];}
  v=Math.min(80,v);return Math.max(v,...ts,0);}
-function showPower(){const pw=powerOf(G.party),est=clearEst(G.party,pw);let prev=null;try{const x=localStorage.getItem('undake-lastpw');if(x)prev=BigInt(x);}catch(e){}
+function showPower(){const co=G.party.find(m=>m.coinc);if(co){rec.ev.coinc=(rec.ev.coinc||0)+1;save();addLog(`★★★ 偶然の一致！ ${co.name}の名前が、ふつうの抽選でたまたまそろった！ 全能力さらに10倍、運+777`,'big');
+  const s=document.createElement('span');s.className='pop coinc';s.innerHTML=`偶然の一致！<small>${co.name}　約3,700万分の1</small>`;$('stage').appendChild(s);sfx('rare');setTimeout(()=>sfx('clear'),600);setTimeout(()=>s.remove(),4200);
+  setTimeout(()=>showPower2(),4300);return;}showPower2();}
+function showPower2(){const pw=powerOf(G.party),est=clearEst(G.party,pw);let prev=null;try{const x=localStorage.getItem('undake-lastpw');if(x)prev=BigInt(x);}catch(e){}
  if(!(G.sid&&String(G.sid).startsWith('preset-')))try{localStorage.setItem('undake-lastpw',pw.toString());}catch(e){}
  const df=prev==null?'':pw>prev?`（前回より +${fmt(pw-prev)}）`:pw<prev?`（前回より -${fmt(prev-pw)}）`:'（前回と同じ）';
  const e=est>=100?'必ず勝てる':`約${Math.round(est/5)*5}%`;
@@ -1092,7 +1096,7 @@ function recTabs(){
  const RN={isekai:'異世界転生',rewind:'時間の巻き戻し',wish:'願いの龍',shini:'しにがみ',kin:'きんのスライム',muryo:'無量大数スライム',cut:'打ち切り'};
  const EV=[['treasure','宝箱','1歩ごと 14%'],['trap','落とし穴','1歩ごと 9%'],['village','村','1歩ごと 11%'],['shop','お店','村・行商人・4階と7階']]
   .concat(WN.map((n,i)=>['w'+i,n,'1歩ごと 1.9%']).filter((x,i)=>i!==3))
-  .concat([['key','古びた鍵','1歩ごと 0.25%'],['door','隠し部屋','鍵を持って次の階へ'],['scroll','ビッグバンの巻物','占い師・吟遊詩人の 3%']])
+  .concat([['key','古びた鍵','1歩ごと 0.25%'],['door','隠し部屋','鍵を持って次の階へ'],['scroll','ビッグバンの巻物','占い師・吟遊詩人の 3%'],['coinc','偶然の一致','名前の抽選で 1人あたり 約3,700万分の1']])
   .concat(['伝説の剣','女神の復活','数字のバグ','ワープゾーン'].map((n,i)=>['m'+i,n,'1歩ごと 0.75%']))
   .concat(['隕石','バナナの皮','散歩中の魔王'].map((n,i)=>['d'+i,n,'1歩ごと 0.04%']))
   .concat(RARE.map(([k,p])=>['r_'+k,RN[k],'1歩ごと '+pc(p*100)]));
