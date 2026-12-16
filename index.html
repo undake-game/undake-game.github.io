@@ -933,7 +933,7 @@ async function play(){
  if(auto){await wait(400/speed);if(auto&&!playing&&phase==='play')go();}}
 function form(snap,sid,heroOnly){curId='';bgKind=-1;document.querySelectorAll('#stage .pwtag').forEach(x=>x.remove());
  newGame(snap);G.sid=sid||null;Q=[];allLog=[];msg.innerHTML='';phase='roll';$('go').disabled=true;
- buildCards();const fin=G.party.map(m=>m.name);let n=0;
+ hid=G.party.map((m,i)=>!heroOnly||i===0);buildCards();const fin=G.party.map(m=>m.name);let n=0;
  scene('road','旅立ちの村',0);hud();
  hid=G.party.map((m,i)=>!heroOnly||i===0);G.party.forEach((m,i)=>{if(hid[i])m.name='？？？？';});upd(cur(),false);cards.forEach((c,i)=>{if(hid[i])c.classList.add('rolling');});
  const TI={R:1,SR:2,SSR:3,UR:4},TN=['','R','SR','SSR','UR'];
