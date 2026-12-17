@@ -34,6 +34,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3p
 #app{max-width:560px;margin:auto;min-height:100dvh;display:flex;flex-direction:column;gap:8px;padding:8px 8px 0}
 #hud{display:flex;align-items:center;gap:8px;padding:4px 10px}
 #hud h1{margin:0;font-size:17px;font-weight:400;color:var(--gold);white-space:nowrap}
+html[lang=en] #hud h1{font-size:14px}html[lang=en] .coinc{font-size:min(32px,8vw)}
 #floors{display:flex;gap:2px;flex:1}
 #floors i{flex:1;height:10px;background:#1d4c53;border-radius:2px}
 #floors i.on{background:var(--gold)}#floors i.boss{background:#5a1f2e}#floors i.boss.on{background:var(--acc)}
@@ -226,7 +227,7 @@ a.btn.xshare{display:block;text-align:center;text-decoration:none;background:#00
 <dialog id="rkreg" class="win"><h2>ランキングに登録</h2><p class="note">ランキングに出す名前（12文字まで）。みんなに見えるので、本名は入れないでね。</p><input id="rkname" maxlength="12" autocomplete="nickname"><p class="note" id="rkerr" style="color:var(--bad)"></p><div style="display:grid;gap:8px"><button class="btn" id="rkgo">登録する</button><button class="btn sub" data-close>やめる</button></div></dialog>
 <dialog id="team" class="win"><h2>選抜チーム</h2><p class="note" id="tmn"></p><ul id="tml" style="list-style:none;margin:10px 0;padding:0;display:grid;gap:6px"></ul><div style="display:grid;gap:8px"><button class="btn" id="tmgo">このチームで武器選びへ</button><button class="btn sub" data-close>やめる</button></div></dialog>
 <dialog id="dcprep" class="win"><h2>武器を選ぶ</h2><p class="note" id="dcpn"></p><button class="btn" id="dcsyn" style="margin-top:8px;width:100%;display:none"></button><button class="btn sub" id="dcpch" hidden style="display:none"></button><ul id="dcpl" class="dcl" style="list-style:none;margin:10px 0;padding:0;display:grid;gap:8px"></ul><div style="display:grid;gap:8px"><button class="btn" id="dcpgo">この装備で挑戦</button><button class="btn sub" data-close>やめる</button></div></dialog>
-<dialog id="dex" class="win"><h2>戦歴</h2><p class="note" id="dexs"></p><button class="btn sub" id="trialb" style="display:none"></button><div id="rect"></div><ul id="recl"></ul><div style="display:grid;gap:8px"><button class="btn sub" id="helpb">ルールを見る</button><button class="btn" data-close>とじる</button></div></dialog>
+<dialog id="dex" class="win"><h2>戦歴</h2><p class="note" id="dexs"></p><button class="btn sub" id="trialb" style="display:none"></button><div id="rect"></div><ul id="recl"></ul><div style="display:grid;gap:8px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn sub" id="helpb">ルールを見る</button><button class="btn sub" id="langb" data-noi18n onclick="setLang(LANG==='en'?'ja':'en')"></button></div><button class="btn" data-close>とじる</button></div></dialog>
 <dialog id="logd" class="win"><h2>冒険のログ</h2><select id="logs" style="width:100%;min-height:40px;font:inherit;font-size:15px;background:var(--cell);color:var(--ink);border:2px solid var(--dim);border-radius:6px;margin-bottom:8px"></select><div id="logl"></div><button class="btn" data-close style="margin-top:10px">とじる</button></dialog>
 <dialog id="mem" class="win"><div id="memb"></div><button class="btn" data-close>とじる</button></dialog>
 <dialog id="shop" class="win"><div class="shopkeep" id="shk"></div><div id="shpp"></div><ul id="shopl"></ul><p id="shpmsg"></p><button class="btn" id="shopx">店を出る</button></dialog>
@@ -234,10 +235,70 @@ a.btn.xshare{display:block;text-align:center;text-decoration:none;background:#00
 <dialog id="ros" class="win"><h2>パーティ名簿</h2><div id="demob" style="display:none;margin-bottom:10px;padding:10px;border:2px dashed var(--gold);border-radius:8px"><p class="note" style="margin:0 0 6px">演出テスト（Claudeの中だけ）</p><div style="display:grid;gap:6px"><button class="btn" id="demo1">ふつうのさくしゃ</button><button class="btn" id="demo2">偶然の一致のさくしゃ</button></div></div><button class="btn" id="dcopen" style="margin-bottom:8px">ダメージチャレンジ</button><p class="note">保存したパーティで何度でも挑戦できる。能力は同じでも、運は毎回ちがう。</p><ul id="presl" class="dcl" hidden style="display:none"></ul><p class="rr" style="margin:12px 0 0">保存したパーティ</p><button class="btn" id="svnow" style="margin:10px 0 0">いまのパーティを保存</button><ul id="rosl"></ul><button class="btn sub" data-close>とじる</button></dialog>
 <dialog id="help" class="win"><h2>ルール</h2><div class="note" style="font-size:14px;color:var(--ink);line-height:1.7"><p style="margin:0 0 10px">勇者と仲間3人で魔王をめざす。やることはボタンを押すだけ。あとは全部、運で決まる。</p><p style="margin:0 0 10px">仲間の職業と名前はランダム。名前は4文字で、1文字ずつ能力に効く。行で上がる能力が、段で上がる量が決まる（あ段がいちばん多く、お段は博打）。</p><p style="margin:0 0 10px">能力はF→E→D→C→B→A→S→SS→SSSの順に上がる。その先は、たどり着いてからのお楽しみ。</p><p style="margin:0 0 10px">お店は村と、4・7階の踊り場に出る。薬草セットとふっかつの花は、買っておくとピンチのときに自動で使われる。お店が出たらオートは一時停止する。</p><p style="margin:0">ほかにも、ごくまれに何かが起きる。</p></div><button class="btn" data-close style="width:100%;margin-top:14px">とじる</button></dialog>
 <script>
+const LANG=(()=>{try{const s=localStorage.getItem('lang');if(s==='ja'||s==='en')return s;}catch(e){}return /^ja/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')?'ja':'en';})();
+const I18N=(()=>{if(LANG!=='en')return {tx:s=>s,on:false};
+ const DICT={
+  '勇者':'Hero','戦士':'Warrior','魔法使い':'Mage','僧侶':'Priest','盗賊':'Thief','遊び人':'Jester','狩人':'Hunter','踊り子':'Dancer','商人':'Merchant','ツイッタラー':'Tweeter',
+  '木の棒':'Wooden Stick','ハリセン':'Paper Fan','木の盾':'Wooden Shield','木の杖':'Wooden Staff','自撮り棒':'Selfie Stick','銅の剣':'Copper Sword','鉄の盾':'Iron Shield','魔導士の杖':'Sorcerer\'s Staff','幸運のサイコロ':'Lucky Dice','鋼の剣':'Steel Sword','竜の盾':'Dragon Shield','賢者の杖':'Sage\'s Staff','炎の剣':'Flame Sword','伝説の剣':'Legendary Sword','インフレの剣':'Inflation Sword','エクスカリバー':'Excalibur','無量大数の剣':'Muryotaisu Sword','折れたビニール傘':'Broken Umbrella','桁ちがいの杖':'Off-the-Charts Staff','無限の盾':'Infinite Shield','極バズの羽ペン':'Ultra-Viral Quill','不可説の剣':'Unspeakable Sword',
+  '火の玉':'Fireball','氷の矢':'Ice Arrow','かみなり':'Thunder','大爆発':'Explosion','竜巻':'Tornado','流星群':'Meteor Shower','ブラックホール':'Black Hole','ビッグバン':'Big Bang',
+  '斬りつけ':'Slash','十字斬り':'Cross Slash','踏みこみ斬り':'Lunge Slash','たたきつけ':'Smash','兜割り':'Helm Splitter','大振り':'Big Swing','早業':'Quick Hands','二連突き':'Double Stab','足払い':'Leg Sweep','狙い撃ち':'Aimed Shot','二本射ち':'Double Shot','速射':'Rapid Fire','剣の舞':'Sword Dance','回し蹴り':'Spin Kick','ターンキック':'Turn Kick','そろばん殴り':'Abacus Bash','札束ビンタ':'Cash Slap','値切りパンチ':'Haggle Punch','ひざかっくん':'Knee Buckle','でこピン':'Forehead Flick','長文リプ':'Wall-of-Text Reply','引用リポスト':'Quote Repost','通知連打':'Notification Spam','杖でぽかり':'Staff Bonk',
+  '岩砕き':'Rock Crusher','つむじ風斬り':'Whirlwind Slash','影討ち':'Shadow Strike','流星斬り':'Meteor Slash','千本突き':'Thousand Thrusts','山割り':'Mountain Splitter','次元斬り':'Dimension Slash','天地両断':'Heaven-Earth Cleave','星砕き':'Star Breaker','宇宙斬り':'Cosmos Slash',
+  'スライム':'Slime','がいこつ剣士':'Skeleton Swordsman','いたずらキノコ':'Prankster Mushroom','ゴブリン兵':'Goblin Soldier','呪われた騎士':'Cursed Knight','吸血コウモリ':'Vampire Bat','オーガ':'Ogre','闇の魔導士':'Dark Mage','ドラゴン':'Dragon','きんのスライム':'Golden Slime','無量大数スライム':'Muryotaisu Slime','しにがみ':'Death','ミミック':'Mimic','魔王':'Demon Lord','ゴーレム':'Golem',
+  '占い師':'Fortune Teller','温泉':'Hot Spring','道ばたのキノコ':'Roadside Mushroom','恋に落ちて離脱':'Fell in Love and Left','いい感じの二人':'A Budding Couple','吟遊詩人':'Bard','道に迷う':'Got Lost','迷子の猫':'Lost Cat','宝くじ':'Lottery','行商人':'Traveling Merchant',
+  '宝箱':'Treasure Chest','落とし穴':'Pitfall','村':'Village','お店':'Shop','古びた鍵':'Old Key','隠し部屋':'Hidden Room','ビッグバンの巻物':'Big Bang Scroll','偶然の一致':'Pure Coincidence','女神の復活':'Goddess Revival','数字のバグ':'Number Glitch','ワープゾーン':'Warp Zone','隕石':'Meteor','バナナの皮':'Banana Peel','散歩中の魔王':'Demon Lord on a Walk','異世界転生':'Isekai Reincarnation','時間の巻き戻し':'Time Rewind','願いの龍':'Wish Dragon','打ち切り':'Cancelled','薬草セット':'Herb Set','ふっかつの花':'Revival Flower',
+  '記録':'Records','敵':'Enemies','イベント':'Events','武器':'Weapons','職業':'Jobs','名前':'Names','死因':'Deaths',
+  '不可説不可説転':'Unspeakable-Unspeakable','魔王の間':'Demon Lord\'s Chamber','伝説':'Legend','ダメチャレ':'Dmg Challenge','選抜チーム':'All-Star Team','奇跡':'Miracle','ゴールド':' gold'
+ };
+ const STATIC={
+  '運だけ勇者':'Luck-Only Hero','お試し':'Trial','1階':'1F','音ON':'♪ON','ログ':'Log','パーティ結成':'Form Party','オート':'Auto','引き直し':'Redraw','名簿':'Roster','戦歴':'Records',
+  '勇者はどっち？':'Choose your hero','名前はランダムで決まる。':'The name is random.','仲間ガチャ 10連':'Ally Gacha ×10','この3人で出発':'Depart with these 3',
+  '冒険をやり直す？':'Restart the adventure?','いまの冒険はここで終わりになる（戦歴には残らない）。':'The current adventure ends here (not saved to Records).','同じ性別で引き直す':'Redraw with the same gender','性別を選ぶところから':'Start from choosing gender','やめる':'Cancel',
+  'ダメージチャレンジ':'Damage Challenge','クリアしたパーティで、動かないゴーレムに1分間でどれだけダメージを与えられるか挑戦する。':'Take a party that cleared the game and see how much damage it can deal to a motionless golem in 1 minute.',
+  'みんなのランキング':'Global Ranking','選抜チームを組む（R以上の仲間）':'Build an All-Star Team (R+ allies)','とじる':'Close','60秒':'60s','スキップ':'Skip','合計ダメージ（タップで全部の桁）':'Total damage (tap for every digit)',
+  'ダメチャレの合計ダメージ、上位50人。':'Top 50 total damage in the Damage Challenge.','ランキングに登録':'Register for ranking','ランキングに出す名前（12文字まで）。みんなに見えるので、本名は入れないでね。':'Name shown on the ranking (up to 12 chars). Everyone can see it, so don\'t use your real name.','登録する':'Register',
+  'このチームで武器選びへ':'Choose weapons for this team','武器を選ぶ':'Choose weapons','この装備で挑戦':'Challenge with this gear','ルールを見る':'Rules','冒険のログ':'Adventure Log','店を出る':'Leave shop','冒険おわり':'Adventure over','Xでシェア':'Share on X',
+  'このパーティでダメチャレ':'Damage Challenge with this party','この冒険のログを見る':'View this adventure\'s log','このパーティを保存':'Save this party','次の勇者へ':'Next hero','パーティ名簿':'Party Roster',
+  '演出テスト（Claudeの中だけ）':'Effect test (Claude only)','ふつうのさくしゃ':'Normal Sakusha','偶然の一致のさくしゃ':'Coincidence Sakusha',
+  '保存したパーティで何度でも挑戦できる。能力は同じでも、運は毎回ちがう。':'Replay saved parties as often as you like. Same stats, different luck every time.','保存したパーティ':'Saved parties','いまのパーティを保存':'Save current party','ルール':'Rules',
+  '勇者と仲間3人で魔王をめざす。やることはボタンを押すだけ。あとは全部、運で決まる。':'A hero and 3 allies head for the Demon Lord. All you do is press the button. Everything else is luck.',
+  '仲間の職業と名前はランダム。名前は4文字で、1文字ずつ能力に効く。行で上がる能力が、段で上がる量が決まる（あ段がいちばん多く、お段は博打）。':'Allies\' jobs and names are random. Names are 4 Japanese kana, and each kana boosts a stat: the consonant decides which stat, the vowel decides how much (A is biggest, O is a gamble).',
+  '能力はF→E→D→C→B→A→S→SS→SSSの順に上がる。その先は、たどり着いてからのお楽しみ。':'Stats rank up F→E→D→C→B→A→S→SS→SSS. Beyond that? Find out yourself.',
+  'お店は村と、4・7階の踊り場に出る。薬草セットとふっかつの花は、買っておくとピンチのときに自動で使われる。お店が出たらオートは一時停止する。':'Shops appear in villages and on floors 4 and 7. Herb Sets and Revival Flowers are used automatically in a pinch. Auto pauses when a shop appears.',
+  'ほかにも、ごくまれに何かが起きる。':'And, very rarely, other things happen.',
+  'タップでログ全体':'Tap for the full log'
+ };
+ const KEYS=Object.keys(DICT).sort((a,b)=>b.length-a.length);
+ const H='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽぁぃぅぇぉゔ',
+  R='a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po a i u e o vu'.split(' ');
+ const RM={};[...H].forEach((c,i)=>RM[c]=R[i]);
+ const kana=s=>s.replace(/[\u30a1-\u30f6]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/ヽ/g,'');
+ function roma(run){const s=[...kana(run)];let o='';
+  for(let i=0;i<s.length;i++){const c=s[i],n=s[i+1];
+   if('ゃゅょ'.includes(c)){o+={'ゃ':'ya','ゅ':'yu','ょ':'yo'}[c];continue;}
+   if(c==='っ'){const nx=n&&RM[n];if(nx&&!/^[aiueo]/.test(nx)){o+=nx.startsWith('ch')?'t':nx[0];}else o+=n?'':'tsu';continue;}
+   if(c==='ー'||c==='～'){const v=o.match(/[aiueo]$/);o+=v?v[0]:'-';continue;}
+   let r=RM[c];if(r===undefined){o+=c;continue;}
+   if(n&&'ゃゅょ'.includes(n)&&/i$/.test(r)&&r.length>1){const v={'ゃ':'a','ゅ':'u','ょ':'o'}[n];r=/^(sh|ch|j)/.test(r)?r.slice(0,-1)+v:r.slice(0,-1)+'y'+v;i++;}
+   o+=r;}
+  return o.charAt(0).toUpperCase()+o.slice(1);}
+ const JP=/[\u3040-\u30ff\u3400-\u9fff]/;
+ function tx(s){if(!s||!JP.test(s))return s;const t=s.trim();if(STATIC[t]!==undefined)return s.replace(t,STATIC[t]);
+  for(const k of KEYS)if(s.includes(k))s=s.split(k).join(DICT[k]);
+  return s.replace(/[\u3041-\u3096\u30a1-\u30fcー]+/g,roma).replace(/[「」]/g,'"').replace(/[『』]/g,'"').replace(/　/g,'  ').replace(/、/g,', ').replace(/。/g,'. ').replace(/：/g,': ').replace(/（/g,' (').replace(/）/g,')').replace(/！/g,'!').replace(/？/g,'?').replace(/・/g,' · ');}
+ const ATTR=['title','aria-label','placeholder','alt'];
+ function walk(n){if(n.nodeType===3){if(JP.test(n.nodeValue)){const p=n.parentNode;if(p&&(p.closest&&p.closest('[data-noi18n],script,style')))return;const v=tx(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}return;}
+  if(n.nodeType!==1||n.hasAttribute('data-noi18n')||n.tagName==='SCRIPT'||n.tagName==='STYLE')return;
+  for(const a of ATTR){const v=n.getAttribute(a);if(v&&JP.test(v))n.setAttribute(a,tx(v));}
+  for(let c=n.firstChild;c;c=c.nextSibling)walk(c);}
+ function start(){document.documentElement.lang='en';document.title='Luck-Only Hero';walk(document.body);
+  new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')walk(m.target);else if(m.type==='attributes')walk(m.target);else m.addedNodes.forEach(walk);}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTR});}
+ if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+ return {tx,on:true,roma};})();
+function setLang(l){try{localStorage.setItem('lang',l);}catch(e){}location.reload();}
 const R=Math.random;
 const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
 const pick=a=>a[Math.floor(R()*a.length)];
-const SL={hp:'HP',atk:'攻',def:'守',mag:'魔',spd:'速',luk:'運',fol:'フォロワー'};
+const SL={hp:'HP',atk:(LANG==='en'?"ATK":'攻'),def:(LANG==='en'?"DEF":'守'),mag:(LANG==='en'?"MAG":'魔'),spd:(LANG==='en'?"SPD":'速'),luk:(LANG==='en'?"LUK":'運'),fol:(LANG==='en'?"Followers":'フォロワー')};
 const UNITS=['','万','億','兆','京','垓','𥝱','穣','溝','澗','正','載','極','恒河沙','阿僧祇','那由他','不可思議','無量大数'];
 const B=x=>typeof x==='bigint'?x:(isFinite(x)?BigInt(Math.round(x)):10n**300n);
 const P10=k=>10n**BigInt(k);
@@ -250,9 +311,15 @@ const KEGON=[[224,'阿伽羅'],[112,'矜羯羅']];
 function bigUnit(n){for(const [k,nm] of KEGON){if(n>=10n**BigInt(k))return [k,nm];}return [68,'無量大数'];}
 function shortLead(s,ll){const lead=s.slice(0,ll),frac=s.slice(ll);
  return lead.length>=3?lead:lead.length===2?(lead+'.'+frac[0]).replace(/\.0$/,''):(lead+'.'+frac.slice(0,2)).replace(/\.?0+$/,'');}
+const SUFX=['','K','M','B','T','Qa','Qi','Sx','Sp','Oc','No','Dc'];
+function fmtEN(n){const s=n.toString(),L=s.length;if(L<=3)return s;
+ if(L<=36){const u=Math.floor((L-1)/3);return shortLead(s,L-3*u)+SUFX[u];}
+ return (s[0]+'.'+s.slice(1,3)).replace(/\.?0+$/,'')+'e'+(L-1);}
+function fmtLongEN(n){const s=n.toString();if(s.length<=600)return s.replace(/\B(?=(\d{3})+(?!\d))/g,',');return s.slice(0,1)+'.'+s.slice(1,40)+'… ×10^'+(s.length-1);}
 function fmt(n){
  if(typeof n!=='bigint'){if(!isFinite(n))return '∞';n=B(n);}
  if(n<0n)return '-'+fmt(-n);
+ if(LANG==='en')return fmtEN(n);
  if(n<10000n)return n.toString();
  const s=n.toString(),L=s.length;
  if(n>=M72){const [k,nm]=bigUnit(n),ll=L-k;return (ll<=4?shortLead(s,ll):fmt(n/10n**BigInt(k)))+nm;}
@@ -260,7 +327,7 @@ function fmt(n){
  return shortLead(s,L-4*u)+UNITS[u];}
 function fmtLong(n){
  if(typeof n!=='bigint'){if(!isFinite(n))return '∞';n=B(n);}
- if(n<0n)return '-'+fmtLong(-n);if(n<10000n)return n.toString();
+ if(n<0n)return '-'+fmtLong(-n);if(LANG==='en')return fmtLongEN(n);if(n<10000n)return n.toString();
  if(n>=M72){const [k,nm]=bigUnit(n),U=10n**BigInt(k),hi=n/U,lo=n%U;return fmtLong(hi)+nm+(lo?fmtLong(lo):'');}
  let s=n.toString();const out=[];let u=0;while(s.length){const g=s.slice(-4);s=s.slice(0,-4);const v=+g;if(v)out.unshift(v+UNITS[u]);u++;}
  return out.join('');}
@@ -278,16 +345,16 @@ const smallOk=(p,c)=>!!p&&(!SMALL.includes(p)||('ゃゅょ'.includes(p)&&'っー
 const POOL=[...Object.keys(CH),...SMALL];
 const DAN=[3,2,1,-1,null];
 const JOBS={
- 勇者:{hp:40,atk:7,def:5,mag:4,spd:5,luk:5,c:'#ffd23f',skill:'この人が倒れたら冒険おしまい'},
- 戦士:{hp:44,atk:8,def:6,mag:1,spd:3,luk:3,c:'#e4572e',skill:'かばう：25%で仲間の代わりに攻撃を受ける'},
- 魔法使い:{hp:24,atk:2,def:2,mag:10,spd:4,luk:3,c:'#8e6cff',skill:'魔力で攻撃する'},
- 僧侶:{hp:30,atk:3,def:4,mag:7,spd:3,luk:4,c:'#f4f4f4',skill:'戦闘のあと全員を回復'},
- 盗賊:{hp:28,atk:5,def:3,mag:1,spd:8,luk:6,c:'#3b3b3b',skill:'罠とミミックを見抜く。宝が増える'},
- 遊び人:{hp:26,atk:2,def:2,mag:2,spd:5,luk:10,c:'#ff5d8f',skill:'たまに敵を笑い死にさせ、たまに味方を殴る'},
- 狩人:{hp:32,atk:6,def:4,mag:1,spd:6,luk:4,c:'#4caf50',skill:'戦闘の最初に先制の一矢'},
- 踊り子:{hp:26,atk:4,def:3,mag:4,spd:8,luk:5,c:'#ff9f1c',skill:'攻撃をひらりとかわしやすい'},
- 商人:{hp:30,atk:4,def:5,mag:1,spd:3,luk:5,c:'#2ec4b6',skill:'お金が2倍。お店で2割引き'},
- ツイッタラー:{hp:26,atk:3,def:2,mag:3,spd:5,luk:7,c:'#1d9bf0',skill:'バズるとフォロワーが加勢（バズるたびに桁が増える）。たまに炎上。村で案件をこなす'}};
+ 勇者:{hp:40,atk:7,def:5,mag:4,spd:5,luk:5,c:'#ffd23f',skill:(LANG==='en'?"If this one falls, the adventure is over":'この人が倒れたら冒険おしまい')},
+ 戦士:{hp:44,atk:8,def:6,mag:1,spd:3,luk:3,c:'#e4572e',skill:(LANG==='en'?"Guard: 25% chance to take a hit for an ally":'かばう：25%で仲間の代わりに攻撃を受ける')},
+ 魔法使い:{hp:24,atk:2,def:2,mag:10,spd:4,luk:3,c:'#8e6cff',skill:(LANG==='en'?"Attacks with magic":'魔力で攻撃する')},
+ 僧侶:{hp:30,atk:3,def:4,mag:7,spd:3,luk:4,c:'#f4f4f4',skill:(LANG==='en'?"Heals everyone after each battle":'戦闘のあと全員を回復')},
+ 盗賊:{hp:28,atk:5,def:3,mag:1,spd:8,luk:6,c:'#3b3b3b',skill:(LANG==='en'?"Spots traps and mimics. More treasure":'罠とミミックを見抜く。宝が増える')},
+ 遊び人:{hp:26,atk:2,def:2,mag:2,spd:5,luk:10,c:'#ff5d8f',skill:(LANG==='en'?"Sometimes makes enemies die laughing, sometimes punches allies":'たまに敵を笑い死にさせ、たまに味方を殴る')},
+ 狩人:{hp:32,atk:6,def:4,mag:1,spd:6,luk:4,c:'#4caf50',skill:(LANG==='en'?"Fires a first strike at the start of battle":'戦闘の最初に先制の一矢')},
+ 踊り子:{hp:26,atk:4,def:3,mag:4,spd:8,luk:5,c:'#ff9f1c',skill:(LANG==='en'?"Dodges attacks easily":'攻撃をひらりとかわしやすい')},
+ 商人:{hp:30,atk:4,def:5,mag:1,spd:3,luk:5,c:'#2ec4b6',skill:(LANG==='en'?"Double gold. 20% off in shops":'お金が2倍。お店で2割引き')},
+ ツイッタラー:{hp:26,atk:3,def:2,mag:3,spd:5,luk:7,c:'#1d9bf0',skill:(LANG==='en'?"Going viral brings followers to help (each buzz adds digits). Sometimes gets flamed. Does sponsored posts in villages":'バズるとフォロワーが加勢（バズるたびに桁が増える）。たまに炎上。村で案件をこなす')}};
 const CREW=['戦士','魔法使い','僧侶','盗賊','遊び人','狩人','踊り子','商人','ツイッタラー'];
 const MAIN=m=>(m.job==='魔法使い'||m.job==='僧侶')?'mag':m.hero?(m.mag>m.atk?'mag':'atk'):'atk';
 const STATS=['atk','def','mag','spd','luk'];
@@ -296,12 +363,12 @@ const ALLx=(m,x)=>{m.maxhp*=x;STATS.forEach(k=>m[k]*=x);};
 const NUMK=['hp','maxhp','atk','def','mag','spd','luk','fol'];
 function fixM(m){if(m.sp&&typeof SPECIAL!=='undefined'&&!SPECIAL[m.sp]){delete m.sp;delete m.nosex;}NUMK.forEach(k=>{if(m[k]!==undefined&&typeof m[k]!=='bigint')m[k]=B(m[k]);});if(m.weapon&&typeof m.weapon.v!=='bigint')m.weapon={...m.weapon,v:B(m.weapon.v)};return m;}
 const SPECIAL={
- さくしゃ:{tier:'UR',r:0.00006,t:'作者には抗えない（全能力X、必ず勝つ）',f:m=>{m.maxhp=M68;STATS.forEach(k=>m[k]=M68);m.author=true;}},
- ばぐった:{tier:'UR',r:0.0001,t:'能力がバグっている（全能力1万倍、どれか1つが10の30〜60乗、別の1つが1）',f:m=>{ALLx(m,10000n);const k=pick(STATS);m[k]=P10(ri(30,60));m[pick(STATS.filter(x=>x!==k))]=1n;}},
- いーろん:{tier:'SSR',r:0.00016,t:'TwitterをXにした（全能力10倍、運がX、資産で殴るので攻撃力1兆倍）。敵を買収する。運がXなので会心がよく出る',f:m=>{ALLx(m,10n);m.luk=M68;m.atk*=P10(12);m.buy=true;}},
- かみさま:{tier:'SR',r:0.0003,t:'神の加護（全能力3倍、運+20、一度だけ全滅をなかったことに）',f:m=>{ALLx(m,3n);m.god=true;m.luk+=20n;}},
- どぱがき:{tier:'SR',r:0.0003,t:'倍速視聴（全能力5倍、速さはさらに10倍）。長い戦闘は飽きてショート動画を見はじめる。派手なことが起きると脳汁で次の攻撃が桁ちがいに。仲間のツイッタラーがバズるたびに、攻撃力そのものが200倍になる',f:m=>{ALLx(m,5n);m.dpgk=true;m.spd*=10n;}},
- ゆうしゃ:{tier:'R',r:0.0006,t:'名前が勇者（全能力3倍）',f:m=>{ALLx(m,3n);}}};
+ さくしゃ:{tier:'UR',r:0.00006,t:(LANG==='en'?"The Author cannot be defied (all stats X, always wins)":'作者には抗えない（全能力X、必ず勝つ）'),f:m=>{m.maxhp=M68;STATS.forEach(k=>m[k]=M68);m.author=true;}},
+ ばぐった:{tier:'UR',r:0.0001,t:(LANG==='en'?"Stats are bugged (all stats ×10,000, one is 10^30–10^60, another is 1)":'能力がバグっている（全能力1万倍、どれか1つが10の30〜60乗、別の1つが1）'),f:m=>{ALLx(m,10000n);const k=pick(STATS);m[k]=P10(ri(30,60));m[pick(STATS.filter(x=>x!==k))]=1n;}},
+ いーろん:{tier:'SSR',r:0.00016,t:(LANG==='en'?"Renamed Twitter to X (all stats ×10, LUK X, hits with his fortune so ATK ×1 trillion). Buys off enemies. LUK X means lots of crits":'TwitterをXにした（全能力10倍、運がX、資産で殴るので攻撃力1兆倍）。敵を買収する。運がXなので会心がよく出る'),f:m=>{ALLx(m,10n);m.luk=M68;m.atk*=P10(12);m.buy=true;}},
+ かみさま:{tier:'SR',r:0.0003,t:(LANG==='en'?"Divine blessing (all stats ×3, LUK +20, undoes one total wipeout)":'神の加護（全能力3倍、運+20、一度だけ全滅をなかったことに）'),f:m=>{ALLx(m,3n);m.god=true;m.luk+=20n;}},
+ どぱがき:{tier:'SR',r:0.0003,t:(LANG==='en'?"Speed-watcher (all stats ×5, SPD another ×10). Gets bored in long battles and starts watching short videos. Flashy moments cause a dopamine rush for an absurdly strong next hit. Every time an ally Tweeter goes viral, ATK itself ×200":'倍速視聴（全能力5倍、速さはさらに10倍）。長い戦闘は飽きてショート動画を見はじめる。派手なことが起きると脳汁で次の攻撃が桁ちがいに。仲間のツイッタラーがバズるたびに、攻撃力そのものが200倍になる'),f:m=>{ALLx(m,5n);m.dpgk=true;m.spd*=10n;}},
+ ゆうしゃ:{tier:'R',r:0.0006,t:(LANG==='en'?"Literally named \"Hero\" (all stats ×3)":'名前が勇者（全能力3倍）'),f:m=>{ALLx(m,3n);}}};
 const SPN=Object.keys(SPECIAL);
 let GUARD={R:0.5,SR:0.65,SSR:0.85,UR:0.95};
 
@@ -312,33 +379,33 @@ function makeMember(job,hero,fsex,fname){
  const b=JOBS[job];
  const m={name:chars.join(''),chars,job,hero,sex:fsex||(R()<0.5?'男':'女'),weapon:null,alive:true,left:false,wo:false,fol:BigInt(ri(50,500)),traits:[],atk:B(b.atk),def:B(b.def),mag:B(b.mag),spd:B(b.spd),luk:B(b.luk),maxhp:B(b.hp)};
  const add=(k,v)=>{v=BigInt(v);if(k==='hp')m.maxhp+=v*4n;else m[k]+=v;};
- if(m.sex==='男'){add('hp',2);add('def',1);m.traits.push(['♂','HP+8 守+1']);}else{add('mag',1);add('luk',2);m.traits.push(['♀','魔+1 運+2']);}
- if(sp){SPECIAL[sp].f(m);m.traits.push(['★',SPECIAL[sp].t]);if(coinc){m.coinc=true;m.maxhp*=10n;STATS.forEach(k=>m[k]*=10n);m.luk+=777n;m.traits.push(['★','偶然の一致：ふつうの抽選で名前がたまたまそろった。全能力さらに10倍、運+777']);}m.sp=sp;m.hp=m.maxhp;return m;}
+ if(m.sex==='男'){add('hp',2);add('def',1);m.traits.push(['♂',(LANG==='en'?"HP+8 DEF+1":'HP+8 守+1')]);}else{add('mag',1);add('luk',2);m.traits.push(['♀',(LANG==='en'?"MAG+1 LUK+2":'魔+1 運+2')]);}
+ if(sp){SPECIAL[sp].f(m);m.traits.push(['★',SPECIAL[sp].t]);if(coinc){m.coinc=true;m.maxhp*=10n;STATS.forEach(k=>m[k]*=10n);m.luk+=777n;m.traits.push(['★',(LANG==='en'?"Pure coincidence: the name lined up by ordinary random draw. All stats another ×10, LUK +777":'偶然の一致：ふつうの抽選で名前がたまたまそろった。全能力さらに10倍、運+777')]);}m.sp=sp;m.hp=m.maxhp;return m;}
  let last=null;
  chars.forEach((c,i)=>{
   if(SMALL.includes(c)){
-   if(!last){m.traits.push([c,'前の文字に効果がないので不発']);return;}
+   if(!last){m.traits.push([c,(LANG==='en'?"Previous letter had no effect, so nothing happens":'前の文字に効果がないので不発')]);return;}
    const f=(c==='っ'||c==='ー')?1:0.5,v=Math.ceil(Math.abs(last.v)*f)*Math.sign(last.v);
    last.st.forEach(k=>add(k,v));
-   m.traits.push([c,`${c==='っ'?'促音':c==='ー'?'のばし棒':'拗音'} 前の効果をもう${f===1?'一回':'半分'}（${last.st.map(k=>SL[k]).join('')}${v>=0?'+':''}${v}）`]);last=null;return;}
+   m.traits.push([c,(LANG==='en'?`${c==='っ'?(LANG==='en'?"Small tsu":'促音'):c==='ー'?(LANG==='en'?"Long vowel":'のばし棒'):(LANG==='en'?"Small ya/yu/yo":'拗音')}: repeats the previous effect ${f===1?(LANG==='en'?"once more":'一回'):(LANG==='en'?"at half":'半分')} (${last.st.map(k=>SL[k]).join(LANG==='en'?'/':'')}${v>=0?'+':''}${v})`:`${c==='っ'?(LANG==='en'?"Small tsu":'促音'):c==='ー'?(LANG==='en'?"Long vowel":'のばし棒'):(LANG==='en'?"Small ya/yu/yo":'拗音')} 前の効果をもう${f===1?(LANG==='en'?"once more":'一回'):(LANG==='en'?"at half":'半分')}（${last.st.map(k=>SL[k]).join(LANG==='en'?'/':'')}${v>=0?'+':''}${v}）`)]);last=null;return;}
   const d=CH[c];
   if(d.special){last=null;
-   if(c==='わ'){['hp',...STATS].forEach(k=>add(k,1));m.traits.push([c,'和の心 全能力+1']);}
-   else if(c==='を'){m.wo=true;m.traits.push([c,'「を」の奇跡：攻撃の5%で、ダメージが100倍〜1𥝱倍になる']);}
-   else if(i===chars.length-1){add('luk',-5);m.traits.push([c,'しりとり負け 運-5']);}
-   else{add('luk',4);m.traits.push([c,'んの加護 運+4']);}
+   if(c==='わ'){['hp',...STATS].forEach(k=>add(k,1));m.traits.push([c,(LANG==='en'?"Spirit of Wa: all stats +1":'和の心 全能力+1')]);}
+   else if(c==='を'){m.wo=true;m.traits.push([c,(LANG==='en'?"Miracle of \"Wo\": 5% of attacks deal ×100 to ×10^24 damage":'「を」の奇跡：攻撃の5%で、ダメージが100倍〜1𥝱倍になる')]);}
+   else if(i===chars.length-1){add('luk',-5);m.traits.push([c,(LANG==='en'?"Lost at word-chain: LUK -5":'しりとり負け 運-5')]);}
+   else{add('luk',4);m.traits.push([c,(LANG==='en'?"Blessing of \"N\": LUK +4":'んの加護 運+4')]);}
    return;}
   let v=DAN[d.dan],note='';
-  if(v===null){v=ri(-3,6);note=' 博打';}
+  if(v===null){v=ri(-3,6);note=(LANG==='en'?" gamble":' 博打');}
   v*=d.mul;d.st.forEach(k=>add(k,v));last={st:d.st,v};
-  let t=d.st.map(k=>SL[k]).join('')+(v>=0?'+':'')+v+note;
-  if(d.mul===2&&d.st[0]!=='luk'){add('luk',-1);t+=' 濁音 運-1';}
+  let t=d.st.map(k=>SL[k]).join(LANG==='en'?'/':'')+(v>=0?'+':'')+v+note;
+  if(d.mul===2&&d.st[0]!=='luk'){add('luk',-1);t+=(LANG==='en'?" voiced: LUK -1":' 濁音 運-1');}
   m.traits.push([c,t]);});
  let run=1,best=1;for(let i=1;i<chars.length;i++){run=chars[i]===chars[i-1]?run+1:1;best=Math.max(best,run);}
  let zoro=0;if(best>=4)zoro=5;else if(best===3)zoro=2;
  STATS.forEach(k=>m[k]=bmax(1n,m[k]));
  m.maxhp=bmax(10n,m.maxhp);
- if(zoro){const zb=BigInt(zoro);m.maxhp*=zb;STATS.forEach(k=>m[k]*=zb);m.luk+=zb*5n;m.traits.push(['★',zoro===5?`伝説の名（4文字ゾロ目） 全能力5倍 運+25`:`ゾロ目（3文字） 全能力2倍 運+10`]);m.zoro=zoro;}
+ if(zoro){const zb=BigInt(zoro);m.maxhp*=zb;STATS.forEach(k=>m[k]*=zb);m.luk+=zb*5n;m.traits.push(['★',zoro===5?(LANG==='en'?`Legendary name (4 of a kind) all stats ×5 LUK +25`:`伝説の名（4文字ゾロ目） 全能力5倍 運+25`):(LANG==='en'?`Triple (3 of a kind) all stats ×2 LUK +10`:`ゾロ目（3文字） 全能力2倍 運+10`)]);m.zoro=zoro;}
  m.hp=m.maxhp;
  return m;}
 
@@ -360,23 +427,23 @@ const SKJ={勇者:['斬りつけ','十字斬り','踏みこみ斬り'],戦士:['
 const SKT=[[30n,['岩砕き','つむじ風斬り','影討ち']],[10000n,['流星斬り','千本突き','山割り']],[100000000n,['次元斬り','天地両断']],[P10(16),['星砕き','宇宙斬り']]];
 const skillOf=m=>{const base=SKJ[m.job]||SKJ.戦士;const hi=SKT.filter(t=>m.atk>=t[0]);
  if(hi.length&&R()<0.6){const t=hi[hi.length-1-(R()<0.3&&hi.length>1?1:0)];return pick(t[1]);}return pick(base);};
-const KTXT={atk:'攻撃で戦う',mag:'魔法で戦う'};
+const KTXT={atk:(LANG==='en'?"fights with ATK":'攻撃で戦う'),mag:(LANG==='en'?"fights with MAG":'魔法で戦う')};
 const wVal=(m,w)=>useK(m,w.k)?gainOf(m,w):0n;
 const curVal=m=>{const o=m.weapon;if(!o||!useK(m,o.k))return 0n;return o.x?m[o.k]-m[o.k]/o.v:o.v;};
 function equip(m,w,force){
  REC('wp',w.n);
- if(w.k==='fol'&&m.job!=='ツイッタラー'){const tw=G.party.filter(o=>o.alive&&o.job==='ツイッタラー');if(!tw.length){L(`${m.name}は${w.n}を拾った！…けど、ツイッタラーがいないので使い道がない。そっと置いていった。`,'big');return;}L(`${m.name}は${w.n}を拾った！ ツイッタラーに渡した。`,'big');m=pick(tw);}
+ if(w.k==='fol'&&m.job!=='ツイッタラー'){const tw=G.party.filter(o=>o.alive&&o.job==='ツイッタラー');if(!tw.length){L((LANG==='en'?`${m.name} picked up ${w.n}! …but there is no Tweeter to use it. Left it behind quietly.`:`${m.name}は${w.n}を拾った！…けど、ツイッタラーがいないので使い道がない。そっと置いていった。`),'big');return;}L((LANG==='en'?`${m.name} picked up ${w.n}! Handed it to the Tweeter.`:`${m.name}は${w.n}を拾った！ ツイッタラーに渡した。`),'big');m=pick(tw);}
  if(!force&&w.k!=='fol'){const imp=o=>wVal(o,w)-curVal(o);const cs=alive();let best=m,bi=imp(m);cs.forEach(o=>{const v=imp(o);if(v>bi){bi=v;best=o;}});
-  if(bi<=0n){L(`${m.name}は${w.n}を拾ったけど、${useK(m,w.k)&&m.weapon?m.weapon.n+'のほうが強いので':'今のパーティには合わないので'}置いていった。`);return;}
-  if(best!==m){L(`${m.name}は${w.n}を拾った！ ${KTXT[w.k]||''}${best.job}の${best.name}に渡した。`);m=best;}}
+  if(bi<=0n){L((LANG==='en'?`${m.name} picked up ${w.n}, but ${useK(m,w.k)&&m.weapon?m.weapon.n+(LANG==='en'?" is stronger, so":'のほうが強いので'):(LANG==='en'?"it doesn't suit this party, so":'今のパーティには合わないので')} left it behind.`:`${m.name}は${w.n}を拾ったけど、${useK(m,w.k)&&m.weapon?m.weapon.n+(LANG==='en'?" is stronger, so":'のほうが強いので'):(LANG==='en'?"it doesn't suit this party, so":'今のパーティには合わないので')}置いていった。`));return;}
+  if(best!==m){L((LANG==='en'?`${m.name} picked up ${w.n}! ${KTXT[w.k]||''}, so gave it to ${best.job} ${best.name}.`:`${m.name}は${w.n}を拾った！ ${KTXT[w.k]||''}${best.job}の${best.name}に渡した。`));m=best;}}
  const ow=m.weapon;
  unequip(m);
  if(w.x)m[w.k]*=w.v;else m[w.k]+=w.v;m.weapon=w;
- L(`${m.name}は${w.n}を装備した！ ${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v}${ow?`（${ow.n}は捨てた）`:''}`,w.x?'big':'good');}
+ L((LANG==='en'?`${m.name} equipped ${w.n}! ${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v}${ow?(LANG==='en'?` (threw away ${ow.n})`:`（${ow.n}は捨てた）`):''}`:`${m.name}は${w.n}を装備した！ ${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v}${ow?(LANG==='en'?` (threw away ${ow.n})`:`（${ow.n}は捨てた）`):''}`),w.x?'big':'good');}
 let LUCKB=1;
 const LUKP=()=>{let mx=0n;for(const m of (G&&G.party)||[])if(m.alive&&!m.left&&m.luk>0n)mx+=m.luk;return 1+0.005*(mx>0n?mx.toString().length:0);},LK=()=>LUCKB*LUKP();
 function findWeapon(){
- if(G&&author()&&R()<0.5){L('作者「ここで無量大数の剣を拾う」','big');return WEAPONS.find(w=>w.t===6);}
+ if(G&&author()&&R()<0.5){L((LANG==='en'?"The Author: \"Here, they find the Muryotaisu Sword.\"":'作者「ここで無量大数の剣を拾う」'),'big');return WEAPONS.find(w=>w.t===6);}
  const x=R(),L_=LK();if(x<0.0001*L_)return WEAPONS.find(w=>w.t===6);if(x<0.001*L_)return WEAPONS.find(w=>w.t===7);if(x<0.002*L_)return WEAPONS.find(w=>w.t===5);if(x<0.0022*L_)return WEAPONS.find(w=>w.t===4);
  if(R()<0.02*LK())return pick(WEAPONS.filter(w=>w.t===8));
  const t=Math.min(2,Math.floor((G.floor-1)/3));const r=R();const tier=r<0.15?Math.min(2,t+1):r<0.45?Math.max(0,t-1):t;
@@ -389,11 +456,11 @@ const EN={
  kin:{n:'きんのスライム',hp:6,atk:5,def:10000,g:10000,esc:0.6},muryo:{n:'無量大数スライム',hp:M68,atk:40,def:0,g:M68},shini:{n:'しにがみ',hp:P10(9),atk:P10(9),def:50,g:0},
  mimic:{n:'ミミック',hp:88,atk:21,def:8,g:60},maou:{n:'魔王',hp:560,atk:27,def:10,g:0,boss:1}};
 const TIER=[['slime','crow','kinoko'],['goblin','armor','bat'],['mino','dmage','dragon']];
-const DEX=[['slime','スライムにやられた'],['crow','がいこつ剣士に斬られた'],['kinoko','いたずらキノコに負けた'],['goblin','ゴブリン兵に囲まれた'],
- ['armor','呪われた騎士に斬られた'],['bat','吸血コウモリに吸われた'],['mino','オーガに吹き飛ばされた'],['dmage','闇の魔導士に焼かれた'],
- ['dragon','ドラゴンに焼かれた'],['mimic','宝箱だと思ったらミミック'],['maou','魔王の前に散った'],
- ['eat','拾ったキノコを食べた'],['meteor','空から隕石が降ってきた'],['banana','バナナの皮で転んだ'],['friend','仲間の遊び人に殴られた'],
- ['muryo','無量大数スライムに挑んだ'],['shini','しにがみの鎌に刈られた'],['cut','打ち切りになった'],['clear','魔王をたおした！'],['author','作者には抗えなかった（クリア）']];
+const DEX=[['slime',(LANG==='en'?"Taken out by a Slime":'スライムにやられた')],['crow',(LANG==='en'?"Cut down by a Skeleton Swordsman":'がいこつ剣士に斬られた')],['kinoko',(LANG==='en'?"Lost to a Prankster Mushroom":'いたずらキノコに負けた')],['goblin',(LANG==='en'?"Surrounded by Goblin Soldiers":'ゴブリン兵に囲まれた')],
+ ['armor',(LANG==='en'?"Slashed by a Cursed Knight":'呪われた騎士に斬られた')],['bat',(LANG==='en'?"Drained by a Vampire Bat":'吸血コウモリに吸われた')],['mino',(LANG==='en'?"Sent flying by an Ogre":'オーガに吹き飛ばされた')],['dmage',(LANG==='en'?"Burned by a Dark Mage":'闇の魔導士に焼かれた')],
+ ['dragon',(LANG==='en'?"Burned by a Dragon":'ドラゴンに焼かれた')],['mimic',(LANG==='en'?"Thought it was a chest. It was a Mimic":'宝箱だと思ったらミミック')],['maou',(LANG==='en'?"Fell before the Demon Lord":'魔王の前に散った')],
+ ['eat',(LANG==='en'?"Ate a mushroom off the road":'拾ったキノコを食べた')],['meteor',(LANG==='en'?"A meteor fell from the sky":'空から隕石が降ってきた')],['banana',(LANG==='en'?"Slipped on a banana peel":'バナナの皮で転んだ')],['friend',(LANG==='en'?"Punched by an ally Jester":'仲間の遊び人に殴られた')],
+ ['muryo',(LANG==='en'?"Challenged the Muryotaisu Slime":'無量大数スライムに挑んだ')],['shini',(LANG==='en'?"Reaped by Death's scythe":'しにがみの鎌に刈られた')],['cut',(LANG==='en'?"The story got cancelled":'打ち切りになった')],['clear',(LANG==='en'?"Defeated the Demon Lord!":'魔王をたおした！')],['author',(LANG==='en'?"Could not defy the Author (clear)":'作者には抗えなかった（クリア）')]];
 
 let G,Q=[];
 let REC=()=>{};
@@ -416,14 +483,14 @@ const hero=()=>G.party[0];
 const author=()=>G.party.find(m=>m.alive&&m.author);
 function end(c){G.over=true;G.cause=c;}
 function godSave(){const g=G.party.find(m=>m.god&&!m.left);if(!g||G.godUsed)return false;G.godUsed=true;
- G.party.forEach(m=>{if(!m.left){m.alive=true;m.hp=m.maxhp;}});FX('scene',{s:'star',n:'神の加護'});L(`${g.name}「なかったことにしよう」 全員が生き返った！`,'big');return true;}
+ G.party.forEach(m=>{if(!m.left){m.alive=true;m.hp=m.maxhp;}});FX('scene',{s:'star',n:(LANG==='en'?"Divine Blessing":'神の加護')});L((LANG==='en'?`${g.name}: "Let's pretend that never happened." Everyone came back to life!`:`${g.name}「なかったことにしよう」 全員が生き返った！`),'big');return true;}
 function die(m,cause,txt){
- if(m.hero&&author()){m.hp=m.maxhp;L(`作者が書き直した。${m.name}は生きていた。`,'big');return;}
- if(G.inv.flower>0){G.inv.flower--;m.hp=(m.maxhp+1n)/2n;L(txt||`${m.name}は倒れた…`,'bad');L(`ふっかつの花を使った！ ${m.name}が生き返った！（残り${G.inv.flower}）`,'good');FX('heal');return;}
- m.alive=false;m.hp=0n;L(txt||`${m.name}は倒れた…`,'bad');
+ if(m.hero&&author()){m.hp=m.maxhp;L((LANG==='en'?`The Author rewrote it. ${m.name} was alive after all.`:`作者が書き直した。${m.name}は生きていた。`),'big');return;}
+ if(G.inv.flower>0){G.inv.flower--;m.hp=(m.maxhp+1n)/2n;L(txt||(LANG==='en'?`${m.name} fell…`:`${m.name}は倒れた…`),'bad');L((LANG==='en'?`Used a Revival Flower! ${m.name} came back to life! (${G.inv.flower} left)`:`ふっかつの花を使った！ ${m.name}が生き返った！（残り${G.inv.flower}）`),'good');FX('heal');return;}
+ m.alive=false;m.hp=0n;L(txt||(LANG==='en'?`${m.name} fell…`:`${m.name}は倒れた…`),'bad');
  if(m.hero&&!godSave())end(cause);}
 function hurt(m,d,cause,txt){if(m.author)return;d=B(d);m.hp-=d;FX('phit',{i:idx(m),d});if(m.hp<=0n)die(m,cause,txt);
- else if(m.hp*10n<m.maxhp*3n&&G.inv.herb>0&&!G.over){G.inv.herb--;alive().forEach(o=>o.hp=o.maxhp);L(`${m.name}がピンチ！ 薬草セットを使った。全員全回復（残り${G.inv.herb}）`,'good');FX('heal');}}
+ else if(m.hp*10n<m.maxhp*3n&&G.inv.herb>0&&!G.over){G.inv.herb--;alive().forEach(o=>o.hp=o.maxhp);L((LANG==='en'?`${m.name} is in danger! Used a Herb Set. Everyone fully healed (${G.inv.herb} left)`:`${m.name}がピンチ！ 薬草セットを使った。全員全回復（残り${G.inv.herb}）`),'good');FX('heal');}}
 function capHp(){G.party.forEach(m=>{if(m.hp>m.maxhp)m.hp=m.maxhp;});}
 
 function battle(id){
@@ -431,99 +498,99 @@ function battle(id){
  const e={...t,hp:scl(t.hp),atk:scl(t.atk),def:B(t.def),g:B(t.g)};
  if(e.boss){const P=alive().reduce((s,m)=>s+m[MAIN(m)],0n);
   if(P>300n&&!author()){e.hp=P*BigInt(ri(2,8));e.atk=27n+BigInt(Math.round(log10b(P)*1.5));e.infl=1;}}
- REC('enc',id);FX('enemy',{id,n:e.n,hp:e.hp,max:e.hp});L(`${e.n}があらわれた！`,'sys');
- if(id==='kin'||id==='muryo'||id==='shini')L('……めったに出ない相手だ！','big');
- if(id==='shini'){const v=pick(alive());if(author()){L('作者「しにがみは無しで」','big');FX('egone');return;}L(`しにがみは${v.name}に鎌をふりおろした…`,'bad');
-  if(R()<0.5){L(`${v.name}は運よくかわした！ しにがみは去っていった。`,'good');FX('miss',{i:idx(v)});FX('egone');return;}
-  v.hp=1n;hurt(v,1n,'shini',`${v.name}の魂は刈りとられた…`);FX('egone');if(!G.over)L('しにがみは満足して去っていった。');return;}
- if(e.infl)L(`魔王「インフレには、インフレだ」 魔王のHPが ${fmt(e.hp)} になった！`,'big');
- if(author()){const a=author();L(`${a.name}は「${e.n}は倒れた」と書いた。`,'big');e.hp=0n;FX('ehit',{i:idx(a),d:'作者権限',hp:0n,big:1});}
- if(e.hp>0n&&id==='maou'&&G.inv.scroll>0){G.inv.scroll--;const h=hero();L(`${h.name}はビッグバンの巻物を広げた！`,'big');FX('item',{ic:'scroll'});const d=e.hp;e.hp=0n;FX('ehit',{i:idx(h),d,hp:0n,big:1,sp:'ビッグバン',mg:1});L(`宇宙が生まれなおすほどの爆発！ ${fmt(d)}ダメージ！`,'big');}
+ REC('enc',id);FX('enemy',{id,n:e.n,hp:e.hp,max:e.hp});L((LANG==='en'?`${e.n} appeared!`:`${e.n}があらわれた！`),'sys');
+ if(id==='kin'||id==='muryo'||id==='shini')L((LANG==='en'?"……A rare encounter!":'……めったに出ない相手だ！'),'big');
+ if(id==='shini'){const v=pick(alive());if(author()){L((LANG==='en'?"The Author: \"Let's skip Death.\"":'作者「しにがみは無しで」'),'big');FX('egone');return;}L((LANG==='en'?`Death swung its scythe at ${v.name}…`:`しにがみは${v.name}に鎌をふりおろした…`),'bad');
+  if(R()<0.5){L((LANG==='en'?`${v.name} dodged by sheer luck! Death went away.`:`${v.name}は運よくかわした！ しにがみは去っていった。`),'good');FX('miss',{i:idx(v)});FX('egone');return;}
+  v.hp=1n;hurt(v,1n,'shini',(LANG==='en'?`${v.name}'s soul was reaped…`:`${v.name}の魂は刈りとられた…`));FX('egone');if(!G.over)L((LANG==='en'?"Death left, satisfied.":'しにがみは満足して去っていった。'));return;}
+ if(e.infl)L((LANG==='en'?`Demon Lord: "Fight inflation with inflation." The Demon Lord's HP became ${fmt(e.hp)}!`:`魔王「インフレには、インフレだ」 魔王のHPが ${fmt(e.hp)} になった！`),'big');
+ if(author()){const a=author();L((LANG==='en'?`${a.name} wrote: "${e.n} fell."`:`${a.name}は「${e.n}は倒れた」と書いた。`),'big');e.hp=0n;FX('ehit',{i:idx(a),d:(LANG==='en'?"Author's Power":'作者権限'),hp:0n,big:1});}
+ if(e.hp>0n&&id==='maou'&&G.inv.scroll>0){G.inv.scroll--;const h=hero();L((LANG==='en'?`${h.name} unrolled the Big Bang Scroll!`:`${h.name}はビッグバンの巻物を広げた！`),'big');FX('item',{ic:'scroll'});const d=e.hp;e.hp=0n;FX('ehit',{i:idx(h),d,hp:0n,big:1,sp:'ビッグバン',mg:1});L((LANG==='en'?`An explosion big enough to restart the universe! ${fmt(d)} damage!`:`宇宙が生まれなおすほどの爆発！ ${fmt(d)}ダメージ！`),'big');}
  const buyer=alive().find(m=>m.buy);
- if(e.hp>0n&&buyer&&R()<0.3){L(`${buyer.name}が${e.n}を買収した。${e.n}は去っていった。`,'big');FX('egone');return;}
+ if(e.hp>0n&&buyer&&R()<0.3){L((LANG==='en'?`${buyer.name} bought off ${e.n}. ${e.n} went away.`:`${buyer.name}が${e.n}を買収した。${e.n}は去っていった。`),'big');FX('egone');return;}
  let crits=0,rounds=0;
- alive().forEach(m=>{if(m.job==='狩人'&&e.hp>0n){const d=bmax(1n,m.atk*2n-e.def);e.hp-=d;FX('ehit',{i:idx(m),d,hp:e.hp});L(`${m.name}の先制の一矢！ ${fmt(d)}ダメージ`);}});
+ alive().forEach(m=>{if(m.job==='狩人'&&e.hp>0n){const d=bmax(1n,m.atk*2n-e.def);e.hp-=d;FX('ehit',{i:idx(m),d,hp:e.hp});L((LANG==='en'?`${m.name}'s first strike! ${fmt(d)} damage`:`${m.name}の先制の一矢！ ${fmt(d)}ダメージ`));}});
  while(e.hp>0n&&!G.over&&rounds<(e.boss?300:40)){rounds++;
   const order=alive().map(m=>[m,m.spd+BigInt(ri(0,4))]).sort((a,b)=>b[1]>a[1]?1:b[1]<a[1]?-1:0).map(x=>x[0]);
   for(const m of order){
    if(!m.alive||e.hp<=0n||G.over)continue;
    if(m.job==='遊び人'){const x=R();
-    if(x<0.05&&!e.boss){L(`${m.name}は変なおどりをおどった！ ${e.n}は笑い死にした！`,'big');e.hp=0n;FX('ehit',{i:idx(m),d:'笑',hp:0n,big:1});break;}
+    if(x<0.05&&!e.boss){L((LANG==='en'?`${m.name} did a weird dance! ${e.n} died laughing!`:`${m.name}は変なおどりをおどった！ ${e.n}は笑い死にした！`),'big');e.hp=0n;FX('ehit',{i:idx(m),d:(LANG==='en'?"LOL":'笑'),hp:0n,big:1});break;}
     if(x<0.12){const tg=pick(alive().filter(o=>o!==m));
-     if(tg){const d=BigInt(ri(3,10));L(`${m.name}はまちがえて${tg.name}を殴った！ ${d}ダメージ`,'bad');hurt(tg,d,'friend',`${tg.name}は仲間に殴られて倒れた…`);continue;}}}
+     if(tg){const d=BigInt(ri(3,10));L((LANG==='en'?`${m.name} punched ${tg.name} by mistake! ${d} damage`:`${m.name}はまちがえて${tg.name}を殴った！ ${d}ダメージ`),'bad');hurt(tg,d,'friend',(LANG==='en'?`${tg.name} was punched by an ally and fell…`:`${tg.name}は仲間に殴られて倒れた…`));continue;}}}
    if(m.job==='ツイッタラー'){const x=R();
-    const bz=buzzP(alive());if(x<bz){const n=buzzGo(m,alive(),'fol');const d=m.fol;e.hp-=d;FX('ehit',{i:idx(m),d,hp:e.hp,big:1,bz:n,bzs:lastBz.slice()});if(alive().some(o=>o.dpgk))e.juice=1;dpBuzz(alive(),n,e);L(`${m.name}の実況ツイートが${n>1?n+'連続で':''}バズった！${hasEl(alive())&&m.name!=='いーろん'?'（いーろんがリポスト）':''} フォロワー${fmt(d)}人が加勢して ${fmt(d)}ダメージ`,'big');continue;}
-    if(x<bz+0.03){alive().forEach(o=>o.luk=bmax(1n,o.luk-1n));L(`${m.name}の失言ツイートが炎上…全員 運-1`,'bad');continue;}}
-   if(m.dpgk&&rounds>=4&&!e.juice&&R()<0.6){if(!e.bored){e.bored=1;L(`${m.name}は戦闘に飽きてショート動画を見はじめた。`,'bad');}continue;}
+    const bz=buzzP(alive());if(x<bz){const n=buzzGo(m,alive(),'fol');const d=m.fol;e.hp-=d;FX('ehit',{i:idx(m),d,hp:e.hp,big:1,bz:n,bzs:lastBz.slice()});if(alive().some(o=>o.dpgk))e.juice=1;dpBuzz(alive(),n,e);L((LANG==='en'?`${m.name}'s live-tweet went ${n>1?n+(LANG==='en'?"${0}× ":'連続で'):''}viral!${hasEl(alive())&&m.name!=='いーろん'?(LANG==='en'?" (Iiron reposted)":'（いーろんがリポスト）'):''} ${fmt(d)} followers joined in for ${fmt(d)} damage`:`${m.name}の実況ツイートが${n>1?n+(LANG==='en'?"${0}× ":'連続で'):''}バズった！${hasEl(alive())&&m.name!=='いーろん'?(LANG==='en'?" (Iiron reposted)":'（いーろんがリポスト）'):''} フォロワー${fmt(d)}人が加勢して ${fmt(d)}ダメージ`),'big');continue;}
+    if(x<bz+0.03){alive().forEach(o=>o.luk=bmax(1n,o.luk-1n));L((LANG==='en'?`${m.name}'s bad tweet got flamed… everyone LUK -1`:`${m.name}の失言ツイートが炎上…全員 運-1`),'bad');continue;}}
+   if(m.dpgk&&rounds>=4&&!e.juice&&R()<0.6){if(!e.bored){e.bored=1;L((LANG==='en'?`${m.name} got bored of the battle and started watching short videos.`:`${m.name}は戦闘に飽きてショート動画を見はじめた。`),'bad');}continue;}
    const p=m[MAIN(m)];
    let d=bmax(1n,p+BigInt(ri(1,6))-e.def),crit=0,big=0,tag='';
-   if(R()<Math.min(m.luk>=M68?0.9:0.5,Number(m.luk)*0.012)){d*=2n;crit=1;if(crits++<2)L(`${m.name}の会心の一撃！ ${fmt(d)}ダメージ`,'good');}
-   if(R()<0.004){d*=P10(ri(4,16));big=1;L(`超会心！！ ${m.name}の一撃が ${fmt(d)}ダメージ！`,'big');}
-   if(m.wo&&R()<0.05){const d0=d,mu=P10(ri(2,24));d*=mu;big=1;tag=`「を」の奇跡 ${fmt(mu)}倍！`;L(`${m.name}の名前の「を」が光った！ 「を」の奇跡でダメージ${fmt(mu)}倍！ ${fmt(d0)} → ${fmt(d)}ダメージ`,'big');}
-   if(m.dpgk&&e.juice){d*=P10(ri(2,6));big=1;e.juice=0;L(`${m.name}の脳汁がドバドバ出た！ ${fmt(d)}ダメージ！`,'big');}
+   if(R()<Math.min(m.luk>=M68?0.9:0.5,Number(m.luk)*0.012)){d*=2n;crit=1;if(crits++<2)L((LANG==='en'?`${m.name}'s critical hit! ${fmt(d)} damage`:`${m.name}の会心の一撃！ ${fmt(d)}ダメージ`),'good');}
+   if(R()<0.004){d*=P10(ri(4,16));big=1;L((LANG==='en'?`SUPER CRIT!! ${m.name}'s strike deals ${fmt(d)} damage!`:`超会心！！ ${m.name}の一撃が ${fmt(d)}ダメージ！`),'big');}
+   if(m.wo&&R()<0.05){const d0=d,mu=P10(ri(2,24));d*=mu;big=1;tag=(LANG==='en'?`Miracle of "Wo" ×${fmt(mu)}!`:`「を」の奇跡 ${fmt(mu)}倍！`);L((LANG==='en'?`The "Wo" in ${m.name}'s name glowed! Miracle of "Wo": damage ×${fmt(mu)}! ${fmt(d0)} → ${fmt(d)} damage`:`${m.name}の名前の「を」が光った！ 「を」の奇跡でダメージ${fmt(mu)}倍！ ${fmt(d0)} → ${fmt(d)}ダメージ`),'big');}
+   if(m.dpgk&&e.juice){d*=P10(ri(2,6));big=1;e.juice=0;L((LANG==='en'?`${m.name}'s dopamine is gushing! ${fmt(d)} damage!`:`${m.name}の脳汁がドバドバ出た！ ${fmt(d)}ダメージ！`),'big');}
    e.hp-=d;FX('ehit',{i:idx(m),d,hp:e.hp,crit,big,tag,sp:MAIN(m)==='mag'?spellOf(m):skillOf(m),mg:MAIN(m)==='mag'});
    if(big&&!m.dpgk&&alive().some(o=>o.dpgk)){e.juice=1;e.bored=0;}}
   if(e.hp<=0n||G.over)break;
-  if(e.esc&&R()<e.esc){FX('egone');L(`${e.n}はにげだした！`);return;}
+  if(e.esc&&R()<e.esc){FX('egone');L((LANG==='en'?`${e.n} ran away!`:`${e.n}はにげだした！`));return;}
   for(let k=0;k<(e.boss?2:1)&&!G.over;k++){
    let tg=pick(alive());if(!tg)break;
    const w=G.party.find(o=>o.alive&&o.job==='戦士');
    if(w&&w!==tg&&R()<0.25)tg=w;
-   const gd=alive().find(o=>o.sp&&o!==tg&&!o.author);if(gd&&R()<GUARD[SPECIAL[gd.sp].tier]){tg=gd;if(R()<0.15)L(`${gd.name}が仲間をかばった！`);}
+   const gd=alive().find(o=>o.sp&&o!==tg&&!o.author);if(gd&&R()<GUARD[SPECIAL[gd.sp].tier]){tg=gd;if(R()<0.15)L((LANG==='en'?`${gd.name} protected an ally!`:`${gd.name}が仲間をかばった！`));}
    if(R()<Math.min(0.6,Number(tg.spd)*0.012+(tg.job==='踊り子'?0.15:0))){FX('miss',{i:idx(tg)});continue;}
-   hurt(tg,bmax(1n,e.atk+BigInt(ri(1,6))-tg.def),id,`${tg.name}は${e.n}にやられた…`);}
+   hurt(tg,bmax(1n,e.atk+BigInt(ri(1,6))-tg.def),id,(LANG==='en'?`${tg.name} was defeated by ${e.n}…`:`${tg.name}は${e.n}にやられた…`));}
  }
  if(G.over)return;
- if(e.hp>0n){FX('egone');L(`${e.n}は飽きて帰っていった。`);return;}
- REC('kill',id);FX('edie');L(`${e.n}をたおした！（${rounds}ターン）`,'good');
- G.gold+=e.g*(has('商人')?2n:1n);if(e.g>=10000n)L(`${fmt(e.g*(has('商人')?2n:1n))}ゴールド手に入れた！`,'big');
+ if(e.hp>0n){FX('egone');L((LANG==='en'?`${e.n} got bored and went home.`:`${e.n}は飽きて帰っていった。`));return;}
+ REC('kill',id);FX('edie');L((LANG==='en'?`Defeated ${e.n}! (turn ${rounds})`:`${e.n}をたおした！（${rounds}ターン）`),'good');
+ G.gold+=e.g*(has('商人')?2n:1n);if(e.g>=10000n)L((LANG==='en'?`Got ${fmt(e.g*(has('商人')?2n:1n))} gold!`:`${fmt(e.g*(has('商人')?2n:1n))}ゴールド手に入れた！`),'big');
  alive().forEach(m=>{m.maxhp+=3n;m.hp+=3n;m[pick(['atk','def','mag','spd'])]+=1n;});
- if(R()<0.15){L(`${e.n}は何か落としていった。`);equip(pick(alive()),findWeapon());}
+ if(R()<0.15){L((LANG==='en'?`${e.n} dropped something.`:`${e.n}は何か落としていった。`));equip(pick(alive()),findWeapon());}
  const pr=G.party.find(o=>o.alive&&o.job==='僧侶');
- if(pr){const h=pr.mag*2n;alive().forEach(m=>m.hp+=h);L(`${pr.name}の祈りで全員${fmt(h)}回復。`);}
+ if(pr){const h=pr.mag*2n;alive().forEach(m=>m.hp+=h);L((LANG==='en'?`${pr.name}'s prayer healed everyone by ${fmt(h)}.`:`${pr.name}の祈りで全員${fmt(h)}回復。`));}
  capHp();}
 
-function treasure(){REC('ev','treasure');FX('scene',{s:'chest',n:'宝箱'});L('宝箱を見つけた！','sys');
- if(R()<0.12){if(has('盗賊')){L('盗賊の勘：これはミミックだ。そっと閉じた。');return;}battle('mimic');return;}
+function treasure(){REC('ev','treasure');FX('scene',{s:'chest',n:(LANG==='en'?"Treasure Chest":'宝箱')});L((LANG==='en'?"Found a treasure chest!":'宝箱を見つけた！'),'sys');
+ if(R()<0.12){if(has('盗賊')){L((LANG==='en'?"Thief's instinct: this is a Mimic. Closed it quietly.":'盗賊の勘：これはミミックだ。そっと閉じた。'));return;}battle('mimic');return;}
  const x=R(),t=pick(alive());
- if(x<0.3){const g=BigInt(ri(10,40)*(has('盗賊')?2:1)*(has('商人')?2:1));G.gold+=g;L(`${g}ゴールド手に入れた。`,'good');}
- else if(x<0.55){const h=BigInt(ri(15,30));alive().forEach(m=>m.hp+=h);capHp();L(`薬草だ！ 全員${h}回復。`,'good');}
+ if(x<0.3){const g=BigInt(ri(10,40)*(has('盗賊')?2:1)*(has('商人')?2:1));G.gold+=g;L((LANG==='en'?`Got ${g} gold.`:`${g}ゴールド手に入れた。`),'good');}
+ else if(x<0.55){const h=BigInt(ri(15,30));alive().forEach(m=>m.hp+=h);capHp();L((LANG==='en'?`Herbs! Everyone healed by ${h}.`:`薬草だ！ 全員${h}回復。`),'good');}
  else if(x<0.85)equip(t,findWeapon());
- else L('中身は空っぽだった。');}
-function trap(){REC('ev','trap');FX('scene',{s:'hole',n:'あやしい地面'});if(has('盗賊')&&R()<0.6){L('盗賊が罠を見抜いた。');return;}
- const t=pick(alive()),d=bmin(BigInt(ri(8,22)),bmax(0n,t.hp-1n));L(`落とし穴だ！ ${t.name}が落ちた`,'bad');if(d>0n)hurt(t,d,'trap');if(t.hp<=1n)L(`${t.name}はギリギリ這い上がった。`);}
-function village(){REC('ev','village');FX('scene',{s:'house',n:'村'});alive().forEach(m=>m.hp=m.maxhp);L('村に着いた。宿屋で全員全回復！','good');
+ else L((LANG==='en'?"It was empty.":'中身は空っぽだった。'));}
+function trap(){REC('ev','trap');FX('scene',{s:'hole',n:(LANG==='en'?"Suspicious Ground":'あやしい地面')});if(has('盗賊')&&R()<0.6){L((LANG==='en'?"The Thief spotted a trap.":'盗賊が罠を見抜いた。'));return;}
+ const t=pick(alive()),d=bmin(BigInt(ri(8,22)),bmax(0n,t.hp-1n));L((LANG==='en'?`A pitfall! ${t.name} fell in`:`落とし穴だ！ ${t.name}が落ちた`),'bad');if(d>0n)hurt(t,d,'trap');if(t.hp<=1n)L((LANG==='en'?`${t.name} barely crawled out.`:`${t.name}はギリギリ這い上がった。`));}
+function village(){REC('ev','village');FX('scene',{s:'house',n:(LANG==='en'?"Village":'村')});alive().forEach(m=>m.hp=m.maxhp);L((LANG==='en'?"Arrived at a village. Everyone fully rested at the inn!":'村に着いた。宿屋で全員全回復！'),'good');
  const dead=G.party.filter(m=>!m.alive&&!m.left);
- if(dead.length&&G.gold>=20n){const t=pick(dead);G.gold-=20n;t.alive=true;t.hp=(t.maxhp+1n)/2n;L(`教会で${t.name}が生き返った。（20G）`,'good');}
+ if(dead.length&&G.gold>=20n){const t=pick(dead);G.gold-=20n;t.alive=true;t.hp=(t.maxhp+1n)/2n;L((LANG==='en'?`${t.name} was revived at the church. (20G)`:`教会で${t.name}が生き返った。（20G）`),'good');}
  const tw=G.party.find(o=>o.alive&&o.job==='ツイッタラー');
- if(tw){const g=BigInt(ri(15,45));G.gold+=g;L(`${tw.name}が宿屋のPR案件をこなした。${g}G`,'good');}
+ if(tw){const g=BigInt(ri(15,45));G.gold+=g;L((LANG==='en'?`${tw.name} did a sponsored post for the inn. ${g}G`:`${tw.name}が宿屋のPR案件をこなした。${g}G`),'good');}
  G.shop=true;}
 const WEIRD=[
- ()=>{if(R()<0.03*LK()){getScroll('占い師「あなたに大いなる運命が見えます。これを持っていきなさい」');return;}const up=R()<0.5;alive().forEach(m=>m.luk=bmax(1n,m.luk+(up?5n:-2n)));L(up?'占い師「大吉です」 全員 運+5':'占い師「大凶です」 全員 運-2',up?'good':'bad');},
- ()=>{alive().forEach(m=>m.hp=m.maxhp);L('温泉を見つけた。全員ぽかぽか全回復。','good');},
- ()=>{const t=pick(alive());L(`${t.name}は道ばたのキノコを食べた…`);
-  if(R()<0.5){t.maxhp+=10n;t.hp+=10n;L('おいしい！ 最大HP+10','good');}
-  else{const d=BigInt(ri(8,28));L('おなかを壊した。','bad');hurt(t,d,'eat',`${t.name}はキノコにあたって倒れた…`);}},
+ ()=>{if(R()<0.03*LK()){getScroll((LANG==='en'?"Fortune Teller: \"I see a great destiny for you. Take this.\"":'占い師「あなたに大いなる運命が見えます。これを持っていきなさい」'));return;}const up=R()<0.5;alive().forEach(m=>m.luk=bmax(1n,m.luk+(up?5n:-2n)));L(up?(LANG==='en'?"Fortune Teller: \"Great luck!\" Everyone LUK +5":'占い師「大吉です」 全員 運+5'):(LANG==='en'?"Fortune Teller: \"Terrible luck.\" Everyone LUK -2":'占い師「大凶です」 全員 運-2'),up?'good':'bad');},
+ ()=>{alive().forEach(m=>m.hp=m.maxhp);L((LANG==='en'?"Found a hot spring. Everyone warmed up and fully healed.":'温泉を見つけた。全員ぽかぽか全回復。'),'good');},
+ ()=>{const t=pick(alive());L((LANG==='en'?`${t.name} ate a mushroom from the roadside…`:`${t.name}は道ばたのキノコを食べた…`));
+  if(R()<0.5){t.maxhp+=10n;t.hp+=10n;L((LANG==='en'?"Delicious! Max HP +10":'おいしい！ 最大HP+10'),'good');}
+  else{const d=BigInt(ri(8,28));L((LANG==='en'?"Stomachache.":'おなかを壊した。'),'bad');hurt(t,d,'eat',(LANG==='en'?`${t.name} was poisoned by the mushroom and fell…`:`${t.name}はキノコにあたって倒れた…`));}},
  null,
- ()=>{const a=alive();if(a.length<2){L('勇者はひとりで夕日を見た。');return;}const [x,y]=[...a].sort(()=>R()-.5);x.atk+=3n;y.atk+=3n;L(`${x.name}と${y.name}がいい感じになった。恋の力で二人とも 攻+3`,'good');},
- ()=>{if(R()<0.03*LK()){getScroll('吟遊詩人「この歌の続きは、あなたが書くんだ」 古い巻物をゆずってくれた');return;}hero().luk+=5n;L('吟遊詩人が勇者の歌を作ってくれた。勇者 運+5','good');},
- ()=>L('道に迷って一日つぶれた。何も起きなかった。'),
- ()=>L('迷子の猫がついてきた。かわいい。それだけ。'),
- ()=>{if(R()<0.05*LK()){G.gold+=500n;L('宝くじが当たった！ 500ゴールド！','big');}else L('宝くじを買った。はずれ。');},
- ()=>{L('行商人に出会った。','sys');G.shop=true;}];
-function miracle(){FX('omen',{lv:1});const x=ri(0,3);REC('ev','m'+x);FX('scene',{s:'star',n:'奇跡'});
- if(x===0){L('岩に刺さった剣を引き抜いた！','big');equip(hero(),WEAPONS[13],true);}
- else if(x===1){G.party.forEach(m=>{if(!m.left){m.alive=true;m.maxhp+=20n;m.hp=m.maxhp;}});L('女神が舞い降りた！ 全員復活＆最大HP+20','big');}
+ ()=>{const a=alive();if(a.length<2){L((LANG==='en'?"The hero watched the sunset alone.":'勇者はひとりで夕日を見た。'));return;}const [x,y]=[...a].sort(()=>R()-.5);x.atk+=3n;y.atk+=3n;L((LANG==='en'?`${x.name} and ${y.name} are getting along. Love power: both ATK +3`:`${x.name}と${y.name}がいい感じになった。恋の力で二人とも 攻+3`),'good');},
+ ()=>{if(R()<0.03*LK()){getScroll((LANG==='en'?"Bard: \"The rest of this song is yours to write.\" Handed over an old scroll":'吟遊詩人「この歌の続きは、あなたが書くんだ」 古い巻物をゆずってくれた'));return;}hero().luk+=5n;L((LANG==='en'?"The Bard wrote a song about the hero. Hero LUK +5":'吟遊詩人が勇者の歌を作ってくれた。勇者 運+5'),'good');},
+ ()=>L((LANG==='en'?"Got lost and wasted a whole day. Nothing happened.":'道に迷って一日つぶれた。何も起きなかった。')),
+ ()=>L((LANG==='en'?"A lost cat started following us. Cute. That's all.":'迷子の猫がついてきた。かわいい。それだけ。')),
+ ()=>{if(R()<0.05*LK()){G.gold+=500n;L((LANG==='en'?"Won the lottery! 500 gold!":'宝くじが当たった！ 500ゴールド！'),'big');}else L((LANG==='en'?"Bought a lottery ticket. No luck.":'宝くじを買った。はずれ。'));},
+ ()=>{L((LANG==='en'?"Met a traveling merchant.":'行商人に出会った。'),'sys');G.shop=true;}];
+function miracle(){FX('omen',{lv:1});const x=ri(0,3);REC('ev','m'+x);FX('scene',{s:'star',n:(LANG==='en'?"Miracle":'奇跡')});
+ if(x===0){L((LANG==='en'?"Pulled the sword from the stone!":'岩に刺さった剣を引き抜いた！'),'big');equip(hero(),WEAPONS[13],true);}
+ else if(x===1){G.party.forEach(m=>{if(!m.left){m.alive=true;m.maxhp+=20n;m.hp=m.maxhp;}});L((LANG==='en'?"A goddess descended! Everyone revived & Max HP +20":'女神が舞い降りた！ 全員復活＆最大HP+20'),'big');}
  else if(x===2){const t=pick(alive()),k=pick(STATS),r=R();const e=r<0.002?ri(68,90):r<0.04?ri(16,60):ri(4,12);
-  t[k]=bmax(t[k],P10(e)*BigInt(ri(1,9)));FX('scene',{s:'q',n:'バグ'});L(`数字がバグった！ ${t.name}の${SL[k]}が ${fmt(t[k])} になった！`,'big');}
- else{const f=Math.min(10,G.floor+3);L(`謎のワープゾーン！ ${f}階まで飛ばされた！`,'big');G.floor=f;G.step=-1;if(f===10)L('禍々しい気配。ここは魔王の間だ…','bad');}}
+  t[k]=bmax(t[k],P10(e)*BigInt(ri(1,9)));FX('scene',{s:'q',n:(LANG==='en'?"Bug":'バグ')});L((LANG==='en'?`The numbers glitched! ${t.name}'s ${SL[k]} became ${fmt(t[k])}!`:`数字がバグった！ ${t.name}の${SL[k]}が ${fmt(t[k])} になった！`),'big');}
+ else{const f=Math.min(10,G.floor+3);L((LANG==='en'?`Mysterious warp zone! Thrown to floor ${f}!`:`謎のワープゾーン！ ${f}階まで飛ばされた！`),'big');G.floor=f;G.step=-1;if(f===10)L((LANG==='en'?"An ominous presence. This is the Demon Lord's chamber…":'禍々しい気配。ここは魔王の間だ…'),'bad');}}
 function disaster(){FX('omen',{lv:3});const x=ri(0,2);REC('ev','d'+x);
- if(x===0){FX('scene',{s:'meteor',n:'隕石'});L('空が赤く光った。隕石だ。','big');
-  if(author()){L('作者「やっぱ隕石なしで」 隕石は消えた。','big');return;}
-  if(G.inv.flower>0){G.inv.flower--;L(`ふっかつの花が光った！ 全員ギリギリで耐えた。（残り${G.inv.flower}）`,'good');alive().forEach(m=>m.hp=1n);return;}
-  G.party.forEach(m=>{if(m.alive){m.alive=false;m.hp=0n;}});L('パーティは跡形もなく消えた。','bad');if(!godSave())end('meteor');}
- else if(x===1){FX('scene',{s:'banana',n:'バナナの皮'});L(`${hero().name}はバナナの皮を踏んだ。`,'big');die(hero(),'banana',`${hero().name}は頭を打って動かなくなった…`);}
- else{L('散歩中の魔王とばったり出会った！','big');battle('maou');if(!G.over){L('魔王をたおしてしまった！','big');end(author()?'author':'clear');}}}
+ if(x===0){FX('scene',{s:'meteor',n:(LANG==='en'?"Meteor":'隕石')});L((LANG==='en'?"The sky glowed red. A meteor.":'空が赤く光った。隕石だ。'),'big');
+  if(author()){L((LANG==='en'?"The Author: \"Actually, no meteor.\" The meteor vanished.":'作者「やっぱ隕石なしで」 隕石は消えた。'),'big');return;}
+  if(G.inv.flower>0){G.inv.flower--;L((LANG==='en'?`The Revival Flower glowed! Everyone barely survived. (${G.inv.flower} left)`:`ふっかつの花が光った！ 全員ギリギリで耐えた。（残り${G.inv.flower}）`),'good');alive().forEach(m=>m.hp=1n);return;}
+  G.party.forEach(m=>{if(m.alive){m.alive=false;m.hp=0n;}});L((LANG==='en'?"The party vanished without a trace.":'パーティは跡形もなく消えた。'),'bad');if(!godSave())end('meteor');}
+ else if(x===1){FX('scene',{s:'banana',n:(LANG==='en'?"Banana Peel":'バナナの皮')});L((LANG==='en'?`${hero().name} stepped on a banana peel.`:`${hero().name}はバナナの皮を踏んだ。`),'big');die(hero(),'banana',(LANG==='en'?`${hero().name} hit their head and stopped moving…`:`${hero().name}は頭を打って動かなくなった…`));}
+ else{L((LANG==='en'?"Bumped into the Demon Lord out for a walk!":'散歩中の魔王とばったり出会った！'),'big');battle('maou');if(!G.over){L((LANG==='en'?"Accidentally defeated the Demon Lord!":'魔王をたおしてしまった！'),'big');end(author()?'author':'clear');}}}
 
 function shopStock(){const t=Math.min(2,Math.floor((G.floor-1)/3));const disc=has('商人')?0.8:1;
  const ws=[...WEAPONS.filter(w=>w.t===t)].sort(()=>R()-.5).slice(0,2);
@@ -531,39 +598,39 @@ function shopStock(){const t=Math.min(2,Math.floor((G.floor-1)/3));const disc=ha
  const pz=x=>BigInt(Math.round(x*disc));
  const items=ws.map(w=>({w,price:pz((10+Number(w.v)*6)*(1+w.t*0.5))}));
  if(R()<0.25){const w=pick(WEAPONS.filter(x=>x.t===8));items.push({w,price:pz(999)});}
- items.push({kind:'herb',n:'薬草セット',price:pz(20)});
- items.push({kind:'flower',n:'ふっかつの花',price:pz(80)});
+ items.push({kind:'herb',n:(LANG==='en'?"Herb Set":'薬草セット'),price:pz(20)});
+ items.push({kind:'flower',n:(LANG==='en'?"Revival Flower":'ふっかつの花'),price:pz(80)});
  return items;}
 const RARE=[
- ['isekai',0.0002,()=>{FX('scene',{s:'star',n:'異世界転生'});const h=hero();L(`${h.name}はトラックにはねられた…と思ったら異世界に転生した！`,'big');['maxhp',...STATS].forEach(k=>h[k]*=100n);h.hp=h.maxhp;L('勇者の全能力が100倍になった！','big');}],
- ['rewind',0.0002,()=>{FX('scene',{s:'q',n:'時間の巻き戻し'});G.floor=1;G.step=-1;L('時計が逆回りを始めた。強さはそのまま、1階に戻された！','big');}],
- ['wish',0.0002,()=>{FX('scene',{s:'star',n:'願いの龍'});L('願いを叶える龍があらわれた！','big');const x=ri(0,2);
-  if(x===0){const t=pick(alive()),k=pick(STATS);t[k]*=P10(8);L(`「${t.name}を強くしてやろう」 ${SL[k]}が1億倍になった！`,'big');}
-  else if(x===1){G.gold+=P10(12);L('「金をやろう」 1兆ゴールド手に入れた！','big');}
-  else{G.party.forEach(m=>{if(!m.left){m.alive=true;m.maxhp*=10n;m.hp=m.maxhp;}});L('「長生きしろよ」 全員復活、最大HP10倍！','big');}}],
+ ['isekai',0.0002,()=>{FX('scene',{s:'star',n:(LANG==='en'?"Isekai Reincarnation":'異世界転生')});const h=hero();L((LANG==='en'?`${h.name} was hit by a truck… and reincarnated in another world!`:`${h.name}はトラックにはねられた…と思ったら異世界に転生した！`),'big');['maxhp',...STATS].forEach(k=>h[k]*=100n);h.hp=h.maxhp;L((LANG==='en'?"All of the hero's stats ×100!":'勇者の全能力が100倍になった！'),'big');}],
+ ['rewind',0.0002,()=>{FX('scene',{s:'q',n:(LANG==='en'?"Time Rewind":'時間の巻き戻し')});G.floor=1;G.step=-1;L((LANG==='en'?"The clock started running backward. Stats stay, but back to floor 1!":'時計が逆回りを始めた。強さはそのまま、1階に戻された！'),'big');}],
+ ['wish',0.0002,()=>{FX('scene',{s:'star',n:(LANG==='en'?"Wish Dragon":'願いの龍')});L((LANG==='en'?"A wish-granting dragon appeared!":'願いを叶える龍があらわれた！'),'big');const x=ri(0,2);
+  if(x===0){const t=pick(alive()),k=pick(STATS);t[k]*=P10(8);L((LANG==='en'?`"I shall make ${t.name} stronger." ${SL[k]} ×100 million!`:`「${t.name}を強くしてやろう」 ${SL[k]}が1億倍になった！`),'big');}
+  else if(x===1){G.gold+=P10(12);L((LANG==='en'?"\"Take this gold.\" Got 1 trillion gold!":'「金をやろう」 1兆ゴールド手に入れた！'),'big');}
+  else{G.party.forEach(m=>{if(!m.left){m.alive=true;m.maxhp*=10n;m.hp=m.maxhp;}});L((LANG==='en'?"\"Live long.\" Everyone revived, Max HP ×10!":'「長生きしろよ」 全員復活、最大HP10倍！'),'big');}}],
  ['shini',0.0002,()=>battle('shini')],
  ['kin',0.0006,()=>battle('kin')],
  ['muryo',0.00005,()=>battle('muryo')],
- ['cut',0.00003,()=>{FX('scene',{s:'q',n:'打ち切り'});L('作者「この話、ここで終わりにします」','big');if(author()){L('作者がパーティにいたので、続きが書かれた。','good');return;}L('冒険は打ち切りになった。ご愛読ありがとうございました。','bad');end('cut');}]];
-function getScroll(t){G.inv.scroll=(G.inv.scroll||0)+1;REC('ev','scroll');FX('item',{ic:'scroll'});L(t,'big');L('ビッグバンの巻物を手に入れた！ 魔王との戦いで自動で使われる。','big');}
-function dpBuzz(pt,n,e){pt.filter(o=>o.dpgk&&o.alive!==false).forEach(o=>{o.atk*=200n**BigInt(n);if(e)e.bored=0;L(`${o.name}はバズを見て脳汁が止まらない！ 攻撃力が${fmt(200n**BigInt(n))}倍に！（今 ${fmt(o.atk)}）`,'big');});}
-function secretRoom(){REC('ev','door');FX('scene',{s:'chest',n:'隠し部屋'});FX('item',{ic:'chest'});L('壁に小さな鍵穴がある。古びた鍵を差しこむと、隠し扉が開いた！','big');
- const g=BigInt(ri(100,300))*BigInt(G.floor);G.gold+=g;L(`隠し部屋には ${fmt(g)}ゴールドが眠っていた！`,'good');
+ ['cut',0.00003,()=>{FX('scene',{s:'q',n:(LANG==='en'?"Cancelled":'打ち切り')});L((LANG==='en'?"The Author: \"This story ends here.\"":'作者「この話、ここで終わりにします」'),'big');if(author()){L((LANG==='en'?"The Author was in the party, so the story continued.":'作者がパーティにいたので、続きが書かれた。'),'good');return;}L((LANG==='en'?"The adventure was cancelled. Thank you for reading.":'冒険は打ち切りになった。ご愛読ありがとうございました。'),'bad');end('cut');}]];
+function getScroll(t){G.inv.scroll=(G.inv.scroll||0)+1;REC('ev','scroll');FX('item',{ic:'scroll'});L(t,'big');L((LANG==='en'?"Got the Big Bang Scroll! Used automatically against the Demon Lord.":'ビッグバンの巻物を手に入れた！ 魔王との戦いで自動で使われる。'),'big');}
+function dpBuzz(pt,n,e){pt.filter(o=>o.dpgk&&o.alive!==false).forEach(o=>{o.atk*=200n**BigInt(n);if(e)e.bored=0;L((LANG==='en'?`${o.name} saw the buzz and can't stop the dopamine! ATK ×${fmt(200n**BigInt(n))}! (now ${fmt(o.atk)})`:`${o.name}はバズを見て脳汁が止まらない！ 攻撃力が${fmt(200n**BigInt(n))}倍に！（今 ${fmt(o.atk)}）`),'big');});}
+function secretRoom(){REC('ev','door');FX('scene',{s:'chest',n:(LANG==='en'?"Hidden Room":'隠し部屋')});FX('item',{ic:'chest'});L((LANG==='en'?"There's a tiny keyhole in the wall. The old key fits — a hidden door opened!":'壁に小さな鍵穴がある。古びた鍵を差しこむと、隠し扉が開いた！'),'big');
+ const g=BigInt(ri(100,300))*BigInt(G.floor);G.gold+=g;L((LANG==='en'?`${fmt(g)} gold was sleeping in the hidden room!`:`隠し部屋には ${fmt(g)}ゴールドが眠っていた！`),'good');
  const x=R();let w;if(x<0.01*LK())w=WEAPONS.find(v=>v.t===7);else if(x<0.12*LK())w=pick(WEAPONS.filter(v=>v.t===8));else w=pick(WEAPONS.filter(v=>v.t===Math.min(2,Math.floor((G.floor-1)/3)+1)));
- L(`奥の台座に ${w.n} がまつられていた。`,w.t>=7?'big':'good');equip(pick(alive()),w);}
+ L((LANG==='en'?`${w.n} was enshrined on the pedestal in the back.`:`奥の台座に ${w.n} がまつられていた。`),w.t>=7?'big':'good');equip(pick(alive()),w);}
 function step(){
  if(G.over)return;G.turn++;
- if(G.floor>=10){battle('maou');if(!G.over){L('魔王をたおした！ 世界に平和が戻った！','big');end(author()?'author':'clear');}return;}
+ if(G.floor>=10){battle('maou');if(!G.over){L((LANG==='en'?"Defeated the Demon Lord! Peace returns to the world!":'魔王をたおした！ 世界に平和が戻った！'),'big');end(author()?'author':'clear');}return;}
  let rr=R();for(const [k,p0,f] of RARE){const p=p0*LUCKB;if(rr<p){REC('ev','r_'+k);FX('omen',{lv:k==='cut'||k==='shini'?3:2});f();rr=-1;break;}rr-=p;}
- if(rr<0){if(!G.over){G.step++;if(G.step>=4){G.step=0;G.floor++;FX('floor');L(`―― ${G.floor}階へ進んだ ――`,'sys');}}return;}
+ if(rr<0){if(!G.over){G.step++;if(G.step>=4){G.step=0;G.floor++;FX('floor');L((LANG==='en'?`―― Advanced to floor ${G.floor} ――`:`―― ${G.floor}階へ進んだ ――`),'sys');}}return;}
  const r=R()*100;
  if(r<3)miracle();else if(r<3.12)disaster();
  else if(r<49)battle(pick(TIER[Math.min(2,Math.floor((G.floor-1)/3))]));
- else if(r<63)treasure();else if(r<72)trap();else if(r<83)village();else{FX('scene',{s:'q',n:'なにか起きた'});const wi=pick(WEIRD.map((f,i)=>f?i:-1).filter(i=>i>=0));REC('ev','w'+wi);WEIRD[wi]();}
+ else if(r<63)treasure();else if(r<72)trap();else if(r<83)village();else{FX('scene',{s:'q',n:(LANG==='en'?"Something happened":'なにか起きた')});const wi=pick(WEIRD.map((f,i)=>f?i:-1).filter(i=>i>=0));REC('ev','w'+wi);WEIRD[wi]();}
  if(G.over)return;
- if(!G.key&&G.floor<9&&R()<0.0025*LK()){G.key=1;REC('ev','key');FX('item',{ic:'key'});L('古びた鍵を拾った。どこかの扉に合いそうだ…','good');}
+ if(!G.key&&G.floor<9&&R()<0.0025*LK()){G.key=1;REC('ev','key');FX('item',{ic:'key'});L((LANG==='en'?"Picked up an old key. It might fit a door somewhere…":'古びた鍵を拾った。どこかの扉に合いそうだ…'),'good');}
  G.step++;
- if(G.step>=4){G.step=0;G.floor++;FX('floor');L(`―― ${G.floor}階へ進んだ ――`,'sys');if(G.key&&G.floor<10){G.key=0;secretRoom();}if(G.floor===10)L('禍々しい気配。ここは魔王の間だ…','bad');if(G.floor%3===1&&G.floor<10){L('階段の踊り場にお店があった。','sys');G.shop=true;}}
+ if(G.step>=4){G.step=0;G.floor++;FX('floor');L((LANG==='en'?`―― Advanced to floor ${G.floor} ――`:`―― ${G.floor}階へ進んだ ――`),'sys');if(G.key&&G.floor<10){G.key=0;secretRoom();}if(G.floor===10)L((LANG==='en'?"An ominous presence. This is the Demon Lord's chamber…":'禍々しい気配。ここは魔王の間だ…'),'bad');if(G.floor%3===1&&G.floor<10){L((LANG==='en'?"There was a shop on the stair landing.":'階段の踊り場にお店があった。'),'sys');G.shop=true;}}
  if(G.shop){G.shop=false;REC('ev','shop');FX('shop',{items:shopStock()});}}
 // --- ドット絵エンジン：図形で描いて、自動で影・ハイライト・縁取りをつける ---
 const OUT='#120e16';
@@ -798,7 +865,7 @@ const RK=['F','E','D','C','B','A','S','SS','SSS','Z','ZZ','ZZZ','X'];
 const GR=[0,0,0,1,1,2,3,3,3,4,4,4,6];
 const TH={s:[3,5,7,9,12,16,22,30,1e4,1e8,1e16,1e68],h:[25,32,40,48,56,68,85,110,1e5,1e9,1e17,1e68]};
 const rank=(v,k)=>{v=Number(v);const t=TH[k==='hp'?'h':'s'];let i=0;while(i<12&&v>=t[i])i++;return i;};
-const SK=['hp','atk','def','mag','spd','luk'];const SN={hp:'HP',atk:'攻',def:'守',mag:'魔',spd:'速',luk:'運'};
+const SK=['hp','atk','def','mag','spd','luk'];const SN={hp:'HP',atk:(LANG==='en'?"ATK":'攻'),def:(LANG==='en'?"DEF":'守'),mag:(LANG==='en'?"MAG":'魔'),spd:(LANG==='en'?"SPD":'速'),luk:(LANG==='en'?"LUK":'運')};
 const BG=['#1f5a3c','#1f5a3c','#1f5a3c','#3d3552','#3d3552','#3d3552','#6a2c22','#6a2c22','#6a2c22','#2a0f1f'];
 const jstr=o=>JSON.stringify(o,(k,v)=>typeof v==='bigint'?{$b:v.toString()}:v);
 const jparse=s=>JSON.parse(s,(k,v)=>v&&typeof v==='object'&&typeof v.$b==='string'?BigInt(v.$b):v);
@@ -816,7 +883,7 @@ function addLog(t,c){allLog.push([t,c||'']);const p=document.createElement('p');
 $('floors').innerHTML=Array.from({length:10},(_,i)=>`<i class="${i===9?'boss':''}"></i>`).join('');
 function dmgPop(st,d,crit,big,maxDur){const dg=typeof d==='bigint'?Math.max(0,d.toString().length-1):4;
  const s=document.createElement('span');s.className='pop dmg '+(dg>=16?'dR':dg>=8?'dP':dg>=4?'dG':crit?'crit':'');
- s.textContent=typeof d==='bigint'?fmt(d)+(dg>=4?'ダメージ':''):d;
+ s.textContent=typeof d==='bigint'?fmt(d)+(dg>=4?(LANG==='en'?" DMG":'ダメージ'):''):d;
  const size=Math.min(64,(crit?30:24)+dg*1.5),dur=Math.min(maxDur||4.5,0.9+Math.max(0,dg-3)*0.09);
  s.style.fontSize=`min(${size}px,${Math.max(9,size/5.5)}vw)`;s.style.animationDuration=dg>=16?`${dur}s,1s`:dur+'s';if(dg>=8)s.style.top='26%';
  st.appendChild(s);setTimeout(()=>s.remove(),dur*1000+100);if(dg>=8)anim(st,'qk');}
@@ -840,25 +907,25 @@ function upd(p,fx){
  p.forEach((s,i)=>{const c=cards[i],m=G.party[i];if(!c)return;
   c.querySelector('.nm').textContent=m.name;
   const jn=c.querySelector('.jbn');jn.textContent=hid[i]?'？？？':jn.dataset.j;const want=hid[i]?'m':'r';if(shown[i]!==want){shown[i]=want;c.querySelector('.fc').innerHTML=hid[i]?mystSprite():faces[i][0];if(backs[i])backs[i].innerHTML=hid[i]?mystSprite():faces[i][1];}
-  if(hid[i]){c.querySelector('.hpt').textContent='HP ？？';c.querySelector('.hp i').style.width='0%';c.querySelectorAll('.rk').forEach(el=>{el.querySelector('b').textContent='？';el.querySelector('b').className='g0';el.querySelector('small').textContent='';});return;}
+  if(hid[i]){c.querySelector('.hpt').textContent=(LANG==='en'?"HP ??":'HP ？？');c.querySelector('.hp i').style.width='0%';c.querySelectorAll('.rk').forEach(el=>{el.querySelector('b').textContent='？';el.querySelector('b').className='g0';el.querySelector('small').textContent='';});return;}
   c.querySelector('.hpt').textContent=fmt(s.hp)+'/'+fmt(s.maxhp);
   c.querySelector('.hp i').style.width=pctB(s.hp,s.maxhp)+'%';
   c.classList.toggle('dead',!s.alive);if(backs[i]){backs[i].classList.toggle('dead',!s.alive&&!s.left);backs[i].classList.toggle('left',s.left);}
-  c.querySelector('.tag').textContent=s.left?'離脱':!s.alive?'たおれた':'';
+  c.querySelector('.tag').textContent=s.left?(LANG==='en'?"Left":'離脱'):!s.alive?(LANG==='en'?"Down":'たおれた'):'';
   SK.forEach(k=>{const v=k==='hp'?s.maxhp:s[k],r=rank(v,k),el=c.querySelector(`[data-k="${k}"]`),b=el.querySelector('b');
    b.textContent=RK[r];b.className='g'+GR[r];el.querySelector('small').textContent=fmt(v);
    const old=prevRank[i][k];
    if(fx&&old!==undefined&&r>old&&s.alive){anim(el,'up');pop(el,'UP','up');
-    if(r>=6)addLog(`★ ${m.name}の${SN[k]}が${RK[r]}ランクに！${r===12?' 限界突破！':''}`,'big');}
+    if(r>=6)addLog((LANG==='en'?`★ ${m.name}'s ${SN[k]} reached rank ${RK[r]}!${r===12?(LANG==='en'?" LIMIT BREAK!":' 限界突破！'):''}`:`★ ${m.name}の${SN[k]}が${RK[r]}ランクに！${r===12?(LANG==='en'?" LIMIT BREAK!":' 限界突破！'):''}`),'big');}
    prevRank[i][k]=r;});});}
 function showMem(i){const m=G.party[i];if(!m||phase==='roll'||hid[i])return;showMemObj(m);}
 function showMemObj(m){
- $('memb').innerHTML=`<div class="shopkeep">${charSprite(m)}<div><h2></h2><div class="note">${sxs(m)} ${m.job}${m.weapon?'　装備：'+m.weapon.n:''}</div></div></div>
+ $('memb').innerHTML=`<div class="shopkeep">${charSprite(m)}<div><h2></h2><div class="note">${sxs(m)} ${m.job}${m.weapon?(LANG==='en'?"  Gear: ":'　装備：')+m.weapon.n:''}</div></div></div>
  <div class="dt">${SK.map(k=>{const v=k==='hp'?m.maxhp:m[k],r=rank(v,k);return `<span>${SN[k]}</span><b class="g${GR[r]}">${RK[r]}</b><span style="word-break:break-all;text-align:right">${fmtLong(v)}</span>`;}).join('')}</div>
  <div class="tr">${m.traits.map(([c,t])=>`<span><em>${c}</em> ${t}</span>`).join('')}</div><p class="note" style="margin-bottom:10px">${JOBS[m.job].skill}</p>`;
  $('memb').querySelector('h2').textContent=m.name;openD('mem');}
 function hud(it){const f=it?it.floor:G.floor,g=it?it.gold:G.gold,iv=(it&&it.inv)||G.inv||{herb:0,flower:0};
- $('fl').textContent=f>=10?'魔王':f+'階';$('gd').textContent=fmt(g)+'G';$('inv').textContent=(iv.herb?'草'+iv.herb+' ':'')+(iv.flower?'花'+iv.flower+' ':'')+(iv.scroll?'巻'+iv.scroll:'');
+ $('fl').textContent=f>=10?(LANG==='en'?'BOSS':'魔王'):f+(LANG==='en'?"F":'階');$('gd').textContent=fmt(g)+'G';$('inv').textContent=(iv.herb?(LANG==='en'?"🌿":'草')+iv.herb+' ':'')+(iv.flower?(LANG==='en'?"🌸":'花')+iv.flower+' ':'')+(iv.scroll?(LANG==='en'?"📜":'巻')+iv.scroll:'');
  [...$('floors').children].forEach((el,i)=>el.classList.toggle('on',i<f));
  const k=bgOver||(f>=10?'3':String(Math.min(2,Math.floor((f-1)/3))));if(bgKind!==k){bgKind=k;$('bg').className='bg-'+k;}if(phase!=='over'&&curId!=='maou')playBgm({'0':'field','1':'cave','2':'volcano','3':'boss',town:'town'}[k]);}
 let bgOver=null;
@@ -867,7 +934,7 @@ let emax=1,curEn='';
 function walk(){const st=$('stage'),w=document.createElement('div');w.className='walk';
  w.innerHTML=G.party.map((m,i)=>m.alive?charSprite(m,'side'):'').reverse().join('');st.appendChild(w);$('backs').style.opacity=0;
  setTimeout(()=>{w.remove();$('backs').style.opacity='';},1500/speed);w.style.animationDuration=(1.5/speed)+'s';}
-const OMEN=[,['空気が変わった…','g1'],['！！ 激レア確定 ！！','g2'],['……いやな予感がする','g3']];
+const OMEN=[,[(LANG==='en'?"The air changed…":'空気が変わった…'),'g1'],[(LANG==='en'?"!! ULTRA RARE INCOMING !!":'！！ 激レア確定 ！！'),'g2'],[(LANG==='en'?"……A bad feeling":'……いやな予感がする'),'g3']];
 function omen(lv){const st=$('stage'),o=document.createElement('div');o.className='omen '+OMEN[lv][1];o.textContent=OMEN[lv][0];st.appendChild(o);anim(st,'qk');setTimeout(()=>o.remove(),1400/speed);}
 function ehp(h){$('ehp').querySelector('i').style.width=pctB(h,emax)+'%';$('ehpt').textContent=h>0n?'HP '+fmt(h):'';}
 function scene(key,name,enemy){const b=$('sbox');b.className='';bgOver=key==='house'?'town':null;hud();b.classList.toggle('large',key==='maou'||key==='muryo');b.innerHTML=enemySvg(key);anim(b,'in');$('sname').textContent=name;$('ehp').style.display=enemy?'block':'none';if(!enemy)$('ehpt').textContent='';}
@@ -877,17 +944,17 @@ function apply(it,fast){
  switch(it.k){
   case 'log':addLog(it.t,it.c);break;
   case 'enemy':curEn=it.n;curId=it.id;emax=it.max;scene(it.id,it.n,1);ehp(it.hp);if(it.id==='shini'&&!fast)setTimeout(()=>fxShow($('stage'),'skull','',1),300);if(it.id==='maou')playBgm('boss');if(!fast)sfx('appear');break;
-  case 'ehit':ehp(it.hp);if(it.bz&&!fast)buzzBan($('stage'),it.bz,it.d,it.bzs);if(it.tag&&!fast){const s=document.createElement('span');s.className='pop wotag';s.textContent=it.tag;$('stage').appendChild(s);setTimeout(()=>s.remove(),2200);}if(typeof it.d==='bigint'&&G.sid){const sv=saves.find(x=>x.id===G.sid);if(sv&&!(sv.hit>=it.d)){sv.hit=it.d;sv.hitBy=G.party[it.i]?G.party[it.i].name:'';if(!fast&&it.d>=1e4)addLog(`★ このパーティの最大ダメージ更新！ ${fmt(it.d)}`,'big');}}if(typeof it.d==='number'&&G.party[it.i]&&!(rec.best.hit&&rec.best.hit.v>=it.d)){const m=G.party[it.i];rec.best.hit={v:it.d,n:m.name,j:m.job,e:curEn,r:runs+1,sid:G.sid||null};if(!fast&&it.d>=1e4)addLog(`★ 最大ダメージ更新！ ${fmt(it.d)}`,'big');}
+  case 'ehit':ehp(it.hp);if(it.bz&&!fast)buzzBan($('stage'),it.bz,it.d,it.bzs);if(it.tag&&!fast){const s=document.createElement('span');s.className='pop wotag';s.textContent=it.tag;$('stage').appendChild(s);setTimeout(()=>s.remove(),2200);}if(typeof it.d==='bigint'&&G.sid){const sv=saves.find(x=>x.id===G.sid);if(sv&&!(sv.hit>=it.d)){sv.hit=it.d;sv.hitBy=G.party[it.i]?G.party[it.i].name:'';if(!fast&&it.d>=1e4)addLog((LANG==='en'?`★ New party damage record! ${fmt(it.d)}`:`★ このパーティの最大ダメージ更新！ ${fmt(it.d)}`),'big');}}if(typeof it.d==='number'&&G.party[it.i]&&!(rec.best.hit&&rec.best.hit.v>=it.d)){const m=G.party[it.i];rec.best.hit={v:it.d,n:m.name,j:m.job,e:curEn,r:runs+1,sid:G.sid||null};if(!fast&&it.d>=1e4)addLog((LANG==='en'?`★ New damage record! ${fmt(it.d)}`:`★ 最大ダメージ更新！ ${fmt(it.d)}`),'big');}
    if(!fast){anim(b,'hit');if(it.sp){const fm=FXM[it.sp]||(it.mg?['fire']:['cres','grayscale(1) brightness(1.8)']);fxShow(st,fm[0],fm[1],fm[2],fm[3]);const s=document.createElement('span');s.className='pop sptag'+(it.mg?'':' sk');s.textContent=(it.mg?'✦':'⚔')+it.sp;st.appendChild(s);setTimeout(()=>s.remove(),900);if(it.mg){b.classList.remove('mgfx');void b.offsetWidth;b.classList.add('mgfx');}}dmgPop(st,it.d,it.crit,it.big);sfx(typeof it.d==='bigint'&&it.d>=100000000n||it.big?'big':it.crit?'crit':it.mg?'magic':'hit');if(curId==='maou'&&it.hp<=0n)st.classList.add('final');if(cards[it.i])anim(cards[it.i],'act');if(backs[it.i])anim(backs[it.i],'atk');}break;
   case 'phit':if(!fast&&cards[it.i]){sfx('hurt');anim(cards[it.i],'hurt');if(backs[it.i])anim(backs[it.i],'hurt');pop(cards[it.i],'-'+fmt(it.d),'p');}break;
-  case 'miss':if(!fast&&cards[it.i]){pop(cards[it.i],'ミス','miss');sfx('miss');}break;
-  case 'edie':if(curId==='maou'&&!fast){st.classList.remove('final');b.classList.add('bossdie');sfx('maouDie');setTimeout(()=>{if(!b.classList.contains('bossdie'))return;b.classList.remove('bossdie');b.classList.add('die');const o=document.createElement('div');o.className='omen t2 win';o.textContent='魔王をたおした！';st.appendChild(o);setTimeout(()=>o.remove(),2200);},1900);}else{b.classList.add('die');if(!fast)sfx('win');}$('ehp').style.display='none';$('ehpt').textContent='';break;
+  case 'miss':if(!fast&&cards[it.i]){pop(cards[it.i],(LANG==='en'?"Miss":'ミス'),'miss');sfx('miss');}break;
+  case 'edie':if(curId==='maou'&&!fast){st.classList.remove('final');b.classList.add('bossdie');sfx('maouDie');setTimeout(()=>{if(!b.classList.contains('bossdie'))return;b.classList.remove('bossdie');b.classList.add('die');const o=document.createElement('div');o.className='omen t2 win';o.textContent=(LANG==='en'?"Defeated the Demon Lord!":'魔王をたおした！');st.appendChild(o);setTimeout(()=>o.remove(),2200);},1900);}else{b.classList.add('die');if(!fast)sfx('win');}$('ehp').style.display='none';$('ehpt').textContent='';break;
   case 'egone':b.classList.add('gone');$('ehp').style.display='none';$('ehpt').textContent='';break;
   case 'scene':scene(it.s,it.n,0);if(!fast){if(it.s==='chest')sfx('treasure');else if(it.s==='star')sfx('rare');else if(it.s==='house')sfx('heal');}break;
   case 'item':if(!fast){fxShow($('stage'),'ic-'+it.ic,'',0,'itemfx');sfx(it.ic==='key'?'rare':'treasure');}break;
   case 'heal':if(!fast){sfx('heal');fxShow($('stage'),'heal','',0,'heal');}break;
   case 'omen':if(!fast){omen(it.lv);sfx(it.lv===3?'omen3':'rare');}break;
-  case 'floor':scene('road',it.floor>=10?'魔王の間':it.floor+'階',0);if(!fast){walk();sfx('step');}break;}}
+  case 'floor':scene('road',it.floor>=10?(LANG==='en'?"Demon Lord's Chamber":'魔王の間'):it.floor+(LANG==='en'?"F":'階'),0);if(!fast){walk();sfx('step');}break;}}
 const D={item:900,omen:1300,log:520,enemy:700,ehit:260,phit:300,miss:200,edie:600,egone:600,scene:560,floor:1500,shop:0,heal:0};
 let curId='';
 let phase='idle',auto=false,playing=false,skip=false,speed=1;
@@ -898,45 +965,45 @@ let shopDone=null;
 function openShop(items){
  const elon=alive().find(m=>m.buy);if(elon)items.forEach(it=>{it.price=0n;});
  return new Promise(res=>{shopDone=res;
-  $('shk').innerHTML=`${charSprite({job:'商人',sex:'男',name:'しょうにん'})}<div><h2>お店</h2><p class="note" id="shg"></p></div>`;
-  const draw=()=>{$('shg').textContent=elon?`${elon.name}「全部買おう」　支払いは全部${elon.name}持ち`:`所持金 ${fmt(G.gold)}G　オートは一時停止中`;
+  $('shk').innerHTML=(LANG==='en'?`${charSprite({job:'商人',sex:'男',name:'しょうにん'})}<div><h2>Shop</h2><p class="note" id="shg"></p></div>`:`${charSprite({job:'商人',sex:'男',name:'しょうにん'})}<div><h2>お店</h2><p class="note" id="shg"></p></div>`);
+  const draw=()=>{$('shg').textContent=elon?(LANG==='en'?`${elon.name}: "I'll buy everything." ${elon.name} pays for it all`:`${elon.name}「全部買おう」　支払いは全部${elon.name}持ち`):(LANG==='en'?`Gold ${fmt(G.gold)}G  Auto is paused`:`所持金 ${fmt(G.gold)}G　オートは一時停止中`);
    const hurtN=alive().filter(m=>m.hp<m.maxhp).length,deadN=G.party.filter(m=>!m.alive&&!m.left).length;
    $('shpp').innerHTML=G.party.map(m=>{const pc=m.alive?pctB(m.hp,m.maxhp):0;const col=!m.alive?'#555':pc<30?'var(--bad)':pc<60?'var(--gold)':'var(--good)';
-    return `<div><div class="nm2">${m.name}</div><div class="hp"><i style="width:${pc}%;background:${col}"></i></div><div class="note">${m.left?'離脱':!m.alive?'たおれた':fmt(m.hp)+'/'+fmt(m.maxhp)}</div></div>`;}).join('');
-   items.forEach(it=>{if(it.kind==='herb')it.hint=`誰かのHPが3割を切ったら自動で使う（全員全回復）。持っている数：${G.inv.herb}`;if(it.kind==='flower')it.hint=`誰かが倒れたら自動で使う（その人が復活）。持っている数：${G.inv.flower}`;});
+    return `<div><div class="nm2">${m.name}</div><div class="hp"><i style="width:${pc}%;background:${col}"></i></div><div class="note">${m.left?(LANG==='en'?"Left":'離脱'):!m.alive?(LANG==='en'?"Down":'たおれた'):fmt(m.hp)+'/'+fmt(m.maxhp)}</div></div>`;}).join('');
+   items.forEach(it=>{if(it.kind==='herb')it.hint=(LANG==='en'?`Used automatically when anyone drops below 30% HP (fully heals everyone). Owned: ${G.inv.herb}`:`誰かのHPが3割を切ったら自動で使う（全員全回復）。持っている数：${G.inv.herb}`);if(it.kind==='flower')it.hint=(LANG==='en'?`Used automatically when someone falls (revives them). Owned: ${G.inv.flower}`:`誰かが倒れたら自動で使う（その人が復活）。持っている数：${G.inv.flower}`);});
    $('shopl').innerHTML=items.map((it,j)=>{const name=(it.w?`<i class="ic ic-${{atk:'sword',mag:'staff',def:'gem',luk:'coin',fol:'scroll'}[it.w.k]}"></i>`:`<i class="ic ic-potion" ${it.kind==='flower'?'style="filter:hue-rotate(290deg)"':''}></i>`)+(it.w?it.w.n:it.n);const desc=it.w?`${SL[it.w.k]}${it.w.x?'×'+fmt(it.w.v):'+'+it.w.v}`:(it.hint||'');
-    return `<li data-j="${j}" class="${it.open?'sel':''}"><div>${name}<div class="note">${desc}</div></div><div><span class="pr">${fmt(it.price)}G</span> <button class="buy" ${it.sold||G.gold<it.price?'disabled':''}>${it.sold?'売り切れ':'買う'}</button></div>
+    return `<li data-j="${j}" class="${it.open?'sel':''}"><div>${name}<div class="note">${desc}</div></div><div><span class="pr">${fmt(it.price)}G</span> <button class="buy" ${it.sold||G.gold<it.price?'disabled':''}>${it.sold?(LANG==='en'?"Sold out":'売り切れ'):(LANG==='en'?"Buy":'買う')}</button></div>
     ${it.w?`<div class="who">${G.party.map((m,i)=>{const ok=useK(m,it.w.k);return `<button data-m="${i}" ${m.alive?'':'disabled'} class="${ok?'fit':'nofit'}">${m.name}<small>${m.job}${ok?'◎':''}</small></button>`;}).join('')}</div>`:''}</li>`;}).join('');};
   $('shopl').onclick=ev=>{const bt=ev.target.closest('button');if(!bt)return;const li=bt.closest('li');const it=items[+li.dataset.j];
    if(bt.classList.contains('buy')){if(it.w){items.forEach(x=>x.open=false);it.open=true;draw();return;}
-    if(G.gold<it.price)return;if(elon&&G.inv[it.kind]>=9){boughtFx(li.dataset.j,`${elon.name}「それ以上は持ちきれない」（9個まで）`);return;}G.gold-=it.price;it.sold=true;
-    G.inv[it.kind]++;it.sold=false;L(`${it.n}を買った。（持っている数：${G.inv[it.kind]}）`,'good');
-    sfx('buy');flush();draw();boughtFx(li.dataset.j,`${it.n}を買った！（${G.inv[it.kind]}個目）`);return;}
+    if(G.gold<it.price)return;if(elon&&G.inv[it.kind]>=9){boughtFx(li.dataset.j,(LANG==='en'?`${elon.name}: "Can't carry any more." (max 9)`:`${elon.name}「それ以上は持ちきれない」（9個まで）`));return;}G.gold-=it.price;it.sold=true;
+    G.inv[it.kind]++;it.sold=false;L((LANG==='en'?`Bought ${it.n}. (owned: ${G.inv[it.kind]})`:`${it.n}を買った。（持っている数：${G.inv[it.kind]}）`),'good');
+    sfx('buy');flush();draw();boughtFx(li.dataset.j,(LANG==='en'?`Bought ${it.n}! (#${G.inv[it.kind]})`:`${it.n}を買った！（${G.inv[it.kind]}個目）`));return;}
    if(bt.dataset.m!==undefined){const m=G.party[+bt.dataset.m];if(G.gold<it.price||!m.alive)return;
-    G.gold-=it.price;it.sold=true;it.open=false;equip(m,it.w,true);sfx('buy');flush();draw();boughtFx(li.dataset.j,`${m.name}が${it.w.n}を装備した！`);}};
+    G.gold-=it.price;it.sold=true;it.open=false;equip(m,it.w,true);sfx('buy');flush();draw();boughtFx(li.dataset.j,(LANG==='en'?`${m.name} equipped ${it.w.n}!`:`${m.name}が${it.w.n}を装備した！`));}};
   const boughtFx=(j,t)=>{const li=$('shopl').querySelector(`[data-j="${j}"]`);if(li){li.classList.remove('bought');void li.offsetWidth;li.classList.add('bought');}const n=$('shpmsg');if(n){n.textContent=t;n.classList.remove('show');void n.offsetWidth;n.classList.add('show');}};
   draw();openD('shop');});}
 $('shopx').onclick=()=>{$('shop').close();};
 $('shop').addEventListener('close',()=>{if(shopDone){const r=shopDone;shopDone=null;r();}});
 async function play(){
- playing=true;$('go').textContent='スキップ';
+ playing=true;$('go').textContent=(LANG==='en'?"Skip":'スキップ');
  while(Q.length){const it=Q.shift();
-  if(it.k==='shop'){apply(it,true);skip=false;$('go').textContent='お店';await openShop(it.items);$('go').textContent='スキップ';continue;}
+  if(it.k==='shop'){apply(it,true);skip=false;$('go').textContent=(LANG==='en'?"Shop":'お店');await openShop(it.items);$('go').textContent=(LANG==='en'?"Skip":'スキップ');continue;}
   apply(it,skip);if(!skip)await wait((D[it.k]+(curId==='maou'&&(it.k==='edie'?3400:it.k==='ehit'&&it.hp<=0n?1200:0))+(it.k==='ehit'&&typeof it.d==='bigint'?Math.min(1800,Math.max(0,it.d.toString().length-4)*40):0))/speed);}
  playing=false;skip=false;upd(cur(),false);hud();save();
  if(G.over){finish();return;}
- $('go').textContent='すすむ';
+ $('go').textContent=(LANG==='en'?"Go":'すすむ');
  if(auto){await wait(400/speed);if(auto&&!playing&&phase==='play')go();}}
 function form(snap,sid,heroOnly){curId='';bgKind=-1;document.querySelectorAll('#stage .pwtag').forEach(x=>x.remove());
  newGame(snap);G.sid=sid||null;Q=[];allLog=[];msg.innerHTML='';phase='roll';$('go').disabled=true;
  hid=G.party.map((m,i)=>!heroOnly||i===0);buildCards();const fin=G.party.map(m=>m.name);let n=0;
- scene('road','旅立ちの村',0);hud();
+ scene('road',(LANG==='en'?"Starting Village":'旅立ちの村'),0);hud();
  hid=G.party.map((m,i)=>!heroOnly||i===0);G.party.forEach((m,i)=>{if(hid[i])m.name='？？？？';});upd(cur(),false);cards.forEach((c,i)=>{if(hid[i])c.classList.add('rolling');});
  const TI={R:1,SR:2,SSR:3,UR:4},TN=['','R','SR','SSR','UR'];
  const ci=sid?-1:G.party.findIndex(m=>m.coinc);const rare=G.party.map((m,i)=>i===ci?0:m.sp?TI[SPECIAL[m.sp].tier]:m.zoro===5?4:m.zoro?2:0);const top=Math.max(...rare);const ext=rare.some(x=>x)&&!sid?6+Math.max(...rare)*3:0;
  const lim=(heroOnly?14:sid?12:22)+ext;
  G.party.forEach((m,i)=>{if(rare[i]&&hid[i]&&!sid)cards[i].classList.add('rr','t'+rare[i]);});
- if(ext)setTimeout(()=>{const st=$('stage'),o=document.createElement('div');o.className='omen t'+top;const zo=G.party.some((m,i)=>rare[i]===top&&m.zoro&&!m.sp);o.textContent=top===4?(zo?'伝説の名 確定':'UR 確定'):zo?'！ ゾロ目 確定 ！':`！！ ${TN[top]} 確定 ！！`;if(top===4)anim(document.body,'urf');st.appendChild(o);anim(st,'qk');setTimeout(()=>o.remove(),1600);},300);
+ if(ext)setTimeout(()=>{const st=$('stage'),o=document.createElement('div');o.className='omen t'+top;const zo=G.party.some((m,i)=>rare[i]===top&&m.zoro&&!m.sp);o.textContent=top===4?(zo?(LANG==='en'?"LEGENDARY NAME":'伝説の名 確定'):(LANG==='en'?"UR INCOMING":'UR 確定')):zo?(LANG==='en'?"! 3 OF A KIND !":'！ ゾロ目 確定 ！'):(LANG==='en'?`!! ${TN[top]} INCOMING !!`:`！！ ${TN[top]} 確定 ！！`);if(top===4)anim(document.body,'urf');st.appendChild(o);anim(st,'qk');setTimeout(()=>o.remove(),1600);},300);
  const iv=setInterval(()=>{n++;
   G.party.forEach((m,i)=>{if(heroOnly&&i>0)return;if(i===ci){m.name=Array.from({length:4},()=>pick(POOL)).join('');return;}const L4=[...fin[i]];const off=rare[i]&&!sid?ext:0;m.name=L4.map((c,j)=>n>lim-14-ext+off+i*3+j*2?c:pick(POOL)).join('');
    if(hid[i]&&n>lim-14-ext+off+i*3+(L4.length-1)*2){sfx(rare[i]>=4?'ur':rare[i]?'rare':'reveal');cards[i].classList.remove('rr','t1','t2','t3','t4');if(rare[i])cards[i].classList.add('fr','t'+rare[i]);hid[i]=false;m.name=fin[i];cards[i].classList.remove('rolling');upd(cur(),false);cards[i].querySelectorAll('.rk').forEach(el=>anim(el,'up'));anim(cards[i],'act');}});
@@ -945,11 +1012,11 @@ function form(snap,sid,heroOnly){curId='';bgKind=-1;document.querySelectorAll('#
   if(n>lim+2){clearInterval(iv);fin2();}
  },70);
  function fin2(){{hid=hid.map(()=>false);G.party.forEach((m,i)=>m.name=fin[i]);cards.forEach(c=>c.classList.remove('rolling'));upd(cur(),false);
-   addLog(`勇者${G.party[0].name}が旅立った。`,'sys');
-   addLog(`仲間は${G.party.slice(1).map(m=>m.job+'の'+m.name).join('、')}。`,'sys');
-   G.party.filter(m=>m.sp).forEach(m=>addLog(`★ ${SPECIAL[m.sp].tier}「${m.name}」が出た！`,'big'));if(G.bless)addLog(`★ 特別な名前の加護で、勇者のHPと守りが${G.bless}倍になった！`,'good');
+   addLog((LANG==='en'?`Hero ${G.party[0].name} set out.`:`勇者${G.party[0].name}が旅立った。`),'sys');
+   addLog((LANG==='en'?`Allies: ${G.party.slice(1).map(m=>m.job+(LANG==='en'?" ":'の')+m.name).join('、')}.`:`仲間は${G.party.slice(1).map(m=>m.job+(LANG==='en'?" ":'の')+m.name).join('、')}。`),'sys');
+   G.party.filter(m=>m.sp).forEach(m=>addLog((LANG==='en'?`★ ${SPECIAL[m.sp].tier} "${m.name}" appeared!`:`★ ${SPECIAL[m.sp].tier}「${m.name}」が出た！`),'big'));if(G.bless)addLog((LANG==='en'?`★ Special name blessing: the hero's HP and DEF ×${G.bless}!`:`★ 特別な名前の加護で、勇者のHPと守りが${G.bless}倍になった！`),'good');
    showPower();
-   phase='play';$('go').disabled=false;$('go').textContent='すすむ';
+   phase='play';$('go').disabled=false;$('go').textContent=(LANG==='en'?"Go":'すすむ');
    if(auto)setTimeout(go,600);}}}
 function coincReveal(i,name,done){const ov=document.createElement('div');ov.id='coincov';document.body.appendChild(ov);
  try{if(bgmName)playBgm(null);}catch(e){}sfx('hurt');const L=[...name],src=cards[i];
@@ -970,7 +1037,7 @@ const DEMO=false;
 function demoForm(kind){if(phase==='roll'||phase==='pick')return;try{$('ros').close();}catch(e){}auto=false;$('auto').setAttribute('aria-pressed','false');
  const sex=lastSex||'男';const party=[makeMember('勇者',true,sex),...[...CREW].sort(()=>R()-.5).slice(0,3).map(j=>makeMember(j,false))];
  const i=1+Math.floor(R()*3);const m=makeMember(party[i].job,false,null,'さくしゃ');
- if(kind==='coinc'){m.coinc=true;m.maxhp*=10n;STATS.forEach(k=>m[k]*=10n);m.luk+=777n;m.traits.push(['★','偶然の一致：ふつうの抽選で名前がたまたまそろった。全能力さらに10倍、運+777']);m.hp=m.maxhp;}
+ if(kind==='coinc'){m.coinc=true;m.maxhp*=10n;STATS.forEach(k=>m[k]*=10n);m.luk+=777n;m.traits.push(['★',(LANG==='en'?"Pure coincidence: the name lined up by ordinary random draw. All stats another ×10, LUK +777":'偶然の一致：ふつうの抽選で名前がたまたまそろった。全能力さらに10倍、運+777')]);m.hp=m.maxhp;}
  party[i]=m;phase='idle';form(party.map(x=>structuredClone(x)),null,false);}
 if(DEMO){$('demob').style.display='';$('demo1').onclick=()=>demoForm('normal');$('demo2').onclick=()=>demoForm('coinc');}
 function reroll(){
@@ -982,23 +1049,24 @@ $('rer1').onclick=()=>doReroll(true);$('rer2').onclick=()=>doReroll(false);
 let rerollArm=0;
 $('rer').onclick=reroll;
 function askSex(){return new Promise(res=>{
- $('sexo').innerHTML=['男','女'].map(s=>`<button class="sxb" data-s="${s}">${charSprite({job:'勇者',sex:s})}<span>${s==='男'?'♂ 男の勇者':'♀ 女の勇者'}</span></button>`).join('');
+ $('sexo').innerHTML=['男','女'].map(s=>`<button class="sxb" data-s="${s}">${charSprite({job:'勇者',sex:s})}<span>${s==='男'?(LANG==='en'?"♂ Male hero":'♂ 男の勇者'):(LANG==='en'?"♀ Female hero":'♀ 女の勇者')}</span></button>`).join('');
  $('sexo').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;$('sexd').close();res(b.dataset.s);};
  openD('sexd');});}
 function gacha(cands){return new Promise(res=>{
  const sel=new Set();
  const draw=()=>{$('gcl').innerHTML=cands.map((m,i)=>{const sp=!!m.sp,leg=!sp&&!!m.zoro;
-   return `<div class="gc ${sp?'ur':leg?'sr':''} ${sel.has(i)?'sel':''}" data-i="${i}" style="animation-delay:${i*0.13}s">${charSprite(m,false,true)}<div class="gi"><div class="gn"></div><div class="note">${sxs(m)}${m.job}${sp?' ★特別':leg?' ★':''}</div>
-   <div class="gr">${SK.map(k=>{const v=k==='hp'?m.maxhp:m[k],r=rank(v,k);return `<span><i>${SN[k]}</i><b class="g${GR[r]}">${RK[r]}</b></span>`;}).join('')}</div></div><button class="gq" data-q="${i}" aria-label="くわしく">？</button></div>`;}).join('');
+   return (LANG==='en'?`<div class="gc ${sp?'ur':leg?'sr':''} ${sel.has(i)?'sel':''}" data-i="${i}" style="animation-delay:${i*0.13}s">${charSprite(m,false,true)}<div class="gi"><div class="gn"></div><div class="note">${sxs(m)}${m.job}${sp?(LANG==='en'?" ★Special":' ★特別'):leg?' ★':''}</div>
+   <div class="gr">${SK.map(k=>{const v=k==='hp'?m.maxhp:m[k],r=rank(v,k);return `<span><i>${SN[k]}</i><b class="g${GR[r]}">${RK[r]}</b></span>`;}).join('')}</div></div><button class="gq" data-q="${i}" aria-label="details">?</button></div>`:`<div class="gc ${sp?'ur':leg?'sr':''} ${sel.has(i)?'sel':''}" data-i="${i}" style="animation-delay:${i*0.13}s">${charSprite(m,false,true)}<div class="gi"><div class="gn"></div><div class="note">${sxs(m)}${m.job}${sp?(LANG==='en'?" ★Special":' ★特別'):leg?' ★':''}</div>
+   <div class="gr">${SK.map(k=>{const v=k==='hp'?m.maxhp:m[k],r=rank(v,k);return `<span><i>${SN[k]}</i><b class="g${GR[r]}">${RK[r]}</b></span>`;}).join('')}</div></div><button class="gq" data-q="${i}" aria-label="くわしく">？</button></div>`);}).join('');
   $('gcl').querySelectorAll('.gn').forEach((el,i)=>el.textContent=cands[i].name);
-  $('gcs').textContent=`あと${3-sel.size}人えらべる`;$('gok').disabled=sel.size!==3;};
+  $('gcs').textContent=(LANG==='en'?`Pick ${3-sel.size} more`:`あと${3-sel.size}人えらべる`);$('gok').disabled=sel.size!==3;};
  $('gcl').onclick=ev=>{const q=ev.target.closest('[data-q]');if(q){showMemObj(cands[+q.dataset.q]);return;}
   const c=ev.target.closest('.gc');if(!c)return;const i=+c.dataset.i;
   if(sel.has(i))sel.delete(i);else if(sel.size<3)sel.add(i);else return;
-  c.classList.toggle('sel',sel.has(i));c.style.animation='none';$('gcs').textContent=`あと${3-sel.size}人えらべる`;$('gok').disabled=sel.size!==3;};
+  c.classList.toggle('sel',sel.has(i));c.style.animation='none';$('gcs').textContent=(LANG==='en'?`Pick ${3-sel.size} more`:`あと${3-sel.size}人えらべる`);$('gok').disabled=sel.size!==3;};
  $('gok').onclick=()=>{if(sel.size!==3)return;$('gacha').close();res([...sel].sort((a,b)=>a-b).map(i=>cands[i]));};
  draw();openD('gacha');
- const sp=cands.filter(m=>m.sp);if(sp.length)setTimeout(()=>$('gcs').textContent=`★ 特別な名前「${sp.map(m=>m.name).join('」「')}」が出た！`,1500);});}
+ const sp=cands.filter(m=>m.sp);if(sp.length)setTimeout(()=>$('gcs').textContent=(LANG==='en'?`★ Special name "${sp.map(m=>m.name).join('」「')}" appeared!`:`★ 特別な名前「${sp.map(m=>m.name).join('」「')}」が出た！`),1500);});}
 $('gacha').addEventListener('cancel',e=>e.preventDefault());$('sexd').addEventListener('cancel',e=>e.preventDefault());
 let lastSex=null;
 async function startNew(reuse){
@@ -1018,45 +1086,46 @@ function finish(){
  phase='over';runs++;const isNew=!dex[G.cause];const clr=G.cause==='clear'||G.cause==='author';lastDc=clr?addCleared():null;$('enddc').style.display=clr?'':'none';playBgm(null);setTimeout(()=>sfx(G.cause==='clear'||G.cause==='author'?'clear':'lose'),G.cause==='clear'?1500:200);recordBest();dex[G.cause]=(dex[G.cause]||0)+1;
  const sv=saves.find(x=>x.id===G.sid);if(sv){sv.tries++;if(G.cause==='clear'||G.cause==='author')sv.clears++;sv.best=Math.max(sv.best,G.floor);}
  save();
- $('svend').disabled=!!G.sid;$('svend').textContent=G.sid?'保存済みのパーティ':'このパーティを保存';
+ $('svend').disabled=!!G.sid;$('svend').textContent=G.sid?(LANG==='en'?"Party saved":'保存済みのパーティ'):(LANG==='en'?"Save this party":'このパーティを保存');
  const d=DEX.find(x=>x[0]===G.cause);
- logs.unshift({t:`${runs}人目 勇者${G.party[0].name}：${d[1]}`,l:allLog.slice(-400)});logs=logs.slice(0,10);try{localStorage.setItem('undake-logs',jstr(logs));}catch(e){}
- $('endh').textContent=G.cause==='clear'||G.cause==='author'?'世界は救われた':'冒険おわり';
+ logs.unshift({t:(LANG==='en'?`Hero #${runs} ${G.party[0].name}: ${d[1]}`:`${runs}人目 勇者${G.party[0].name}：${d[1]}`),l:allLog.slice(-400)});logs=logs.slice(0,10);try{localStorage.setItem('undake-logs',jstr(logs));}catch(e){}
+ $('endh').textContent=G.cause==='clear'||G.cause==='author'?(LANG==='en'?"The world is saved":'世界は救われた'):(LANG==='en'?"Adventure over":'冒険おわり');
  $('endt').textContent=d[1];
- $('endd').textContent=`勇者${G.party[0].name}　${G.floor>=10?'魔王の間':G.floor+'階'}まで・${G.turn}歩・${fmt(G.gold)}G${isNew?'　戦歴に新しい死因！':''}`;
- $('go').textContent='次の勇者へ';
- {const cl=G.cause==='clear'||G.cause==='author';$('endx').href=xUrl(cl?`『運だけ勇者』で魔王をたおした！ 勇者${hero().name}のパーティ（${G.party.map(m=>m.name).join('・')}）`:`『運だけ勇者』の勇者${hero().name}は${G.floor}階で力つきた…`);}
- if(kagoUp){$('endd').textContent+=`\n★ 運の加護が Lv${kagoUp} に上がった！ レアが出る確率 ×${kagoX(kagoUp).toFixed(2).replace(/0$/,'')}`;kagoUp=0;}
- {const st=lastDc?stars.filter(s=>s.id.startsWith(lastDc+'-')):[];$('endst').innerHTML=st.length?'<p class="note" style="margin:6px 0">R以上の仲間は、保存しておくとずっと選抜チームの候補に残る。</p>'+st.map(s=>`<div class="tmb"><span>${s.m.name}<small class="note"> ${sxs(s.m)}${s.m.job}</small> <b class="tg t${{R:1,SR:2,SSR:3,UR:4,'伝説':4}[tierOf(s.m)]}">${tierOf(s.m)}</b></span><button class="kp${s.keep?' on':''}" data-ek="${s.id}">${s.keep?'📌 保存中':'保存する'}</button></div>`).join(''):'';}
+ $('endd').textContent=(LANG==='en'?`Hero ${G.party[0].name}  reached ${G.floor>=10?(LANG==='en'?"Demon Lord's Chamber":'魔王の間'):G.floor+(LANG==='en'?"F":'階')} · ${G.turn} steps · ${fmt(G.gold)}G${isNew?(LANG==='en'?" — new cause of death in Records!":'　戦歴に新しい死因！'):''}`:`勇者${G.party[0].name}　${G.floor>=10?(LANG==='en'?"Demon Lord's Chamber":'魔王の間'):G.floor+(LANG==='en'?"F":'階')}まで・${G.turn}歩・${fmt(G.gold)}G${isNew?(LANG==='en'?" — new cause of death in Records!":'　戦歴に新しい死因！'):''}`);
+ $('go').textContent=(LANG==='en'?"Next hero":'次の勇者へ');
+ {const cl=G.cause==='clear'||G.cause==='author';$('endx').href=xUrl(cl?(LANG==='en'?`Beat the Demon Lord in "Luck-Only Hero"! Hero ${hero().name}'s party (${G.party.map(m=>m.name).join('・')})`:`『運だけ勇者』で魔王をたおした！ 勇者${hero().name}のパーティ（${G.party.map(m=>m.name).join('・')}）`):(LANG==='en'?`In "Luck-Only Hero", hero ${hero().name} fell on floor ${G.floor}…`:`『運だけ勇者』の勇者${hero().name}は${G.floor}階で力つきた…`));}
+ if(kagoUp){$('endd').textContent+=(LANG==='en'?`
+★ Luck Blessing rose to Lv${kagoUp}! Rare chance ×${kagoX(kagoUp).toFixed(2).replace(/0$/,'')}`:`\n★ 運の加護が Lv${kagoUp} に上がった！ レアが出る確率 ×${kagoX(kagoUp).toFixed(2).replace(/0$/,'')}`);kagoUp=0;}
+ {const st=lastDc?stars.filter(s=>s.id.startsWith(lastDc+'-')):[];$('endst').innerHTML=st.length?(LANG==='en'?"<p class=\"note\" style=\"margin:6px 0\">Allies of R or higher stay as All-Star candidates forever if you keep them.</p>":'<p class="note" style="margin:6px 0">R以上の仲間は、保存しておくとずっと選抜チームの候補に残る。</p>')+st.map(s=>`<div class="tmb"><span>${s.m.name}<small class="note"> ${sxs(s.m)}${s.m.job}</small> <b class="tg t${{R:1,SR:2,SSR:3,UR:4,'伝説':4}[tierOf(s.m)]}">${tierOf(s.m)}</b></span><button class="kp${s.keep?' on':''}" data-ek="${s.id}">${s.keep?(LANG==='en'?"📌 Kept":'📌 保存中'):(LANG==='en'?"Keep":'保存する')}</button></div>`).join(''):'';}
  setTimeout(()=>openD('endg'),700);}
-$('endst').onclick=ev=>{const b=ev.target.closest('[data-ek]');if(!b)return;const s=stars.find(x=>x.id===b.dataset.ek);if(!s)return;s.keep=!s.keep;saveStars();b.classList.toggle('on',s.keep);b.textContent=s.keep?'📌 保存中':'保存する';};
+$('endst').onclick=ev=>{const b=ev.target.closest('[data-ek]');if(!b)return;const s=stars.find(x=>x.id===b.dataset.ek);if(!s)return;s.keep=!s.keep;saveStars();b.classList.toggle('on',s.keep);b.textContent=s.keep?(LANG==='en'?"📌 Kept":'📌 保存中'):(LANG==='en'?"Keep":'保存する');};
 let kagoUp=0;
 const kagoLv=()=>Math.min(10,Math.floor((rec.best.kc??rec.best.clears??0)/10));
 const kagoX=lv=>1+lv*0.05;
 function setLuck(){LUCKB=kagoX(kagoLv());}
 setLuck();
-const kagoTxt=()=>{const lv=kagoLv(),kc=rec.best.kc??rec.best.clears??0;return lv>=10?`Lv10（最大）　レアが出る確率 ×1.5`:`Lv${lv}　レアが出る確率 ×${kagoX(lv).toFixed(2).replace(/0$/,'')}　次のLvまで あと${10-kc%10}回クリア`;};
+const kagoTxt=()=>{const lv=kagoLv(),kc=rec.best.kc??rec.best.clears??0;return lv>=10?(LANG==='en'?`Lv10 (max)  Rare chance ×1.5`:`Lv10（最大）　レアが出る確率 ×1.5`):(LANG==='en'?`Lv${lv}  Rare chance ×${kagoX(lv).toFixed(2).replace(/0$/,'')}  ${10-kc%10} more clears to next Lv`:`Lv${lv}　レアが出る確率 ×${kagoX(lv).toFixed(2).replace(/0$/,'')}　次のLvまで あと${10-kc%10}回クリア`);};
 function powerOf(p){return p.reduce((s,m)=>s+m.maxhp*5n/2n+m.atk*20n+m.def*15n+m.mag*15n+m.spd*10n+m.luk*10n,0n);}
 const PWT=[[1500,15],[1650,17],[1960,21],[2100,23],[2190,25],[2280,28],[2360,32],[2470,39],[2700,48],[3500,60],[6000,75]];
 function clearEst(p,pw){if(p.some(m=>m.author))return 100;const ts=p.filter(m=>m.sp).map(m=>({R:60,SR:85,SSR:95,UR:99})[SPECIAL[m.sp].tier]);
  const n=pw>1000000n?6000:Number(pw);let v=PWT[0][1];for(let i=0;i<PWT.length;i++){if(n>=PWT[i][0])v=i+1<PWT.length&&n<PWT[i+1][0]?PWT[i][1]+(PWT[i+1][1]-PWT[i][1])*(n-PWT[i][0])/(PWT[i+1][0]-PWT[i][0]):PWT[i][1];}
  v=Math.min(80,v);return Math.max(v,...ts,0);}
-function showPower(){const co=G.party.find(m=>m.coinc);if(co){rec.ev.coinc=(rec.ev.coinc||0)+1;save();addLog(`★★★ 偶然の一致！ ${co.name}の名前が、ふつうの抽選でたまたまそろった！ 全能力さらに10倍、運+777`,'big');
-  const s=document.createElement('span');s.className='pop coinc';s.innerHTML=`偶然の一致！<small>${co.name}　約3,400万分の1</small>`;$('stage').appendChild(s);sfx('rare');setTimeout(()=>sfx('clear'),600);setTimeout(()=>s.remove(),4200);
+function showPower(){const co=G.party.find(m=>m.coinc);if(co){rec.ev.coinc=(rec.ev.coinc||0)+1;save();addLog((LANG==='en'?`★★★ Pure coincidence! ${co.name}'s name lined up by an ordinary random draw! All stats another ×10, LUK +777`:`★★★ 偶然の一致！ ${co.name}の名前が、ふつうの抽選でたまたまそろった！ 全能力さらに10倍、運+777`),'big');
+  const s=document.createElement('span');s.className='pop coinc';s.innerHTML=(LANG==='en'?`COINCIDENCE!<small>${co.name}  about 1 in 34 million</small>`:`偶然の一致！<small>${co.name}　約3,400万分の1</small>`);$('stage').appendChild(s);sfx('rare');setTimeout(()=>sfx('clear'),600);setTimeout(()=>s.remove(),4200);
   setTimeout(()=>showPower2(),4300);return;}showPower2();}
 function showPower2(){const pw=powerOf(G.party),est=clearEst(G.party,pw);let prev=null;try{const x=localStorage.getItem('undake-lastpw');if(x)prev=BigInt(x);}catch(e){}
  if(!(G.sid&&String(G.sid).startsWith('preset-')))try{localStorage.setItem('undake-lastpw',pw.toString());}catch(e){}
- const df=prev==null?'':pw>prev?`（前回より +${fmt(pw-prev)}）`:pw<prev?`（前回より -${fmt(prev-pw)}）`:'（前回と同じ）';
- const e=est>=100?'必ず勝てる':`約${Math.round(est/5)*5}%`;
- addLog(`戦力 ${fmt(pw)}　クリアの目安 ${e}`,'big');
- const s=document.createElement('span');s.className='pop pwtag'+(prev!=null&&pw>prev?' up':'');s.innerHTML=`戦力 <b>${fmt(pw)}</b><br><small>クリアの目安 ${e}</small>`;$('stage').appendChild(s);setTimeout(()=>s.remove(),3200);}
+ const df=prev==null?'':pw>prev?(LANG==='en'?` (+${fmt(pw-prev)} vs last)`:`（前回より +${fmt(pw-prev)}）`):pw<prev?(LANG==='en'?` (-${fmt(prev-pw)} vs last)`:`（前回より -${fmt(prev-pw)}）`):(LANG==='en'?" (same as last)":'（前回と同じ）');
+ const e=est>=100?(LANG==='en'?"Sure win":'必ず勝てる'):(LANG==='en'?`about ${Math.round(est/5)*5}%`:`約${Math.round(est/5)*5}%`);
+ addLog((LANG==='en'?`Power ${fmt(pw)}  Clear chance ${e}`:`戦力 ${fmt(pw)}　クリアの目安 ${e}`),'big');
+ const s=document.createElement('span');s.className='pop pwtag'+(prev!=null&&pw>prev?' up':'');s.innerHTML=(LANG==='en'?`Power <b>${fmt(pw)}</b><br><small>Clear chance ${e}</small>`:`戦力 <b>${fmt(pw)}</b><br><small>クリアの目安 ${e}</small>`);$('stage').appendChild(s);setTimeout(()=>s.remove(),3200);}
 const FXM={火の玉:['fire'],氷の矢:['ice'],かみなり:['bolt'],大爆発:['fire','hue-rotate(-25deg) saturate(1.6) brightness(1.15)',1],竜巻:['vortex','hue-rotate(-150deg)'],流星群:['holy','',1],ブラックホール:['vortex','brightness(.8) saturate(1.4)',1],ビッグバン:['circle','hue-rotate(80deg) brightness(1.3)',1],
  狙い撃ち:['ic-bow','',0,'bowfx'],二本射ち:['ic-bow','',0,'bowfx'],速射:['ic-bow','',0,'bowfx'],
  岩砕き:['cres'],つむじ風斬り:['cres'],影討ち:['cres','hue-rotate(60deg)'],流星斬り:['cres','hue-rotate(170deg) saturate(1.5)',1],千本突き:['cres','hue-rotate(170deg) saturate(1.5)',1],山割り:['cres','hue-rotate(170deg) saturate(1.5)',1],次元斬り:['holy','',1],天地両断:['holy','',1],星砕き:['circle','hue-rotate(80deg) brightness(1.3)',1],宇宙斬り:['circle','hue-rotate(80deg) brightness(1.3)',1]};
 function buzzBan(st,n,d,steps){st.querySelectorAll('.bzban').forEach(x=>x.remove());steps=steps&&steps.length?steps:[d];
  const b=document.createElement('div');st.appendChild(b);const gap=n>1?380:0;
  const show=k=>{if(!b.isConnected)return;const lv=k+1;b.className='bzban'+(lv>=3?' hot':'')+(lv>=5?' mega':'');b.style.animation='none';void b.offsetWidth;b.style.animation='';
-  b.innerHTML=`<i>${n>1?`${lv}連！`:'バズった！'}</i><b>${fmt(steps[k])}バズ！</b><small>🔁 ❤ 🔁 ❤ 🔁</small>`;sfx('buzz');if(lv>=3)anim(st,'qk');};
+  b.innerHTML=(LANG==='en'?`<i>${n>1?(LANG==='en'?`${lv} CHAIN!`:`${lv}連！`):(LANG==='en'?"VIRAL!":'バズった！')}</i><b>${fmt(steps[k])} BUZZ!</b><small>🔁 ❤ 🔁 ❤ 🔁</small>`:`<i>${n>1?(LANG==='en'?`${lv} CHAIN!`:`${lv}連！`):(LANG==='en'?"VIRAL!":'バズった！')}</i><b>${fmt(steps[k])}バズ！</b><small>🔁 ❤ 🔁 ❤ 🔁</small>`);sfx('buzz');if(lv>=3)anim(st,'qk');};
  for(let k=0;k<steps.length;k++)setTimeout(()=>show(k),k*gap);
  setTimeout(()=>b.remove(),2300+(steps.length-1)*gap);}
 function fxShow(st,k,f,big,cls){const d=document.createElement('div');d.className='fxe '+(k.startsWith('ic-')?k:'fx-'+k)+(big?' big':'')+(cls?' '+cls:'');if(f)d.style.filter=f;st.appendChild(d);setTimeout(()=>d.remove(),1000);}
@@ -1072,19 +1141,19 @@ function recordBest(){const B=rec.best,cl=G.cause==='clear'||G.cause==='author';
 let lastDc=null;
 function again(){try{$('endg').close();}catch(e){}phase='idle';startNew();}
 const unlockA=()=>{const first=!AC;audioInit();if(first&&soundOn){bgKind=-1;bgmName=null;try{hud();}catch(e){}}};['pointerdown','touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,unlockA,true));
-const sndLbl=()=>{$('snd').textContent=soundOn?'音ON':'音OFF';$('snd').classList.toggle('off',!soundOn);};sndLbl();
+const sndLbl=()=>{$('snd').textContent=soundOn?(LANG==='en'?"♪ON":'音ON'):(LANG==='en'?"♪OFF":'音OFF');$('snd').classList.toggle('off',!soundOn);};sndLbl();
 $('snd').onclick=()=>{audioInit();setSound(!soundOn);sndLbl();};
 SPN.forEach(k=>SPECIAL[k].r0=SPECIAL[k].r);let trial=false;
 trial=false;try{localStorage.removeItem('undake-trial');}catch(e){}
 function setTrial(on){trial=on;try{localStorage.setItem('undake-trial',on?'on':'off');}catch(e){}
  const T={R:0.12,SR:0.1,SSR:0.08,UR:0.06};SPN.forEach(k=>SPECIAL[k].r=on?T[SPECIAL[k].tier]:SPECIAL[k].r0);
- $('trialb').textContent=on?'お試しモード：ON（特別な名前が出やすい）':'お試しモード：OFF';$('trialb').classList.toggle('on',on);$('trialtag').style.display=on?'':'none';}
+ $('trialb').textContent=on?(LANG==='en'?"Trial mode: ON (special names more likely)":'お試しモード：ON（特別な名前が出やすい）'):(LANG==='en'?"Trial mode: OFF":'お試しモード：OFF');$('trialb').classList.toggle('on',on);$('trialtag').style.display=on?'':'none';}
 setTrial(trial);$('trialb').onclick=()=>setTrial(!trial);
 $('go').onclick=go;$('again').onclick=again;
 $('auto').onclick=()=>{auto=!auto;$('auto').setAttribute('aria-pressed',String(auto));
  if(auto&&!playing&&(phase==='play'||phase==='idle'))go();};
 $('spd').onclick=()=>{speed=speed===1?2:speed===2?4:1;$('spd').textContent='×'+speed;};
-function showLog(sel){const opts=[['now','いまの冒険'],...logs.map((x,i)=>[String(i),x.t])];
+function showLog(sel){const opts=[['now',(LANG==='en'?"Current adventure":'いまの冒険')],...logs.map((x,i)=>[String(i),x.t])];
  $('logs').innerHTML=opts.map(([v,t])=>`<option value="${v}"></option>`).join('');[...$('logs').options].forEach((o,i)=>o.textContent=opts[i][1]);
  $('logs').value=sel||'now';const L2=$('logs').value==='now'?allLog:logs[+$('logs').value].l;
  $('logl').innerHTML='';L2.forEach(([t,c])=>{const p=document.createElement('p');p.textContent=t;if(c)p.className=c;$('logl').appendChild(p);});
@@ -1097,77 +1166,79 @@ function saveCur(){if(!G.init||G.sid||phase==='roll'||phase==='idle')return fals
  saves.unshift(sv);saves=saves.slice(0,20);G.sid=id;save();return true;}
 let presetBest={};try{presetBest=jparse(localStorage.getItem('undake-preset')||'{}');Object.keys(presetBest).forEach(k=>presetBest[k]=B(presetBest[k]));}catch(e){}
 const PRESETS=[
- {id:'tw',n:'伝説のツイッタラー隊',d:'全員ツイッタラーで、名前は伝説の名「ばばばば」（全能力5倍）。フォロワー500人スタート',mk:()=>['男','女','男','女'].map((s,i)=>{const m=makeMember('ツイッタラー',i===0,s,'ばばばば');m.fol=500n;return m;})},
- {id:'el',n:'いーろんとツイッタラー隊',d:'リーダーはSSR「いーろん」のツイッタラー、仲間は「ばばばば」3人。いーろんがいるとバズりやすく、連続バズも起きやすい',mk:()=>['男','女','男','女'].map((s,i)=>{const m=makeMember('ツイッタラー',i===0,s,i===0?'いーろん':'ばばばば');m.fol=500n;return m;})},
- {id:'tg',n:'Twitter軍団',d:'リーダーはいーろんのツイッタラー、「ばばばば」のツイッタラー2人、そしてSR「どぱがき」。バズるたびに、どぱがきの攻撃力が200倍になっていく',mk:()=>[['ツイッタラー','男','いーろん'],['ツイッタラー','女','ばばばば'],['ツイッタラー','男','ばばばば'],['戦士','女','どぱがき']].map(([j,s,n],i)=>{const m=makeMember(j,i===0,s,n);if(j==='ツイッタラー')m.fol=500n;return m;})},
- {id:'au',n:'さくしゃ隊',d:'全員UR「さくしゃ」。全能力X',mk:()=>[['勇者','男'],['戦士','女'],['魔法使い','男'],['ツイッタラー','女']].map(([j,s],i)=>makeMember(j,i===0,s,'さくしゃ'))}];
+ {id:'tw',n:(LANG==='en'?"Legendary Tweeter Squad":'伝説のツイッタラー隊'),d:(LANG==='en'?"All Tweeters with the legendary name \"Bababa­ba\" (all stats ×5). Start with 500 followers":'全員ツイッタラーで、名前は伝説の名「ばばばば」（全能力5倍）。フォロワー500人スタート'),mk:()=>['男','女','男','女'].map((s,i)=>{const m=makeMember('ツイッタラー',i===0,s,'ばばばば');m.fol=500n;return m;})},
+ {id:'el',n:(LANG==='en'?"Iiron & Tweeter Squad":'いーろんとツイッタラー隊'),d:(LANG==='en'?"Leader is SSR \"Iiron\" the Tweeter, plus three \"Babababa\". Iiron makes buzz and chains more likely":'リーダーはSSR「いーろん」のツイッタラー、仲間は「ばばばば」3人。いーろんがいるとバズりやすく、連続バズも起きやすい'),mk:()=>['男','女','男','女'].map((s,i)=>{const m=makeMember('ツイッタラー',i===0,s,i===0?'いーろん':'ばばばば');m.fol=500n;return m;})},
+ {id:'tg',n:(LANG==='en'?"Twitter Army":'Twitter軍団'),d:(LANG==='en'?"Leader Iiron the Tweeter, two \"Babababa\" Tweeters, and SR \"Dopagaki\". Every buzz multiplies Dopagaki's ATK by 200":'リーダーはいーろんのツイッタラー、「ばばばば」のツイッタラー2人、そしてSR「どぱがき」。バズるたびに、どぱがきの攻撃力が200倍になっていく'),mk:()=>[['ツイッタラー','男','いーろん'],['ツイッタラー','女','ばばばば'],['ツイッタラー','男','ばばばば'],['戦士','女','どぱがき']].map(([j,s,n],i)=>{const m=makeMember(j,i===0,s,n);if(j==='ツイッタラー')m.fol=500n;return m;})},
+ {id:'au',n:(LANG==='en'?"Author Squad":'さくしゃ隊'),d:(LANG==='en'?"All UR \"Sakusha\". All stats X":'全員UR「さくしゃ」。全能力X'),mk:()=>[['勇者','男'],['戦士','女'],['魔法使い','男'],['ツイッタラー','女']].map(([j,s],i)=>makeMember(j,i===0,s,'さくしゃ'))}];
 function presetPlay(id){const P=PRESETS.find(x=>x.id===id);if(!P||playing)return;try{$('ros').close();}catch(e){}try{$('endg').close();}catch(e){}phase='idle';form(P.mk().map(m=>structuredClone(m)),'preset-'+id);}
 function presetDc(id){const P=PRESETS.find(x=>x.id===id);if(!P)return;try{$('ros').close();}catch(e){}dcPrep({id:'preset-'+id,preset:id,t:P.n,party:P.mk(),best:presetBest[id]||0n});}
 function roster(){
- $('presl').innerHTML=PRESETS.map(P=>`<li><div class="rn"><span>${P.n}</span></div><div class="note">${P.d}</div><div class="rr" style="color:var(--acc)">ダメチャレのベスト ${presetBest[P.id]?fmt(presetBest[P.id]):'まだなし'}</div><div class="rb"><button class="btn" data-pp="${P.id}">冒険する</button><button class="btn sub" data-pd="${P.id}">ダメチャレ</button></div></li>`).join('');
+ $('presl').innerHTML=PRESETS.map(P=>(LANG==='en'?`<li><div class="rn"><span>${P.n}</span></div><div class="note">${P.d}</div><div class="rr" style="color:var(--acc)">Best damage ${presetBest[P.id]?fmt(presetBest[P.id]):(LANG==='en'?"none yet":'まだなし')}</div><div class="rb"><button class="btn" data-pp="${P.id}">Adventure</button><button class="btn sub" data-pd="${P.id}">Dmg Challenge</button></div></li>`:`<li><div class="rn"><span>${P.n}</span></div><div class="note">${P.d}</div><div class="rr" style="color:var(--acc)">ダメチャレのベスト ${presetBest[P.id]?fmt(presetBest[P.id]):(LANG==='en'?"none yet":'まだなし')}</div><div class="rb"><button class="btn" data-pp="${P.id}">冒険する</button><button class="btn sub" data-pd="${P.id}">ダメチャレ</button></div></li>`)).join('');
  const can=phase==='play'||phase==='over';
- $('svnow').disabled=!can||!!G.sid;$('svnow').textContent=G.sid?'いまのパーティは保存済み':'いまのパーティを保存';
+ $('svnow').disabled=!can||!!G.sid;$('svnow').textContent=G.sid?(LANG==='en'?"Current party is saved":'いまのパーティは保存済み'):(LANG==='en'?"Save current party":'いまのパーティを保存');
  $('rosl').innerHTML=saves.length?saves.map(sv=>{const rate=sv.tries?Math.round(sv.clears/sv.tries*100):0;
-  return `<li><div class="rn">${sv.party.map(m=>`<span>${m.name}<small>${sxs(m)}${m.job}</small></span>`).join('')}</div>
-  <div class="rr">挑戦${sv.tries}回・クリア${sv.clears}回（${rate}%）・最高 ${sv.best>=10?'魔王の間':sv.best+'階'}</div><div class="rr" style="color:var(--acc)">最大ダメージ ${sv.hit?fmt(sv.hit)+'（'+(sv.hitBy||'')+'）':'まだなし'}</div>
-  <div class="rb"><button class="btn" data-play="${sv.id}">このパーティで挑戦</button><button class="btn sub" data-del="${sv.id}">削除</button></div></li>`;}).join(''):'<li class="note">まだ保存したパーティはない。強そうなパーティが出たら保存しよう。</li>';
+  return (LANG==='en'?`<li><div class="rn">${sv.party.map(m=>`<span>${m.name}<small>${sxs(m)}${m.job}</small></span>`).join('')}</div>
+  <div class="rr">${sv.tries} runs · ${sv.clears} clears (${rate}%) · best ${sv.best>=10?(LANG==='en'?"Demon Lord's Chamber":'魔王の間'):sv.best+(LANG==='en'?"F":'階')}</div><div class="rr" style="color:var(--acc)">Max damage ${sv.hit?fmt(sv.hit)+(LANG==='en'?" (":'（')+(sv.hitBy||'')+(LANG==='en'?")":'）'):(LANG==='en'?"none yet":'まだなし')}</div>
+  <div class="rb"><button class="btn" data-play="${sv.id}">Play with this party</button><button class="btn sub" data-del="${sv.id}">Delete</button></div></li>`:`<li><div class="rn">${sv.party.map(m=>`<span>${m.name}<small>${sxs(m)}${m.job}</small></span>`).join('')}</div>
+  <div class="rr">挑戦${sv.tries}回・クリア${sv.clears}回（${rate}%）・最高 ${sv.best>=10?(LANG==='en'?"Demon Lord's Chamber":'魔王の間'):sv.best+(LANG==='en'?"F":'階')}</div><div class="rr" style="color:var(--acc)">最大ダメージ ${sv.hit?fmt(sv.hit)+(LANG==='en'?" (":'（')+(sv.hitBy||'')+(LANG==='en'?")":'）'):(LANG==='en'?"none yet":'まだなし')}</div>
+  <div class="rb"><button class="btn" data-play="${sv.id}">このパーティで挑戦</button><button class="btn sub" data-del="${sv.id}">削除</button></div></li>`);}).join(''):(LANG==='en'?"<li class=\"note\">No saved parties yet. Save one when you get a strong party.</li>":'<li class="note">まだ保存したパーティはない。強そうなパーティが出たら保存しよう。</li>');
  openD('ros');}
 $('rosb').onclick=roster;
 $('presl').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;if(b.dataset.pp)presetPlay(b.dataset.pp);else if(b.dataset.pd)presetDc(b.dataset.pd);};
 $('dcopen').onclick=()=>{$('ros').close();dcList();};
 $('enddc').onclick=()=>{$('endg').close();const c=cleared.find(x=>x.id===lastDc);if(c)dcPrep(c);};
-$('svnow').onclick=()=>{if(saveCur()){addLog('このパーティを名簿に保存した。','sys');roster();}};
-$('svend').onclick=()=>{if(saveCur()){$('svend').disabled=true;$('svend').textContent='保存した！';}};
+$('svnow').onclick=()=>{if(saveCur()){addLog((LANG==='en'?"Saved this party to the roster.":'このパーティを名簿に保存した。'),'sys');roster();}};
+$('svend').onclick=()=>{if(saveCur()){$('svend').disabled=true;$('svend').textContent=(LANG==='en'?"Saved!":'保存した！');}};
 $('rosl').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;
- if(b.dataset.del){if(b.dataset.armed){saves=saves.filter(x=>x.id!==b.dataset.del);save();roster();}else{b.dataset.armed=1;b.textContent='本当に？';}return;}
+ if(b.dataset.del){if(b.dataset.armed){saves=saves.filter(x=>x.id!==b.dataset.del);save();roster();}else{b.dataset.armed=1;b.textContent=(LANG==='en'?"Really?":'本当に？');}return;}
  const sv=saves.find(x=>x.id===b.dataset.play);if(!sv||playing)return;
  $('ros').close();try{$('endg').close();}catch(e){}phase='idle';form(sv.party,sv.id);};
 const WN=['占い師','温泉','道ばたのキノコ','恋に落ちて離脱','いい感じの二人','吟遊詩人','道に迷う','迷子の猫','宝くじ','行商人'];
 const pc=x=>x>=1?x.toFixed(1).replace(/\.0$/,'')+'%':(+x.toPrecision(2))+'%';
 function recTabs(){
- const B=45.88/3,en=(id,p)=>({n:EN[id].n,p,c:rec.enc[id]||0,txt:`出会った${rec.enc[id]||0}回・倒した${rec.kill[id]||0}回`});
- const RN={isekai:'異世界転生',rewind:'時間の巻き戻し',wish:'願いの龍',shini:'しにがみ',kin:'きんのスライム',muryo:'無量大数スライム',cut:'打ち切り'};
- const EV=[['treasure','宝箱','1歩ごと 14%'],['trap','落とし穴','1歩ごと 9%'],['village','村','1歩ごと 11%'],['shop','お店','村・行商人・4階と7階']]
-  .concat(WN.map((n,i)=>['w'+i,n,'1歩ごと 1.9%']).filter((x,i)=>i!==3))
-  .concat([['key','古びた鍵','1歩ごと 0.25%'],['door','隠し部屋','鍵を持って次の階へ'],['scroll','ビッグバンの巻物','占い師・吟遊詩人の 3%'],['coinc','偶然の一致','名前の抽選で 1人あたり 約3,400万分の1']])
-  .concat(['伝説の剣','女神の復活','数字のバグ','ワープゾーン'].map((n,i)=>['m'+i,n,'1歩ごと 0.75%']))
-  .concat(['隕石','バナナの皮','散歩中の魔王'].map((n,i)=>['d'+i,n,'1歩ごと 0.04%']))
-  .concat(RARE.map(([k,p])=>['r_'+k,RN[k],'1歩ごと '+pc(p*100)]));
- const wpP=w=>w.t===9?'奇跡で 1歩ごと 0.19%':w.t===8?'拾った武器の 0.67%':w.t===7?'拾った武器の 0.09%':w.t===6?'拾った武器の 0.01%':w.t===5?'拾った武器の 0.1%':w.t===4?'拾った武器の 0.02%（ツイッタラー専用）':w.t===3?(rec.wp[w.n]||(rec.wp['無量大数の剣']||0)>=2?'無量大数の剣2本を合成':'？？？'):'よく出る';
+ const B=45.88/3,en=(id,p)=>({n:EN[id].n,p,c:rec.enc[id]||0,txt:(LANG==='en'?`Met ${rec.enc[id]||0} times · defeated ${rec.kill[id]||0}`:`出会った${rec.enc[id]||0}回・倒した${rec.kill[id]||0}回`)});
+ const RN={isekai:(LANG==='en'?"Isekai Reincarnation":'異世界転生'),rewind:(LANG==='en'?"Time Rewind":'時間の巻き戻し'),wish:(LANG==='en'?"Wish Dragon":'願いの龍'),shini:'しにがみ',kin:'きんのスライム',muryo:'無量大数スライム',cut:(LANG==='en'?"Cancelled":'打ち切り')};
+ const EV=[['treasure',(LANG==='en'?"Treasure Chest":'宝箱'),(LANG==='en'?"14% per step":'1歩ごと 14%')],['trap',(LANG==='en'?"Pitfall":'落とし穴'),(LANG==='en'?"9% per step":'1歩ごと 9%')],['village',(LANG==='en'?"Village":'村'),(LANG==='en'?"11% per step":'1歩ごと 11%')],['shop',(LANG==='en'?"Shop":'お店'),(LANG==='en'?"Villages · merchant · floors 4 and 7":'村・行商人・4階と7階')]]
+  .concat(WN.map((n,i)=>['w'+i,n,(LANG==='en'?"1.9% per step":'1歩ごと 1.9%')]).filter((x,i)=>i!==3))
+  .concat([['key','古びた鍵',(LANG==='en'?"0.25% per step":'1歩ごと 0.25%')],['door',(LANG==='en'?"Hidden Room":'隠し部屋'),(LANG==='en'?"Go to the next floor holding the key":'鍵を持って次の階へ')],['scroll','ビッグバンの巻物',(LANG==='en'?"3% from Fortune Teller / Bard":'占い師・吟遊詩人の 3%')],['coinc',(LANG==='en'?"Pure Coincidence":'偶然の一致'),(LANG==='en'?"About 1 in 34 million per member during name draw":'名前の抽選で 1人あたり 約3,400万分の1')]])
+  .concat(['伝説の剣','女神の復活',(LANG==='en'?"Goddess Revival":'数字のバグ'),(LANG==='en'?"Number Glitch":'ワープゾーン')].map((n,i)=>['m'+i,n,(LANG==='en'?"Warp Zone":'1歩ごと 0.75%')]))
+  .concat([(LANG==='en'?"Meteor":'隕石'),(LANG==='en'?"Banana Peel":'バナナの皮'),(LANG==='en'?"Demon Lord on a Walk":'散歩中の魔王')].map((n,i)=>['d'+i,n,(LANG==='en'?"0.04% per step":'1歩ごと 0.04%')]))
+  .concat(RARE.map(([k,p])=>['r_'+k,RN[k],(LANG==='en'?"per step ":'1歩ごと ')+pc(p*100)]));
+ const wpP=w=>w.t===9?(LANG==='en'?"0.19% per step via miracle":'奇跡で 1歩ごと 0.19%'):w.t===8?(LANG==='en'?"0.67% of found weapons":'拾った武器の 0.67%'):w.t===7?(LANG==='en'?"0.09% of found weapons":'拾った武器の 0.09%'):w.t===6?(LANG==='en'?"0.01% of found weapons":'拾った武器の 0.01%'):w.t===5?(LANG==='en'?"0.1% of found weapons":'拾った武器の 0.1%'):w.t===4?(LANG==='en'?"0.02% of found weapons (Tweeter only)":'拾った武器の 0.02%（ツイッタラー専用）'):w.t===3?(rec.wp[w.n]||(rec.wp['無量大数の剣']||0)>=2?(LANG==='en'?"Fuse two Muryotaisu Swords":'無量大数の剣2本を合成'):'？？？'):(LANG==='en'?"Common":'よく出る');
  return {
-  敵:[...['slime','crow','kinoko'].map(i=>en(i,'1〜3階 1歩ごと '+pc(B))),...['goblin','armor','bat'].map(i=>en(i,'4〜6階 1歩ごと '+pc(B))),...['mino','dmage','dragon'].map(i=>en(i,'7〜9階 1歩ごと '+pc(B))),
-   en('mimic','宝箱の12%'),en('maou','10階で必ず'),en('kin','1歩ごと 0.06%'),en('muryo','1歩ごと 0.005%'),en('shini','1歩ごと 0.02%')],
-  イベント:EV.map(([k,n,p])=>({n,p,c:rec.ev[k]||0,txt:`${rec.ev[k]||0}回`})),
-  武器:WEAPONS.map(w=>({n:w.n,p:wpP(w),c:rec.wp[w.n]||0,txt:`${rec.wp[w.n]||0}回・${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v}`})),
-  職業:['勇者',...CREW].map(j=>({n:j,p:j==='勇者'?'必ず':'1回の冒険で 33.3%',c:rec.job[j]||0,txt:`${rec.job[j]||0}回`})),
-  名前:[...SPN].sort((a,b)=>SPECIAL[b].r-SPECIAL[a].r).map(n=>({n,p:SPECIAL[n].tier+'　1人ごと '+pc(SPECIAL[n].r*100),c:rec.sp[n]||0,txt:`${rec.sp[n]||0}回`})),
+  敵:[...['slime','crow','kinoko'].map(i=>en(i,(LANG==='en'?"Floors 1–3, per step ":'1〜3階 1歩ごと ')+pc(B))),...['goblin','armor','bat'].map(i=>en(i,(LANG==='en'?"Floors 4–6, per step ":'4〜6階 1歩ごと ')+pc(B))),...['mino','dmage','dragon'].map(i=>en(i,(LANG==='en'?"Floors 7–9, per step ":'7〜9階 1歩ごと ')+pc(B))),
+   en('mimic',(LANG==='en'?"12% of chests":'宝箱の12%')),en('maou',(LANG==='en'?"Always on floor 10":'10階で必ず')),en('kin',(LANG==='en'?"0.06% per step":'1歩ごと 0.06%')),en('muryo',(LANG==='en'?"0.005% per step":'1歩ごと 0.005%')),en('shini',(LANG==='en'?"0.02% per step":'1歩ごと 0.02%'))],
+  イベント:EV.map(([k,n,p])=>({n,p,c:rec.ev[k]||0,txt:(LANG==='en'?`${rec.ev[k]||0}×`:`${rec.ev[k]||0}回`)})),
+  武器:WEAPONS.map(w=>({n:w.n,p:wpP(w),c:rec.wp[w.n]||0,txt:(LANG==='en'?`${rec.wp[w.n]||0}× · ${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v}`:`${rec.wp[w.n]||0}回・${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v}`)})),
+  職業:['勇者',...CREW].map(j=>({n:j,p:j==='勇者'?(LANG==='en'?"Always":'必ず'):(LANG==='en'?"33.3% per adventure":'1回の冒険で 33.3%'),c:rec.job[j]||0,txt:(LANG==='en'?`${rec.job[j]||0}×`:`${rec.job[j]||0}回`)})),
+  名前:[...SPN].sort((a,b)=>SPECIAL[b].r-SPECIAL[a].r).map(n=>({n,p:SPECIAL[n].tier+(LANG==='en'?"  per member ":'　1人ごと ')+pc(SPECIAL[n].r*100),c:rec.sp[n]||0,txt:(LANG==='en'?`${rec.sp[n]||0}×`:`${rec.sp[n]||0}回`)})),
   死因:DEX.map(([k,t])=>({n:t,p:'',c:dex[k]||0,txt:`×${dex[k]||0}`}))};}
 const TABS=['記録','敵','イベント','武器','職業','名前','死因'];
 let recTab='記録';
 function drawRec(){const T=recTabs();
  $('rect').innerHTML=TABS.map(k=>{const got=T[k]?`<small>${T[k].filter(x=>x.c).length}/${T[k].length}</small>`:'';return `<button data-t="${k}" class="${k===recTab?'on':''}">${k}${got}</button>`;}).join('');
- $('dexs').textContent=`これまでの勇者：${runs}人`;
+ $('dexs').textContent=(LANG==='en'?`Heroes so far: ${runs}`:`これまでの勇者：${runs}人`);
  if(recTab==='記録'){drawBest();return;}
  $('recl').innerHTML=T[recTab].map(x=>`<li class="${x.c?'':'no'}"><div><b></b><span class="pr"></span></div><small></small></li>`).join('');
- [...$('recl').children].forEach((li,i)=>{const x=T[recTab][i];li.querySelector('b').textContent=x.c?x.n:'？？？';li.querySelector('.pr').textContent=x.p;li.querySelector('small').textContent=x.c?x.txt:'まだ見つけていない';});
- $('dexs').textContent=`これまでの勇者：${runs}人`;}
+ [...$('recl').children].forEach((li,i)=>{const x=T[recTab][i];li.querySelector('b').textContent=x.c?x.n:'？？？';li.querySelector('.pr').textContent=x.p;li.querySelector('small').textContent=x.c?x.txt:(LANG==='en'?"Not found yet":'まだ見つけていない');});
+ $('dexs').textContent=(LANG==='en'?`Heroes so far: ${runs}`:`これまでの勇者：${runs}人`);}
 function drawBest(){const B=rec.best,L=$('recl');L.innerHTML='';
  const row=(n,v,s)=>{const li=document.createElement('li');li.innerHTML='<div><b></b><span class="pr"></span></div><small></small>';li.querySelector('b').textContent=n;li.querySelector('.pr').textContent=v;li.querySelector('small').textContent=s;L.appendChild(li);return li;};
- const h=B.hit;row('最大ダメージ',h?fmt(h.v):'―',h?`${h.n}（${h.j}）→ ${h.e}　${h.r}人目　くわしく：${fmtLong(h.v)}`:'まだ記録なし');
- row('クリア回数',`${B.clears||0}回`,`挑戦 ${runs}回`);
- row('運の加護',kagoTxt().split('　')[0],kagoTxt().split('　').slice(1).join('　')+'\nクリア10回ごとに、特別な名前・レアな武器・ごくまれなイベントが少しずつ出やすくなる（最大1.5倍）。');
- row('最速クリア',B.fast?`${B.fast.v}歩`:'―',B.fast?`勇者${B.fast.n}　${B.fast.r}人目`:'まだクリアしていない');
- row('ダメチャレ最高',B.dc?fmt(B.dc.v):'―',B.dc?`${B.dc.n}のパーティ　くわしく：${fmtLong(B.dc.v)}`:'クリアしたパーティで挑戦できる');
- row('最高所持金',B.gold?fmt(B.gold.v)+'G':'―',B.gold?`勇者${B.gold.n}　${B.gold.r}人目`:'');
- row('最多フォロワー',B.fol?fmt(B.fol.v)+'人':'―',B.fol?`${B.fol.n}　${B.fol.r}人目`:'ツイッタラーがまだいない');
+ const h=B.hit;row((LANG==='en'?"Max damage":'最大ダメージ'),h?fmt(h.v):'―',h?(LANG==='en'?`${h.n} (${h.j}) → ${h.e}  hero #${h.r}  full: ${fmtLong(h.v)}`:`${h.n}（${h.j}）→ ${h.e}　${h.r}人目　くわしく：${fmtLong(h.v)}`):(LANG==='en'?"No record yet":'まだ記録なし'));
+ row((LANG==='en'?"Clears":'クリア回数'),(LANG==='en'?`${B.clears||0}×`:`${B.clears||0}回`),(LANG==='en'?`Runs ${runs}`:`挑戦 ${runs}回`));
+ row((LANG==='en'?"Luck Blessing":'運の加護'),kagoTxt().split('　')[0],kagoTxt().split('　').slice(1).join('　')+(LANG==='en'?"\nEvery 10 clears, special names, rare weapons and very rare events get slightly more likely (up to ×1.5).":'\nクリア10回ごとに、特別な名前・レアな武器・ごくまれなイベントが少しずつ出やすくなる（最大1.5倍）。'));
+ row((LANG==='en'?"Fastest clear":'最速クリア'),B.fast?(LANG==='en'?`${B.fast.v} steps`:`${B.fast.v}歩`):'―',B.fast?(LANG==='en'?`Hero ${B.fast.n}  #${B.fast.r}`:`勇者${B.fast.n}　${B.fast.r}人目`):(LANG==='en'?"Not cleared yet":'まだクリアしていない'));
+ row((LANG==='en'?"Dmg Challenge best":'ダメチャレ最高'),B.dc?fmt(B.dc.v):'―',B.dc?(LANG==='en'?`${B.dc.n}'s party  full: ${fmtLong(B.dc.v)}`:`${B.dc.n}のパーティ　くわしく：${fmtLong(B.dc.v)}`):(LANG==='en'?"Unlocked with a party that cleared":'クリアしたパーティで挑戦できる'));
+ row((LANG==='en'?"Most gold":'最高所持金'),B.gold?fmt(B.gold.v)+'G':'―',B.gold?(LANG==='en'?`Hero ${B.gold.n}  #${B.gold.r}`:`勇者${B.gold.n}　${B.gold.r}人目`):'');
+ row((LANG==='en'?"Most followers":'最多フォロワー'),B.fol?fmt(B.fol.v)+(LANG==='en'?"":'人'):'―',B.fol?(LANG==='en'?`${B.fol.n}  #${B.fol.r}`:`${B.fol.n}　${B.fol.r}人目`):(LANG==='en'?"No Tweeter yet":'ツイッタラーがまだいない'));
  const sec=t=>{const li=document.createElement('li');li.className='sec';li.textContent=t;L.appendChild(li);};
- const lst=(arr)=>{if(!arr||!arr.length){row('―','','まだ記録なし');return;}arr.forEach((x,i)=>{const m=x.m;const li=row(`${i+1}. ${m.name}`,SK.map(k=>SN[k]+RK[rank(k==='hp'?m.maxhp:m[k],k)]).join(' '),`${sxs(m)}${m.job}　${x.r}人目・${x.res}`);li.style.cursor='pointer';li.onclick=()=>showMemObj(m);});};
- sec('強い勇者（冒険の終わりの能力）');lst(B.heroes);sec('強い仲間');lst(B.mates);}
+ const lst=(arr)=>{if(!arr||!arr.length){row('―','',(LANG==='en'?"No record yet":'まだ記録なし'));return;}arr.forEach((x,i)=>{const m=x.m;const li=row(`${i+1}. ${m.name}`,SK.map(k=>SN[k]+RK[rank(k==='hp'?m.maxhp:m[k],k)]).join(' '),(LANG==='en'?`${sxs(m)}${m.job}  #${x.r} · ${x.res}`:`${sxs(m)}${m.job}　${x.r}人目・${x.res}`));li.style.cursor='pointer';li.onclick=()=>showMemObj(m);});};
+ sec((LANG==='en'?"Strongest heroes (stats at the end of the run)":'強い勇者（冒険の終わりの能力）'));lst(B.heroes);sec((LANG==='en'?"Strongest allies":'強い仲間'));lst(B.mates);}
 $('rect').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;recTab=b.dataset.t;drawRec();};
 $('helpb').onclick=()=>{$('dex').close();openD('help');};
 $('dexb').onclick=()=>{drawRec();openD('dex');};
-newGame();buildCards();hid=G.party.map(()=>true);G.party.forEach(m=>m.name='？？？？');upd(cur(),false);hud();scene('road','旅立ちの村',0);
-addLog('「パーティ結成」で勇者の性別を選ぶと、名前と仲間3人がランダムで決まる。','sys');addLog('カードをタップで詳しい能力、画面タップでログ。','');addLog('ルールは戦歴の中にある。','');
+newGame();buildCards();hid=G.party.map(()=>true);G.party.forEach(m=>m.name='？？？？');upd(cur(),false);hud();scene('road',(LANG==='en'?"Starting Village":'旅立ちの村'),0);
+addLog((LANG==='en'?"Press \"Form Party\" and choose the hero's gender. The name and 3 allies are random.":'「パーティ結成」で勇者の性別を選ぶと、名前と仲間3人がランダムで決まる。'),'sys');addLog((LANG==='en'?"Tap a card for details, tap the screen for the log.":'カードをタップで詳しい能力、画面タップでログ。'),'');addLog((LANG==='en'?"Rules are inside Records.":'ルールは戦歴の中にある。'),'');
 
 // --- ダメージチャレンジ ---
 let cleared=[];try{cleared=jparse(localStorage.getItem('undake-cleared')||'[]');cleared.forEach(c=>{c.party.forEach(fixM);c.best=B(c.best||0);});}catch(e){}
@@ -1180,46 +1251,50 @@ function trimStars(){const cnt={};stars=stars.filter(s=>{if(s.keep)return true;c
 trimStars();
 function saveStars(){try{localStorage.setItem('undake-stars',jstr(stars));}catch(e){}}
 function addCleared(){const id=Date.now().toString(36);
- cleared.unshift({id,t:`${runs}人目・${G.turn}歩でクリア`,party:G.party.filter(m=>!m.left).map(m=>structuredClone({...m,alive:true,hp:m.maxhp})),best:0n});
+ cleared.unshift({id,t:(LANG==='en'?`Hero #${runs} · cleared in ${G.turn} steps`:`${runs}人目・${G.turn}歩でクリア`),party:G.party.filter(m=>!m.left).map(m=>structuredClone({...m,alive:true,hp:m.maxhp})),best:0n});
  cleared=cleared.slice(0,30);saveCleared();if(!(G.sid&&String(G.sid).startsWith('preset-')))cleared[0].party.forEach((m,i)=>{if(isStar(m))stars.unshift({id:id+'-'+i,from:cleared[0].t,m:structuredClone(m)});});trimStars();saveStars();return id;}
 const tierOf=m=>m.sp?SPECIAL[m.sp].tier:'伝説';
 function teamOpen(){const sel=[];
- const draw=()=>{$('tml').innerHTML=stars.length?stars.map((s,i)=>{const k=sel.indexOf(i);return `<li class="${k>=0?'on':''}" data-ti="${i}"><div class="rn"><span>${s.m.name}<small>${sxs(s.m)}${s.m.job}</small></span><b class="tg t${{R:1,SR:2,SSR:3,UR:4,'伝説':4}[tierOf(s.m)]}">${tierOf(s.m)}</b>${k>=0?`<b class="tk">${k+1}</b>`:''}</div><div class="tmb"><span class="note">${s.from}</span><button class="kp${s.keep?' on':''}" data-kp="${i}">${s.keep?'📌 保存中':'保存する'}</button></div></li>`;}).join(''):'<li class="note">まだいない。R以上の名前（特別な名前や伝説の名）の仲間がいるパーティで魔王をたおすと、ここに並ぶ。</li>';
-  $('tmn').textContent=`${sel.length}/4人を選択中。クリアしたパーティにいた、R以上の仲間から選べる。同じ名前と職業は新しい4人まで残る。「保存する」を押した仲間はずっと残る。`;$('tmgo').disabled=!sel.length;};
+ const draw=()=>{$('tml').innerHTML=stars.length?stars.map((s,i)=>{const k=sel.indexOf(i);return `<li class="${k>=0?'on':''}" data-ti="${i}"><div class="rn"><span>${s.m.name}<small>${sxs(s.m)}${s.m.job}</small></span><b class="tg t${{R:1,SR:2,SSR:3,UR:4,'伝説':4}[tierOf(s.m)]}">${tierOf(s.m)}</b>${k>=0?`<b class="tk">${k+1}</b>`:''}</div><div class="tmb"><span class="note">${s.from}</span><button class="kp${s.keep?' on':''}" data-kp="${i}">${s.keep?(LANG==='en'?"📌 Kept":'📌 保存中'):(LANG==='en'?"Keep":'保存する')}</button></div></li>`;}).join(''):(LANG==='en'?"<li class=\"note\">Nobody yet. Defeat the Demon Lord with a party that has an R+ ally (special name or legendary name) and they will show up here.</li>":'<li class="note">まだいない。R以上の名前（特別な名前や伝説の名）の仲間がいるパーティで魔王をたおすと、ここに並ぶ。</li>');
+  $('tmn').textContent=(LANG==='en'?`${sel.length}/4 selected. Choose from R+ allies in parties that cleared. Up to the newest 4 of each name+job are kept. Allies you "Keep" stay forever.`:`${sel.length}/4人を選択中。クリアしたパーティにいた、R以上の仲間から選べる。同じ名前と職業は新しい4人まで残る。「保存する」を押した仲間はずっと残る。`);$('tmgo').disabled=!sel.length;};
  $('tml').onclick=ev=>{const kp=ev.target.closest('[data-kp]');if(kp){const s=stars[+kp.dataset.kp];s.keep=!s.keep;saveStars();draw();return;}const li=ev.target.closest('[data-ti]');if(!li)return;const i=+li.dataset.ti,k=sel.indexOf(i);if(k>=0)sel.splice(k,1);else if(sel.length<4)sel.push(i);draw();};
- $('tmgo').onclick=()=>{if(!sel.length)return;$('team').close();$('dcd').close();dcPrep({id:'team',preset:'team',t:'選抜チーム',party:sel.map(i=>{const m=structuredClone(stars[i].m);fixM(m);return m;}),best:presetBest.team||0n});};
+ $('tmgo').onclick=()=>{if(!sel.length)return;$('team').close();$('dcd').close();dcPrep({id:'team',preset:'team',t:(LANG==='en'?"All-Star Team":'選抜チーム'),party:sel.map(i=>{const m=structuredClone(stars[i].m);fixM(m);return m;}),best:presetBest.team||0n});};
  draw();openD('team');}
 function dcList(){
  $('rkopen').style.display=RANK_ON?'':'none';
- $('dcl').innerHTML=cleared.length?cleared.map(c=>`<li><div class="rn">${c.party.map(m=>`<span>${m.name}<small>${sxs(m)}${m.job}</small></span>`).join('')}</div>
-  <div class="rr">${c.t}</div><div class="rr" style="color:var(--acc)">ベスト ${c.best?fmt(c.best)+'ダメージ':'まだ挑戦していない'}</div>
-  <button class="btn" data-dc="${c.id}">このパーティで挑戦</button></li>`).join(''):'<li class="note">まだクリアしたパーティがない。魔王をたおすと、そのパーティがここに並ぶ。</li>';
- const b=rec.best.dc;$('dcbest').textContent=rec.best.fuka?`これまでの最高：不可説不可説転ダメージ（${rec.best.fuka.n}のチーム）`:b?`これまでの最高：${fmt(b.v)}ダメージ（${b.n}のパーティ）`:'これまでの最高：まだなし';
+ $('dcl').innerHTML=cleared.length?cleared.map(c=>(LANG==='en'?`<li><div class="rn">${c.party.map(m=>`<span>${m.name}<small>${sxs(m)}${m.job}</small></span>`).join('')}</div>
+  <div class="rr">${c.t}</div><div class="rr" style="color:var(--acc)">Best ${c.best?fmt(c.best)+(LANG==='en'?" DMG":'ダメージ'):(LANG==='en'?"Not tried yet":'まだ挑戦していない')}</div>
+  <button class="btn" data-dc="${c.id}">Challenge with this party</button></li>`:`<li><div class="rn">${c.party.map(m=>`<span>${m.name}<small>${sxs(m)}${m.job}</small></span>`).join('')}</div>
+  <div class="rr">${c.t}</div><div class="rr" style="color:var(--acc)">ベスト ${c.best?fmt(c.best)+(LANG==='en'?" DMG":'ダメージ'):(LANG==='en'?"Not tried yet":'まだ挑戦していない')}</div>
+  <button class="btn" data-dc="${c.id}">このパーティで挑戦</button></li>`)).join(''):(LANG==='en'?"<li class=\"note\">No cleared parties yet. Defeat the Demon Lord and the party will appear here.</li>":'<li class="note">まだクリアしたパーティがない。魔王をたおすと、そのパーティがここに並ぶ。</li>');
+ const b=rec.best.dc;$('dcbest').textContent=rec.best.fuka?(LANG==='en'?`Best so far: Unspeakable-Unspeakable damage (${rec.best.fuka.n}'s team)`:`これまでの最高：不可説不可説転ダメージ（${rec.best.fuka.n}のチーム）`):b?(LANG==='en'?`Best so far: ${fmt(b.v)} damage (${b.n}'s party)`:`これまでの最高：${fmt(b.v)}ダメージ（${b.n}のパーティ）`):(LANG==='en'?"Best so far: none yet":'これまでの最高：まだなし');
  openD('dcd');}
 $('tmopen').onclick=teamOpen;
 $('rkopen').onclick=()=>rankShow(null);
 $('dcl').onclick=ev=>{const b=ev.target.closest('[data-dc]');if(!b)return;const c=cleared.find(x=>x.id===b.dataset.dc);if(c){$('dcd').close();dcPrep(c);}};
 let DC=null;
 function dcHit(m,st){let d,tag='';
- if(m.job==='ツイッタラー'&&R()<buzzP(DC.party)){const n=buzzGo(m,DC.party,'_fol');d=m._fol;tag=n>1?n+'連続バズ！':'バズった！';st.juice=true;DC.party.forEach(o=>{if(o.dpgk)o.atk*=200n**BigInt(n);});}
+ if(m.job==='ツイッタラー'&&R()<buzzP(DC.party)){const n=buzzGo(m,DC.party,'_fol');d=m._fol;tag=n>1?n+(LANG==='en'?" CHAIN BUZZ!":'連続バズ！'):(LANG==='en'?"VIRAL!":'バズった！');st.juice=true;DC.party.forEach(o=>{if(o.dpgk)o.atk*=200n**BigInt(n);});}
  else{const p=m[MAIN(m)];d=bmax(1n,p+BigInt(ri(1,6))-10n);
-  if(R()<Math.min(m.luk>=M68?0.9:0.5,Number(m.luk)*0.012)){d*=2n;tag='会心！';}
-  if(R()<0.004){d*=P10(ri(4,16));tag='超会心！！';st.juice=true;}
-  if(m.wo&&R()<0.05){const mu=P10(ri(2,24));d*=mu;tag=`「を」の奇跡（${fmt(mu)}倍）！`;st.juice=true;}
-  if(m.dpgk&&st.juice){d*=P10(ri(2,6));tag='脳汁ドバドバ！';st.juice=false;}
-  if(m.job==='遊び人'&&R()<0.05){d*=100n;tag='変なおどり！';}
-  if(m.job==='狩人'&&st.round===0){d*=2n;tag='先制の一矢';}}
+  if(R()<Math.min(m.luk>=M68?0.9:0.5,Number(m.luk)*0.012)){d*=2n;tag=(LANG==='en'?"Crit!":'会心！');}
+  if(R()<0.004){d*=P10(ri(4,16));tag=(LANG==='en'?"SUPER CRIT!!":'超会心！！');st.juice=true;}
+  if(m.wo&&R()<0.05){const mu=P10(ri(2,24));d*=mu;tag=(LANG==='en'?`Miracle of "Wo" (×${fmt(mu)})!`:`「を」の奇跡（${fmt(mu)}倍）！`);st.juice=true;}
+  if(m.dpgk&&st.juice){d*=P10(ri(2,6));tag=(LANG==='en'?"Dopamine rush!":'脳汁ドバドバ！');st.juice=false;}
+  if(m.job==='遊び人'&&R()<0.05){d*=100n;tag=(LANG==='en'?"Weird dance!":'変なおどり！');}
+  if(m.job==='狩人'&&st.round===0){d*=2n;tag=(LANG==='en'?"First strike":'先制の一矢');}}
  return [d,tag];}
 function dcPrep(c){
  let cheat=false;try{localStorage.removeItem('undake-wpcheat');}catch(e){}let owned;const cnt=w=>cheat?99:(rec.wp[w.n]||0);const own=()=>{owned=cheat?WEAPONS.slice():WEAPONS.filter(w=>rec.wp[w.n]>0);};own();const sel=c.party.map(()=> -1);
  const used=j=>sel.filter(x=>x===j).length;
  const draw=()=>{$('dcpl').innerHTML=c.party.map((m,i)=>{const cur=sel[i]>=0?owned[sel[i]]:null;
-   return `<li><div class="rn"><span>${m.name}<small>${sxs(m)}${m.job}</small></span></div>
-   <div class="note">今の装備：${m.weapon?m.weapon.n:'なし'}${cur?` → <b style="color:var(--gold);font-weight:400">${cur.n}</b>`:''}</div>
-   <select data-i="${i}" class="dcsel"><option value="-1">今の装備のまま</option>${owned.map((w,j)=>{if(w.k==='fol'&&m.job!=='ツイッタラー')return '';const left=cnt(w)-used(j)+(sel[i]===j?1:0);return `<option value="${j}" ${sel[i]===j?'selected':''} ${left<=0?'disabled':''}>${w.n}（${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v}）${cheat?'':'残り'+Math.max(0,left)}</option>`;}).join('')}</select></li>`;}).join('');
-  $('dcpch').textContent=cheat?'お試し：全武器解放中（押すと戻す）':'お試し：全武器を解放する';$('dcpch').classList.toggle('on',cheat);
-  {const nm=rec.wp['無量大数の剣']||0;$('dcsyn').style.display=!cheat&&nm>=2?'block':'none';$('dcsyn').textContent=`合成：無量大数の剣2本 → 不可説の剣（持っている数 ${nm}本）`;}
-  $('dcpn').textContent=cheat?`お試しモード。全${owned.length}種類の武器を何本でも使える。`:owned.length?`これまでに手に入れた武器が${owned.length}種類ある。手に入れた回数の数だけ装備できる。`:'まだ武器を手に入れていない。冒険で拾ったり買ったりすると、ここで使えるようになる。';};
+   return (LANG==='en'?`<li><div class="rn"><span>${m.name}<small>${sxs(m)}${m.job}</small></span></div>
+   <div class="note">Current gear: ${m.weapon?m.weapon.n:(LANG==='en'?"none":'なし')}${cur?` → <b style="color:var(--gold);font-weight:400">${cur.n}</b>`:''}</div>
+   <select data-i="${i}" class="dcsel"><option value="-1">Keep current gear</option>${owned.map((w,j)=>{if(w.k==='fol'&&m.job!=='ツイッタラー')return '';const left=cnt(w)-used(j)+(sel[i]===j?1:0);return (LANG==='en'?`<option value="${j}" ${sel[i]===j?'selected':''} ${left<=0?'disabled':''}>${w.n} (${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v})${cheat?'':(LANG==='en'?"left ":'残り')+Math.max(0,left)}</option>`:`<option value="${j}" ${sel[i]===j?'selected':''} ${left<=0?'disabled':''}>${w.n}（${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v}）${cheat?'':(LANG==='en'?"left ":'残り')+Math.max(0,left)}</option>`);}).join('')}</select></li>`:`<li><div class="rn"><span>${m.name}<small>${sxs(m)}${m.job}</small></span></div>
+   <div class="note">今の装備：${m.weapon?m.weapon.n:(LANG==='en'?"none":'なし')}${cur?` → <b style="color:var(--gold);font-weight:400">${cur.n}</b>`:''}</div>
+   <select data-i="${i}" class="dcsel"><option value="-1">今の装備のまま</option>${owned.map((w,j)=>{if(w.k==='fol'&&m.job!=='ツイッタラー')return '';const left=cnt(w)-used(j)+(sel[i]===j?1:0);return (LANG==='en'?`<option value="${j}" ${sel[i]===j?'selected':''} ${left<=0?'disabled':''}>${w.n} (${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v})${cheat?'':(LANG==='en'?"left ":'残り')+Math.max(0,left)}</option>`:`<option value="${j}" ${sel[i]===j?'selected':''} ${left<=0?'disabled':''}>${w.n}（${SL[w.k]}${w.x?'×'+fmt(w.v):'+'+w.v}）${cheat?'':(LANG==='en'?"left ":'残り')+Math.max(0,left)}</option>`);}).join('')}</select></li>`);}).join('');
+  $('dcpch').textContent=cheat?(LANG==='en'?"Trial: all weapons unlocked (tap to undo)":'お試し：全武器解放中（押すと戻す）'):(LANG==='en'?"Trial: unlock all weapons":'お試し：全武器を解放する');$('dcpch').classList.toggle('on',cheat);
+  {const nm=rec.wp['無量大数の剣']||0;$('dcsyn').style.display=!cheat&&nm>=2?'block':'none';$('dcsyn').textContent=(LANG==='en'?`Fuse: 2 Muryotaisu Swords → Unspeakable Sword (owned: ${nm})`:`合成：無量大数の剣2本 → 不可説の剣（持っている数 ${nm}本）`);}
+  $('dcpn').textContent=cheat?(LANG==='en'?`Trial mode. Use any of the ${owned.length} weapons as many times as you like.`:`お試しモード。全${owned.length}種類の武器を何本でも使える。`):owned.length?(LANG==='en'?`You have collected ${owned.length} kinds of weapons. Equip each as many times as you obtained it.`:`これまでに手に入れた武器が${owned.length}種類ある。手に入れた回数の数だけ装備できる。`):(LANG==='en'?"No weapons yet. Weapons you find or buy on adventures can be used here.":'まだ武器を手に入れていない。冒険で拾ったり買ったりすると、ここで使えるようになる。');};
  $('dcsyn').onclick=()=>{if((rec.wp['無量大数の剣']||0)<2)return;rec.wp['無量大数の剣']-=2;rec.wp['不可説の剣']=(rec.wp['不可説の剣']||0)+1;save();sfx('big');sel.fill(-1);own();draw();};
  $('dcpch').onclick=()=>{cheat=!cheat;localStorage.setItem('undake-wpcheat',cheat?'1':'0');sel.fill(-1);own();draw();};
  $('dcpl').onchange=ev=>{const s=ev.target.closest('select');if(!s)return;sel[+s.dataset.i]=+s.value;draw();};
@@ -1232,16 +1307,16 @@ function dcStart(c,pp,cheatUsed){
  DC={c,pp,cheatUsed:!!cheatUsed,party,total:0n,best:0n,bestBy:'',round:0,juice:false,timer:null,spd:1,fuka:party.length===4&&party.every(m=>m.sp==='さくしゃ'&&m.weapon&&m.weapon.n==='不可説の剣')};
  const R_ALL=92;
  $('dcparty').innerHTML=party.map(m=>`<div class="bk">${charSprite(m,true)}</div>`).join('');
- $('dctot').textContent='0';$('dcmsg').textContent=`${party[0].name}たちの挑戦！ 1分間でどこまで削れる？`;$('dcres').style.display='none';
+ $('dctot').textContent='0';$('dcmsg').textContent=(LANG==='en'?`${party[0].name} and co. take on the challenge! How much can you deal in 1 minute?`:`${party[0].name}たちの挑戦！ 1分間でどこまで削れる？`);$('dcres').style.display='none';
  $('dcspd').textContent='×1';$('dcskip').disabled=false;$('dcspd').disabled=false;
  $('dc').style.display='flex';
  const order=()=>DC.party.map(m=>[m,m.spd+BigInt(ri(0,4))]).sort((a,b)=>b[1]>a[1]?1:b[1]<a[1]?-1:0).map(x=>x[0]);
  const hit=(m,show)=>{const [d,tag]=dcHit(m,DC);if(show&&/バズ/.test(tag)){const n=+(tag.match(/^(\d+)連続/)||[0,1])[1];buzzBan($('dcstage'),n,d,lastBz.slice());}DC.total+=d;if(d>DC.best){DC.best=d;DC.bestBy=m.name;}
   if(!show)return;$('dctot').textContent=DC.long?fmtLong(DC.total):fmt(DC.total);
-  $('dcstage').querySelectorAll('.pop').forEach(x=>{if(x.dataset.old)x.remove();else x.dataset.old=1;});dmgPop($('dcstage'),d,tag==='会心！',/超|奇跡|バズ|脳汁/.test(tag),1.4/Math.min(DC.spd,3));anim($('dcg'),'hit');
+  $('dcstage').querySelectorAll('.pop').forEach(x=>{if(x.dataset.old)x.remove();else x.dataset.old=1;});dmgPop($('dcstage'),d,tag===(LANG==='en'?"Crit!":'会心！'),/超|奇跡|バズ|脳汁/.test(tag),1.4/Math.min(DC.spd,3));anim($('dcg'),'hit');
   const bk=$('dcparty').children[DC.party.indexOf(m)];if(bk)anim(bk,'atk');
-  sfx(d>=100000000n?'big':tag==='会心！'?'crit':'hit');if(tag)$('dcmsg').textContent=`${m.name}の${tag} ${fmt(d)}ダメージ`;};
- const show=()=>{const left=Math.max(0,(R_ALL-DC.round)*0.65);$('dctime').textContent=Math.ceil(left)+'秒';$('dcbar').style.width=(left/60*100)+'%';};
+  sfx(d>=100000000n?'big':tag===(LANG==='en'?"Crit!":'会心！')?'crit':'hit');if(tag)$('dcmsg').textContent=(LANG==='en'?`${m.name}'s ${tag} ${fmt(d)} damage`:`${m.name}の${tag} ${fmt(d)}ダメージ`);};
+ const show=()=>{const left=Math.max(0,(R_ALL-DC.round)*0.65);$('dctime').textContent=Math.ceil(left)+(LANG==='en'?"s":'秒');$('dcbar').style.width=(left/60*100)+'%';};
  const step=()=>{if(!DC||DC.done)return;if(DC.round>=R_ALL){DC.fuka?fukaFin():dcEnd();return;}show();
   const o=order(),gap=130/DC.spd;o.forEach((m,k)=>setTimeout(()=>{if(DC&&!DC.done)hit(m,true);},k*gap));
   DC.round++;DC.timer=setTimeout(step,650/DC.spd);};
@@ -1252,12 +1327,12 @@ $('dcspd').onclick=()=>{if(!DC||DC.done)return;DC.spd=DC.spd===1?2:DC.spd===2?4:
 $('dcskip').onclick=()=>{if(DC)DC.skipAll();};
 function fukaFin(){if(DC.fukaGo)return;DC.fukaGo=1;clearTimeout(DC.timer);$('dcskip').disabled=true;$('dcspd').disabled=true;$('dctime').textContent='…';
  const st=$('dcstage'),say=t=>$('dcmsg').textContent=t,T=(f,ms)=>setTimeout(()=>{if(DC&&!DC.done)f();},ms);playBgm(null);
- T(()=>{say('4本の不可説の剣が共鳴している……');st.classList.add('fk');sfx('big');},200);
- T(()=>{say('さくしゃたちは、物語の最後の一文を書き換えた。');sfx('big');},2200);
- T(()=>{say('「このゴーレムは、言葉にできないほどのダメージを受けた。」');},4200);
+ T(()=>{say((LANG==='en'?"Four Unspeakable Swords resonate……":'4本の不可説の剣が共鳴している……'));st.classList.add('fk');sfx('big');},200);
+ T(()=>{say((LANG==='en'?"The Authors rewrote the last line of the story.":'さくしゃたちは、物語の最後の一文を書き換えた。'));sfx('big');},2200);
+ T(()=>{say((LANG==='en'?"\"This golem took damage beyond words.\"":'「このゴーレムは、言葉にできないほどのダメージを受けた。」'));},4200);
  T(()=>{st.classList.remove('fk');st.classList.add('fk2');[...$('dcparty').children].forEach(b=>anim(b,'atk'));anim($('dcg'),'hit');sfx('clear');
-  const s=document.createElement('span');s.className='pop dmg dR';s.textContent='不可説不可説転ダメージ';s.style.fontSize='min(44px,9vw)';s.style.top='26%';s.style.animationDuration='5s,1s';st.appendChild(s);setTimeout(()=>s.remove(),5200);
-  DC.fukaShown=1;$('dctot').textContent='不可説不可説転';say('さくしゃの不可説の一撃！ 不可説不可説転ダメージ');},6400);
+  const s=document.createElement('span');s.className='pop dmg dR';s.textContent=(LANG==='en'?"Unspeakable-Unspeakable damage":'不可説不可説転ダメージ');s.style.fontSize='min(44px,9vw)';s.style.top='26%';s.style.animationDuration='5s,1s';st.appendChild(s);setTimeout(()=>s.remove(),5200);
+  DC.fukaShown=1;$('dctot').textContent=(LANG==='en'?"Unspeakable-Unspeakable":'不可説不可説転');say((LANG==='en'?"Sakusha's unspeakable strike! Unspeakable-Unspeakable damage":'さくしゃの不可説の一撃！ 不可説不可説転ダメージ'));},6400);
  T(()=>{st.classList.remove('fk2');dcEnd();},10500);}
 const ON_WEB=/^https?:$/.test(location.protocol)&&!/claude|anthropic|localhost|127\.0\.0\.1/.test(location.hostname);
 const GAME_URL=ON_WEB?location.origin+location.pathname:'https://claude.ai/artifact/Bz4wex3q53z3Li5X7bJJmq';
@@ -1266,7 +1341,7 @@ const FB={projectId:'undake-82181',apiKey:'AIzaSyAibqjt9kaOcv0weN_jSyQbgV60OwzaE
 const RANK_ON=!!(FB.projectId&&FB.apiKey);
 const FS=()=>`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
 function scoreLg(s){if(s==='fuka')return 3.7218383881977644e37;const d=s.length,k=Math.min(15,d);return (d-1)+Math.log10(Number(s.slice(0,k))/10**(k-1));}
-function fmtScore(s){if(s==='fuka')return '不可説不可説転';if(!/^\d{1,4100}$/.test(s))return '?';return fmt(BigInt(s));}
+function fmtScore(s){if(s==='fuka')return (LANG==='en'?"Unspeakable-Unspeakable":'不可説不可説転');if(!/^\d{1,4100}$/.test(s))return '?';return fmt(BigInt(s));}
 async function rankFetch(){const res=await fetch(FS()+`:runQuery?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({structuredQuery:{from:[{collectionId:'dc'}],orderBy:[{field:{fieldPath:'lg'},direction:'DESCENDING'}],limit:50}})});
  if(!res.ok)throw new Error('HTTP '+res.status);const js=await res.json();
@@ -1274,46 +1349,49 @@ async function rankFetch(){const res=await fetch(FS()+`:runQuery?key=${FB.apiKey
 async function rankPost(name,party,score){const res=await fetch(FS()+`/dc?key=${FB.apiKey}`,{method:'POST',headers:{'Content-Type':'application/json'},
   body:JSON.stringify({fields:{name:{stringValue:name},party:{stringValue:party},score:{stringValue:score},lg:{doubleValue:scoreLg(score)},ts:{integerValue:String(Date.now())}}})});
  if(!res.ok)throw new Error('HTTP '+res.status);const js=await res.json();return js.name.split('/').pop();}
-async function rankShow(myId){$('rkl').innerHTML='<li class="note">読みこみ中…</li>';openD('rkd');
+async function rankShow(myId){$('rkl').innerHTML=(LANG==='en'?"<li class=\"note\">Loading…</li>":'<li class="note">読みこみ中…</li>');openD('rkd');
  try{const rows=await rankFetch();$('rkl').innerHTML='';
-  if(!rows.length){$('rkl').innerHTML='<li class="note">まだ誰も登録していない。最初の1人になろう。</li>';return;}
+  if(!rows.length){$('rkl').innerHTML=(LANG==='en'?"<li class=\"note\">Nobody has registered yet. Be the first!</li>":'<li class="note">まだ誰も登録していない。最初の1人になろう。</li>');return;}
   rows.forEach((x,i)=>{const li=document.createElement('li');if(x.id===myId)li.className='me';
-   const a=document.createElement('b');a.textContent=(i+1)+'位';const n=document.createElement('span');n.className='rn2';n.textContent=x.name;
+   const a=document.createElement('b');a.textContent=(i+1)+(LANG==='en'?".":'位');const n=document.createElement('span');n.className='rn2';n.textContent=x.name;
    const s=document.createElement('span');s.className='rs';s.textContent=fmtScore(x.score);const p=document.createElement('small');p.textContent=x.party;
    li.append(a,n,s,p);$('rkl').appendChild(li);});
   const me=$('rkl').querySelector('.me');if(me)me.scrollIntoView({block:'center'});
- }catch(e){$('rkl').innerHTML='<li class="note">ランキングを読みこめなかった。電波のいいところでもう一度ためしてね。</li>';}}
+ }catch(e){$('rkl').innerHTML=(LANG==='en'?"<li class=\"note\">Couldn't load the ranking. Try again with a better connection.</li>":'<li class="note">ランキングを読みこめなかった。電波のいいところでもう一度ためしてね。</li>');}}
 function rankOffer(score,c,cheatUsed){const box=document.createElement('div');box.style.cssText='display:grid;gap:8px;margin-top:8px';
  const host=$('dcres').querySelector('div[style*="grid"]');if(!RANK_ON||!host)return;
- if(c.preset||cheatUsed){const p=document.createElement('p');p.className='note';p.textContent='おすすめパーティやお試しモードの記録は、ランキングに登録できない。';host.prepend(p);return;}
- const b=document.createElement('button');b.className='btn';b.textContent='ランキングに登録';host.prepend(b);
+ if(c.preset||cheatUsed){const p=document.createElement('p');p.className='note';p.textContent=(LANG==='en'?"Records from preset parties or trial mode can't be registered.":'おすすめパーティやお試しモードの記録は、ランキングに登録できない。');host.prepend(p);return;}
+ const b=document.createElement('button');b.className='btn';b.textContent=(LANG==='en'?"Register for ranking":'ランキングに登録');host.prepend(b);
  b.onclick=()=>{$('rkname').value=localStorage.getItem('undake-pname')||'';$('rkerr').textContent='';openD('rkreg');
-  $('rkgo').onclick=async()=>{const nm=$('rkname').value.trim().slice(0,12);if(!nm){$('rkerr').textContent='名前を入れてね';return;}
-   try{localStorage.setItem('undake-pname',nm);}catch(e){}$('rkgo').disabled=true;$('rkerr').textContent='登録中…';
-   try{const id=await rankPost(nm,c.party.map(m=>m.name).join('・').slice(0,60),score);$('rkreg').close();b.disabled=true;b.textContent='登録した！';sfx('rare');rankShow(id);}
-   catch(e){$('rkerr').textContent='登録できなかった。もう一度ためしてね。';}
+  $('rkgo').onclick=async()=>{const nm=$('rkname').value.trim().slice(0,12);if(!nm){$('rkerr').textContent=(LANG==='en'?"Enter a name":'名前を入れてね');return;}
+   try{localStorage.setItem('undake-pname',nm);}catch(e){}$('rkgo').disabled=true;$('rkerr').textContent=(LANG==='en'?"Registering…":'登録中…');
+   try{const id=await rankPost(nm,c.party.map(m=>m.name).join('・').slice(0,60),score);$('rkreg').close();b.disabled=true;b.textContent=(LANG==='en'?"Registered!":'登録した！');sfx('rare');rankShow(id);}
+   catch(e){$('rkerr').textContent=(LANG==='en'?"Couldn't register. Please try again.":'登録できなかった。もう一度ためしてね。');}
    $('rkgo').disabled=false;};};}
 
-function xUrl(t){return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(t+'\n#運だけ勇者')+'&url='+encodeURIComponent(GAME_URL);}
+function xUrl(t){return 'https://twitter.com/intent/tweet?text='+encodeURIComponent(t+(LANG==='en'?"\n#LuckOnlyHero":'\n#運だけ勇者'))+'&url='+encodeURIComponent(GAME_URL);}
 function dcEnd(){if(!DC||DC.done)return;clearTimeout(DC.timer);DC.done=true;$('dcskip').disabled=true;$('dcspd').disabled=true;const {c,total,best,bestBy}=DC;
- $('dctime').textContent='終了';$('dcbar').style.width='0%';sfx('clear');playBgm(null);
+ $('dctime').textContent=(LANG==='en'?"Done":'終了');$('dcbar').style.width='0%';sfx('clear');playBgm(null);
  if(DC.fuka)return fukaEnd();
  const newP=total>(c.best||0n),newA=!(rec.best.dc&&rec.best.dc.v>=total);
  if(newP){c.best=total;if(c.preset){presetBest[c.preset]=total;try{localStorage.setItem('undake-preset',jstr(presetBest));}catch(e){}}else saveCleared();}
  if(newA){rec.best.dc={v:total,n:c.party[0].name};save();}
- $('dcres').innerHTML=`<h2>結果</h2><p class="dcbig"></p><p class="note dclong" style="word-break:break-all"></p><p class="note">1発の最大：${fmt(best)}（${bestBy}）</p><p class="note dclong2" style="word-break:break-all;font-size:12px"></p>${newA?'<p class="rr" style="color:var(--acc)">★ これまでの最高記録！</p>':newP?'<p class="rr">★ このパーティのベスト更新！</p>':''}
-  <div style="display:grid;gap:8px;margin-top:10px"><a class="btn xshare" id="dcx2" target="_blank" rel="noopener">Xでシェア</a><button class="btn" id="dcagain">もう一回</button><button class="btn sub" id="dcback">戻る</button></div>`;
- $('dcx2').href=xUrl(`『運だけ勇者』のダメチャレで ${fmt(total)}ダメージ出した！（${c.party.map(m=>m.name).join('・')}）`);
- $('dcres').querySelector('.dcbig').textContent=fmt(total)+'ダメージ';$('dcres').querySelector('.dclong').textContent='くわしく：'+fmtLong(total);$('dcres').querySelector('.dclong2').textContent='1発の最大くわしく：'+fmtLong(best);$('dcres').style.display='block';
+ $('dcres').innerHTML=(LANG==='en'?`<h2>Result</h2><p class="dcbig"></p><p class="note dclong" style="word-break:break-all"></p><p class="note">Biggest hit: ${fmt(best)} (${bestBy})</p><p class="note dclong2" style="word-break:break-all;font-size:12px"></p>${newA?(LANG==='en'?"<p class=\"rr\" style=\"color:var(--acc)\">★ Best record ever!</p>":'<p class="rr" style="color:var(--acc)">★ これまでの最高記録！</p>'):newP?(LANG==='en'?"<p class=\"rr\">★ New best for this party!</p>":'<p class="rr">★ このパーティのベスト更新！</p>'):''}
+  <div style="display:grid;gap:8px;margin-top:10px"><a class="btn xshare" id="dcx2" target="_blank" rel="noopener">Share on X</a><button class="btn" id="dcagain">Again</button><button class="btn sub" id="dcback">Back</button></div>`:`<h2>結果</h2><p class="dcbig"></p><p class="note dclong" style="word-break:break-all"></p><p class="note">1発の最大：${fmt(best)}（${bestBy}）</p><p class="note dclong2" style="word-break:break-all;font-size:12px"></p>${newA?(LANG==='en'?"<p class=\"rr\" style=\"color:var(--acc)\">★ Best record ever!</p>":'<p class="rr" style="color:var(--acc)">★ これまでの最高記録！</p>'):newP?(LANG==='en'?"<p class=\"rr\">★ New best for this party!</p>":'<p class="rr">★ このパーティのベスト更新！</p>'):''}
+  <div style="display:grid;gap:8px;margin-top:10px"><a class="btn xshare" id="dcx2" target="_blank" rel="noopener">Xでシェア</a><button class="btn" id="dcagain">もう一回</button><button class="btn sub" id="dcback">戻る</button></div>`);
+ $('dcx2').href=xUrl((LANG==='en'?`I dealt ${fmt(total)} damage in the Damage Challenge of "Luck-Only Hero"! (${c.party.map(m=>m.name).join('・')})`:`『運だけ勇者』のダメチャレで ${fmt(total)}ダメージ出した！（${c.party.map(m=>m.name).join('・')}）`));
+ $('dcres').querySelector('.dcbig').textContent=fmt(total)+(LANG==='en'?" DMG":'ダメージ');$('dcres').querySelector('.dclong').textContent=(LANG==='en'?"Full: ":'くわしく：')+fmtLong(total);$('dcres').querySelector('.dclong2').textContent=(LANG==='en'?"Biggest hit, full: ":'1発の最大くわしく：')+fmtLong(best);$('dcres').style.display='block';
  const pp0=DC.pp,ch0=DC.cheatUsed;$('dcagain').onclick=()=>{DC=null;dcStart(c,pp0,ch0);};$('dcback').onclick=dcClose;DC.done=true;rankOffer(total.toString(),c,DC.cheatUsed);}
 function fukaEnd(){const {c}=DC;const first=!rec.best.fuka;if(first){rec.best.fuka={n:c.party[0].name,r:runs};save();}
- $('dctime').textContent='終了';$('dcbar').style.width='0%';
- $('dcres').innerHTML=`<h2>結果</h2><p class="dcbig">不可説不可説転ダメージ</p><p class="note" style="word-break:break-all">くわしく：10の37218383881977644441306597687849648128乗。全部の桁を書くと宇宙が足りないので、ここでは書けない。</p><p class="note">1発の最大：不可説不可説転（${DC.party[0].name}）</p>${first?'<p class="rr" style="color:var(--acc)">★ はじめて不可説不可説転に到達した！</p>':'<p class="rr">★ 不可説不可説転（到達ずみ）</p>'}
-  <div style="display:grid;gap:8px;margin-top:10px"><a class="btn xshare" id="dcx2" target="_blank" rel="noopener">Xでシェア</a><button class="btn" id="dcagain">もう一回</button><button class="btn sub" id="dcback">戻る</button></div>`;
- $('dcx2').href=xUrl('『運だけ勇者』のダメチャレで、さくしゃ4人と不可説の剣で「不可説不可説転ダメージ」を出した！');
+ $('dctime').textContent=(LANG==='en'?"Done":'終了');$('dcbar').style.width='0%';
+ $('dcres').innerHTML=(LANG==='en'?`<h2>Result</h2><p class="dcbig">Unspeakable-Unspeakable damage</p><p class="note" style="word-break:break-all">Full: 10 to the power of 37218383881977644441306597687849648128. Writing every digit would take more than the universe, so it can't be shown here.</p><p class="note">Biggest hit: Unspeakable-Unspeakable (${DC.party[0].name})</p>${first?(LANG==='en'?"<p class=\"rr\" style=\"color:var(--acc)\">★ Reached Unspeakable-Unspeakable for the first time!</p>":'<p class="rr" style="color:var(--acc)">★ はじめて不可説不可説転に到達した！</p>'):(LANG==='en'?"<p class=\"rr\">★ Unspeakable-Unspeakable (reached)</p>":'<p class="rr">★ 不可説不可説転（到達ずみ）</p>')}
+  <div style="display:grid;gap:8px;margin-top:10px"><a class="btn xshare" id="dcx2" target="_blank" rel="noopener">Share on X</a><button class="btn" id="dcagain">Again</button><button class="btn sub" id="dcback">Back</button></div>`:`<h2>結果</h2><p class="dcbig">不可説不可説転ダメージ</p><p class="note" style="word-break:break-all">くわしく：10の37218383881977644441306597687849648128乗。全部の桁を書くと宇宙が足りないので、ここでは書けない。</p><p class="note">1発の最大：不可説不可説転（${DC.party[0].name}）</p>${first?(LANG==='en'?"<p class=\"rr\" style=\"color:var(--acc)\">★ Reached Unspeakable-Unspeakable for the first time!</p>":'<p class="rr" style="color:var(--acc)">★ はじめて不可説不可説転に到達した！</p>'):(LANG==='en'?"<p class=\"rr\">★ Unspeakable-Unspeakable (reached)</p>":'<p class="rr">★ 不可説不可説転（到達ずみ）</p>')}
+  <div style="display:grid;gap:8px;margin-top:10px"><a class="btn xshare" id="dcx2" target="_blank" rel="noopener">Xでシェア</a><button class="btn" id="dcagain">もう一回</button><button class="btn sub" id="dcback">戻る</button></div>`);
+ $('dcx2').href=xUrl((LANG==='en'?"In the Damage Challenge of \"Luck-Only Hero\", four Sakusha with Unspeakable Swords dealt \"Unspeakable-Unspeakable damage\"!":'『運だけ勇者』のダメチャレで、さくしゃ4人と不可説の剣で「不可説不可説転ダメージ」を出した！'));
  $('dcres').style.display='block';const pp0=DC.pp,ch0=DC.cheatUsed;$('dcagain').onclick=()=>{DC=null;dcStart(c,pp0,ch0);};$('dcback').onclick=dcClose;DC.done=true;rankOffer('fuka',c,DC.cheatUsed);}
 function dcClose(){if(DC)clearTimeout(DC.timer);DC=null;$('dc').style.display='none';bgKind=-1;hud();}
 $('dcx').onclick=dcClose;
 
 }
+try{document.getElementById('langb').textContent=LANG==='en'?'日本語にする':'English';}catch(e){}
 </script></body></html>
