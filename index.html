@@ -294,12 +294,11 @@ const STATS=['atk','def','mag','spd','luk'];
 // 特別な名前
 const ALLx=(m,x)=>{m.maxhp*=x;STATS.forEach(k=>m[k]*=x);};
 const NUMK=['hp','maxhp','atk','def','mag','spd','luk','fol'];
-function fixM(m){NUMK.forEach(k=>{if(m[k]!==undefined&&typeof m[k]!=='bigint')m[k]=B(m[k]);});if(m.weapon&&typeof m.weapon.v!=='bigint')m.weapon={...m.weapon,v:B(m.weapon.v)};return m;}
+function fixM(m){if(m.sp&&typeof SPECIAL!=='undefined'&&!SPECIAL[m.sp]){delete m.sp;delete m.nosex;}NUMK.forEach(k=>{if(m[k]!==undefined&&typeof m[k]!=='bigint')m[k]=B(m[k]);});if(m.weapon&&typeof m.weapon.v!=='bigint')m.weapon={...m.weapon,v:B(m.weapon.v)};return m;}
 const SPECIAL={
  さくしゃ:{tier:'UR',r:0.00006,t:'作者には抗えない（全能力X、必ず勝つ）',f:m=>{m.maxhp=M68;STATS.forEach(k=>m[k]=M68);m.author=true;}},
  ばぐった:{tier:'UR',r:0.0001,t:'能力がバグっている（全能力1万倍、どれか1つが10の30〜60乗、別の1つが1）',f:m=>{ALLx(m,10000n);const k=pick(STATS);m[k]=P10(ri(30,60));m[pick(STATS.filter(x=>x!==k))]=1n;}},
  いーろん:{tier:'SSR',r:0.00016,t:'TwitterをXにした（全能力10倍、運がX、資産で殴るので攻撃力1兆倍）。敵を買収する。運がXなので会心がよく出る',f:m=>{ALLx(m,10n);m.luk=M68;m.atk*=P10(12);m.buy=true;}},
- やじゅう:{tier:'SSR',r:0.00016,t:'野獣の眼光（全能力10倍、攻撃力がさらに1垓倍）',f:m=>{ALLx(m,10n);m.atk*=P10(20);}},
  かみさま:{tier:'SR',r:0.0003,t:'神の加護（全能力3倍、運+20、一度だけ全滅をなかったことに）',f:m=>{ALLx(m,3n);m.god=true;m.luk+=20n;}},
  どぱがき:{tier:'SR',r:0.0003,t:'倍速視聴（全能力5倍、速さはさらに10倍）。長い戦闘は飽きてショート動画を見はじめる。派手なことが起きると脳汁で次の攻撃が桁ちがいに。仲間のツイッタラーがバズるたびに、攻撃力そのものが200倍になる',f:m=>{ALLx(m,5n);m.dpgk=true;m.spd*=10n;}},
  ゆうしゃ:{tier:'R',r:0.0006,t:'名前が勇者（全能力3倍）',f:m=>{ALLx(m,3n);}}};
@@ -313,8 +312,7 @@ function makeMember(job,hero,fsex,fname){
  const b=JOBS[job];
  const m={name:chars.join(''),chars,job,hero,sex:fsex||(R()<0.5?'男':'女'),weapon:null,alive:true,left:false,wo:false,fol:BigInt(ri(50,500)),traits:[],atk:B(b.atk),def:B(b.def),mag:B(b.mag),spd:B(b.spd),luk:B(b.luk),maxhp:B(b.hp)};
  const add=(k,v)=>{v=BigInt(v);if(k==='hp')m.maxhp+=v*4n;else m[k]+=v;};
- if(sp==='やじゅう'){m.nosex=true;m.sex='男';m.traits.push(['－','性別なし']);}
- else if(m.sex==='男'){add('hp',2);add('def',1);m.traits.push(['♂','HP+8 守+1']);}else{add('mag',1);add('luk',2);m.traits.push(['♀','魔+1 運+2']);}
+ if(m.sex==='男'){add('hp',2);add('def',1);m.traits.push(['♂','HP+8 守+1']);}else{add('mag',1);add('luk',2);m.traits.push(['♀','魔+1 運+2']);}
  if(sp){SPECIAL[sp].f(m);m.traits.push(['★',SPECIAL[sp].t]);if(coinc){m.coinc=true;m.maxhp*=10n;STATS.forEach(k=>m[k]*=10n);m.luk+=777n;m.traits.push(['★','偶然の一致：ふつうの抽選で名前がたまたまそろった。全能力さらに10倍、運+777']);}m.sp=sp;m.hp=m.maxhp;return m;}
  let last=null;
  chars.forEach((c,i)=>{
